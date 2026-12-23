@@ -1,0 +1,179 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Member {
+  id               Int                   @id @default(autoincrement())
+  memberNo         Int                   @unique
+  name             String
+  district         String
+  phone            String?
+  shares           Int                   @default(1)
+  pinHash          String
+  role             String                @default("MEMBER")
+  isFounder        Boolean               @default(false)
+  legacyPeriodNote String?
+  joinedYear       Int                   @default(2026)
+  createdAt        DateTime              @default(now())
+  updatedAt        DateTime              @updatedAt
+  contributions    MonthlyContribution[]
+  payments         Payment[]             @relation("MemberPayments")
+  verifiedPayments Payment[]             @relation("VerifiedByAdmin")
+  vouchers         Voucher[]
+
+  @@index([role])
+  @@index([district])
+}
+
+model MonthlyContribution {
+  id            Int       @id @default(autoincrement())
+  memberId      Int
+  year          Int
+  month         Int
+  shareCount    Int       @default(1)
+  shareAmount   Int
+  welfareAmount Int       @default(20)
+  status        String    @default("UNPAID")
+  paidAt        DateTime?
+  paymentId     Int?
+  member        Member    @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  payment       Payment?  @relation(fields: [paymentId], references: [id], onDelete: SetNull)
+
+  @@unique([memberId, year, month])
+  @@index([year, status])
+  @@index([memberId, year])
+}
+
+model Payment {
+  id              Int                   @id @default(autoincrement())
+  receiptNo       String                @unique
+  memberId        Int
+  paymentType     String
+  paymentMethod   String
+  senderNumber    String
+  trxId           String                @unique
+  amount          Int
+  targetYear      Int                   @default(2026)
+  targetMonths    String                @default("[]")
+  periodLabel     String
+  status          String                @default("PENDING")
+  rejectionReason String?
+  verifiedById    Int?
+  verifiedAt      DateTime?
+  createdAt       DateTime              @default(now())
+  member          Member                @relation("MemberPayments", fields: [memberId], references: [id], onDelete: Cascade)
+  verifiedBy      Member?               @relation("VerifiedByAdmin", fields: [verifiedById], references: [id], onDelete: SetNull)
+  contributions   MonthlyContribution[]
+
+  @@index([memberId, status])
+  @@index([status, createdAt])
+}
+
+model Voucher {
+  id           Int      @id @default(autoincrement())
+  voucherNo    String   @unique
+  fundType     String
+  direction    String
+  bookRange    String?
+  category     String
+  description  String
+  amount       Int
+  entryDate    DateTime @default(now())
+  recordedById Int?
+  recordedBy   Member?  @relation(fields: [recordedById], references: [id], onDelete: SetNull)
+
+  @@index([direction, fundType])
+}
+
+model Project {
+  id                 Int    @id @default(autoincrement())
+  title              String
+  category           String @default("BUSINESS")
+  status             String
+  progress           Int
+  budgetLabel        String
+  investedAmount     Int    @default(0)
+  icon               String
+  imageUrl           String?
+  publishedDateLabel String @default("২০ নভেম্বর, ২০২৬")
+  shortDesc          String
+  fullDesc           String
+  updatesJson        String @default("[]")
+  sortOrder          Int    @default(0)
+
+  @@index([category, sortOrder])
+}
+
+model GalleryItem {
+  id                 Int      @id @default(autoincrement())
+  title              String
+  category           String   @default("SOCIAL")
+  imageUrl           String
+  caption            String?
+  publishedDateLabel String   @default("২০২৬")
+  createdAt          DateTime @default(now())
+
+  @@index([category, createdAt])
+}
+
+model SiteSetting {
+  key       String   @id
+  label     String
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model ContactMessage {
+  id        Int      @id @default(autoincrement())
+  name      String
+  phone     String
+  email     String?
+  subject   String
+  message   String
+  status    String   @default("UNREAD")
+  createdAt DateTime @default(now())
+
+  @@index([status, createdAt])
+}
+
+model Notice {
+  id                 Int      @id @default(autoincrement())
+  category           String
+  publishedDateLabel String
+  title              String
+  body               String
+  isPinned           Boolean  @default(false)
+  createdAt          DateTime @default(now())
+}
+
+model CommitteeMember {
+  id            Int    @id @default(autoincrement())
+  name          String
+  role          String
+  committeeType String
+  tag           String
+  district      String
+  phone         String
+  term          String @default("২০২৬–২০২৭")
+  sortOrder     Int    @default(0)
+
+  @@index([committeeType, sortOrder])
+}
+
+model AuditLog {
+  id         Int      @id @default(autoincrement())
+  actorId    Int?
+  actorName  String
+  action     String
+  entityType String
+  entityId   String
+  details    String?
+  createdAt  DateTime @default(now())
+
+  @@index([entityType, createdAt])
+}

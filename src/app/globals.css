@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-emeraldDeep: #043927;
+  --color-emeraldRich: #065f46;
+  --color-emeraldMid: #059669;
+  --color-emeraldLight: #ecfdf5;
+  --color-goldAccent: #c58b16;
+  --color-goldWarm: #eab308;
+  --color-creamBg: #f8faf9;
+  --font-sans: var(--font-hind), var(--font-noto-bn), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-hind), var(--font-noto-bn), system-ui, sans-serif;
+    background-color: #f8faf9;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Subtle Islamic Geometric Lattice for Hero */
+.hero-lattice {
+  background:
+    radial-gradient(circle at 86% 14%, rgba(234, 179, 8, 0.16), transparent 44%),
+    radial-gradient(circle at 14% 86%, rgba(16, 185, 129, 0.2), transparent 48%),
+    linear-gradient(148deg, #022419 0%, #043927 54%, #065f46 100%);
+  position: relative;
+}
+
+.hero-lattice::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.14;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cpath d='M38 4l7 17 17-7-7 17 17 7-17 7 7 17-17-7-7 17-7-17-17 7 7-17-17-7 17-7-7-17 17 7z' fill='none' stroke='%23FDE68A' stroke-width='.9'/%3E%3Ccircle cx='38' cy='38' r='9' fill='none' stroke='%23FDE68A' stroke-width='.6'/%3E%3C/svg%3E");
+}
+
+.logo-print-preserve {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  body.printing-receipt main,
+  body.printing-receipt header,
+  body.printing-receipt footer,
+  body.printing-receipt nav {
+    display: none !important;
+  }
+
+  #receipt-printable-area {
+    box-shadow: none !important;
+    border: 1.5px solid #cbd5e1 !important;
+    margin: 0 auto !important;
+    max-width: 100% !important;
+  }
+}

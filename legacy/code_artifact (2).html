@@ -1,0 +1,2180 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আল-আমানাহ পরিষদ বাংলাদেশ | ভ্রাতৃত্ব, বন্ধন, ঐক্য</title>
+
+    <!-- Google Fonts: Hind Siliguri & Noto Sans Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldDeep: '#064E3B',
+                        emeraldMid: '#059669',
+                        emeraldLight: '#ECFDF5',
+                        goldAccent: '#D97706',
+                        goldWarm: '#F59E0B',
+                    },
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', '"Noto Sans Bengali"', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+            background-color: #F8FAFC;
+        }
+
+        /* Subtle Hero Geometric Pattern */
+        .hero-pattern {
+            background-color: #064E3B;
+            background-image: radial-gradient(rgba(245, 158, 11, 0.14) 1px, transparent 1px),
+                              radial-gradient(rgba(16, 185, 129, 0.16) 1px, #064E3B 1px);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+        }
+
+        /* Tab view transitions */
+        .tab-view-hidden {
+            display: none;
+        }
+        .tab-view-active {
+            display: block;
+            animation: fadeInTab 0.25s ease-out;
+        }
+        @keyframes fadeInTab {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Print styles for Digital Receipt & Constitution */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #receiptPrintableArea, #receiptPrintableArea *,
+            .printing-constitution #constitutionPrintableArea, .printing-constitution #constitutionPrintableArea * {
+                visibility: visible;
+            }
+            #receiptPrintableArea {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+            .printing-constitution #constitutionPrintableArea {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+
+        /* Ensure emerald logo containers preserve crisp color & transparency on print */
+        .logo-emerald-box {
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col pb-16 lg:pb-0">
+
+    <!-- Hidden File Input for Applying Exact Official Logo PNG Across Entire Site -->
+    <input type="file" id="logoFileInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden" onchange="handleLogoFileUpload(event)">
+
+    <!-- ==================== REUSABLE OFFICIAL SVG LOGO DEFINITIONS ==================== -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+        <defs>
+            <!-- Compact Emblem (Transparent Background — Refined "الأمانة" Calligraphy Matching Official PNG) -->
+            <symbol id="al-amanah-mark" viewBox="0 0 200 200">
+                <g fill="#FFFFFF">
+                    <!-- Top Sweeping Calligraphic Arch (Upper-Right Crest to Central Diagonal Stroke) -->
+                    <path d="M113 18 C90 22, 77 44, 79 64 C81 79, 98 99, 114 117 C110 124, 102 128, 95 129 C104 123, 108 117, 104 110 C92 94, 80 76, 82 58 C84 40, 96 27, 112 24 C115 23, 116 18, 113 18 Z" />
+                    <!-- Right Flame Alif & Outer Teardrop Curve -->
+                    <path d="M108 27 C118 46, 137 74, 143 106 C147 128, 134 147, 112 151 C99 153, 88 152, 82 150 C96 149, 112 146, 124 137 C136 128, 139 112, 135 94 C130 72, 116 52, 108 38 C113 56, 121 82, 118 106 C116 118, 108 130, 96 136 C103 127, 110 116, 111 102 C113 82, 105 56, 104 38 C104 32, 106 28, 108 27 Z" />
+                    <!-- Lower-Right Rounded Meem (م) Bulb with Crisp Cutout Eye -->
+                    <path fill-rule="evenodd" d="M126 105 C135 107, 139 120, 133 130 C128 137, 119 136, 117 127 C115 117, 119 104, 126 105 Z M125 114 C122 114, 121 124, 125 125 C129 125, 130 114, 125 114 Z" />
+                    <!-- Left Outer Crescent Bowl Merging into Lower Base -->
+                    <path d="M72 72 C64 96, 66 122, 80 136 C91 146, 108 148, 121 138 C108 140, 93 136, 84 126 C74 114, 72 93, 76 74 Z" />
+                    <!-- Inner Left Diagonal Tooth & Connecting Curve -->
+                    <path d="M84 95 C91 103, 98 111, 102 118 C96 125, 86 126, 78 120 C84 119, 90 117, 94 113 C90 107, 85 102, 81 98 Z" />
+                    <!-- Crisp Hamza (ء) Nestled in Upper Center -->
+                    <path d="M101 44 C94 46, 90 52, 92 56 C94 59, 98 59, 102 56 L92 67 L96 69 L106 56 C105 53, 102 52, 99 53 C96 54, 95 53, 95 51 C96 49, 99 47, 102 47 Z" />
+                    <!-- Two Stacked Diamond Dots (Upper Left) -->
+                    <polygon points="71,48 78,55 71,62 64,55" />
+                    <polygon points="71,62 78,69 71,76 64,69" />
+                    <!-- Single Inner Diamond Dot -->
+                    <polygon points="81,82 87,88 81,94 75,88" />
+                    <!-- Delicate Sweeping Lower-Left Tail Pointing Toward Dome -->
+                    <path d="M71 114 C57 128, 56 145, 70 158 C80 167, 93 173, 104 176 C92 170, 81 163, 72 153 C63 143, 63 129, 73 118 Z" />
+                </g>
+            </symbol>
+
+            <!-- Full Official Logo (Transparent Background — With Dome Divider & Al-AMANAH PARISHAD) -->
+            <symbol id="al-amanah-full-logo" viewBox="0 0 240 240">
+                <!-- Calligraphy Emblem centered in upper area -->
+                <use href="#al-amanah-mark" x="26" y="6" width="188" height="178" />
+                <!-- Decorative Dome & Stars Divider -->
+                <g fill="#FFFFFF" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="36" y1="192" x2="104" y2="192" stroke-width="1.4" />
+                    <line x1="136" y1="192" x2="204" y2="192" stroke-width="1.4" />
+                    <path d="M104 192 Q108 186 112 189 Q114 180 120 176 Q126 180 128 189 Q132 186 136 192" fill="none" stroke-width="1.8" />
+                    <path d="M111 196 Q113 187 120 182 Q127 187 129 196" fill="none" stroke-width="1.5" />
+                    <polygon points="32,186 33.8,190 38,190.4 34.8,193.2 35.8,197.4 32,195.2 28.2,197.4 29.2,193.2 26,190.4 30.2,190" stroke="none" />
+                    <polygon points="208,186 209.8,190 214,190.4 210.8,193.2 211.8,197.4 208,195.2 204.2,197.4 205.2,193.2 202,190.4 206.2,190" stroke="none" />
+                </g>
+                <!-- Official English Title -->
+                <text x="120" y="218" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="16.5" letter-spacing="0.8">Al-AMANAH PARISHAD</text>
+                <!-- Bottom Underline -->
+                <line x1="22" y1="226" x2="218" y2="226" stroke="#FFFFFF" stroke-width="1.2" opacity="0.9" />
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- ==================== HEADER & NAVIGATION ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+                <!-- Brand Logo -->
+                <button type="button" onclick="switchTab('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+                    <div class="logo-emerald-box w-11 h-11 sm:w-12 sm:h-12 rounded-2xl overflow-hidden bg-gradient-to-br from-emeraldDeep to-emeraldMid shadow-md border-2 border-goldWarm/60 shrink-0 group-hover:scale-105 transition-transform p-0.5 flex items-center justify-center">
+                        <img src="Gemini_Generated_Image_5386vs5386vs5386.png" alt="আল-আমানাহ পরিষদ লোগো" class="custom-logo-img hidden w-full h-full object-cover object-top scale-110 mix-blend-screen" onload="onLogoImageLoaded(this)" onerror="onLogoImageError(this)">
+                        <svg class="custom-logo-svg w-full h-full" role="img" aria-label="আল-আমানাহ পরিষদ লোগো">
+                            <use href="#al-amanah-mark"></use>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block text-lg sm:text-xl font-bold text-emeraldDeep leading-tight tracking-tight">আল-আমানাহ পরিষদ</span>
+                        <span class="block text-xs font-medium text-emeraldMid tracking-wide">বাংলাদেশ • ভ্রাতৃত্ব, বন্ধন, ঐক্য</span>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation Tabs -->
+                <nav class="hidden lg:flex items-center gap-1 bg-slate-100/80 p-1.5 rounded-2xl border border-slate-200/70">
+                    <button type="button" onclick="switchTab('home')" data-tab="home" class="nav-tab-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5">
+                        <i data-lucide="home" class="w-4 h-4"></i>
+                        <span>হোম</span>
+                    </button>
+                    <button type="button" onclick="switchTab('constitution')" data-tab="constitution" class="nav-tab-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        <span>গঠনতন্ত্র</span>
+                    </button>
+                    <button type="button" onclick="switchTab('projects')" data-tab="projects" class="nav-tab-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5">
+                        <i data-lucide="briefcase" class="w-4 h-4"></i>
+                        <span>প্রজেক্টসমূহ</span>
+                    </button>
+                    <button type="button" onclick="switchTab('notices')" data-tab="notices" class="nav-tab-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5">
+                        <i data-lucide="bell" class="w-4 h-4"></i>
+                        <span>নোটিশ বোর্ড</span>
+                    </button>
+                    <button type="button" onclick="switchTab('committee')" data-tab="committee" class="nav-tab-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5">
+                        <i data-lucide="users" class="w-4 h-4"></i>
+                        <span>কমিটি ও সদস্য</span>
+                    </button>
+                    <button type="button" onclick="switchTab('payment')" data-tab="payment" class="nav-tab-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5">
+                        <i data-lucide="wallet" class="w-4 h-4"></i>
+                        <span>অনলাইন পেমেন্ট</span>
+                    </button>
+                </nav>
+
+                <!-- Right Action Button (Desktop) & Mobile Menu Toggle -->
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="switchTab('payment')" class="hidden sm:inline-flex items-center gap-1.5 bg-gradient-to-r from-emeraldDeep to-emeraldMid hover:from-emeraldMid hover:to-emeraldDeep text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all">
+                        <i data-lucide="credit-card" class="w-4 h-4 text-amber-300"></i>
+                        <span>আমানত পরিশোধ</span>
+                    </button>
+                    <button type="button" id="mobileMenuBtn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-slate-100 text-emeraldDeep hover:bg-emeraldLight transition-colors" aria-label="মেনু">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Slide-down Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-1.5 shadow-lg">
+            <button type="button" onclick="switchTab('home')" data-tab="home" class="mobile-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-left">
+                <i data-lucide="home" class="w-4 h-4"></i> <span>হোম (মূল পাতা)</span>
+            </button>
+            <button type="button" onclick="switchTab('constitution')" data-tab="constitution" class="mobile-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-left">
+                <i data-lucide="book-open" class="w-4 h-4"></i> <span>গঠনতন্ত্র</span>
+            </button>
+            <button type="button" onclick="switchTab('projects')" data-tab="projects" class="mobile-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-left">
+                <i data-lucide="briefcase" class="w-4 h-4"></i> <span>প্রজেক্টসমূহ</span>
+            </button>
+            <button type="button" onclick="switchTab('notices')" data-tab="notices" class="mobile-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-left">
+                <i data-lucide="bell" class="w-4 h-4"></i> <span>নোটিশ বোর্ড</span>
+            </button>
+            <button type="button" onclick="switchTab('committee')" data-tab="committee" class="mobile-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-left">
+                <i data-lucide="users" class="w-4 h-4"></i> <span>কমিটি ও সদস্য</span>
+            </button>
+            <button type="button" onclick="switchTab('payment')" data-tab="payment" class="mobile-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-left">
+                <i data-lucide="wallet" class="w-4 h-4"></i> <span>অনলাইন পেমেন্ট</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+    <main class="flex-1">
+
+        <!-- ==================== TAB 1: হোম (মূল পাতা) ==================== -->
+        <section id="view-home" class="tab-view-active">
+            <!-- Dignified Hero Banner -->
+            <div class="hero-pattern text-white py-14 sm:py-20 lg:py-24 relative overflow-hidden">
+                <div class="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 rounded-full bg-goldWarm/10 blur-3xl pointer-events-none"></div>
+                <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
+                    <!-- Official Full Logo Emblem -->
+                    <div class="relative inline-block mb-5 group">
+                        <div class="logo-emerald-box w-32 h-32 sm:w-36 sm:h-36 mx-auto rounded-3xl overflow-hidden bg-emeraldDeep/60 backdrop-blur-sm shadow-xl border-2 border-amber-300/60 ring-4 ring-white/10 p-1.5 flex items-center justify-center">
+                            <img src="Gemini_Generated_Image_5386vs5386vs5386.png" alt="আল-আমানাহ পরিষদ বাংলাদেশ অফিসিয়াল লোগো" class="custom-logo-img hidden w-full h-full object-contain mix-blend-screen" onload="onLogoImageLoaded(this)" onerror="onLogoImageError(this)">
+                            <svg class="custom-logo-svg w-full h-full" role="img" aria-label="আল-আমানাহ পরিষদ বাংলাদেশ অফিসিয়াল লোগো">
+                                <use href="#al-amanah-full-logo"></use>
+                            </svg>
+                        </div>
+                        <button type="button" onclick="triggerLogoUpload()" title="আপনার আসল PNG লোগো ফাইলটি সিলেক্ট করুন" class="no-print absolute -bottom-2 -right-2 inline-flex items-center gap-1 bg-amber-400 hover:bg-amber-300 text-slate-900 text-[11px] font-bold px-2.5 py-1 rounded-full shadow-md border border-white transition-all">
+                            <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+                            <span>লোগো বসান</span>
+                        </button>
+                    </div>
+
+                    <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-goldWarm/40 text-emerald-50 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium mb-5">
+                        <span class="w-2 h-2 rounded-full bg-goldWarm"></span>
+                        <span>স্থাপিত: ২০২৬ ইং • অরাজনৈতিক, সামাজিক ও কল্যাণমূলক সংগঠন</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-3 leading-tight">
+                        আল-আমানাহ পরিষদ বাংলাদেশ
+                    </h1>
+                    <p class="text-lg sm:text-2xl font-semibold text-amber-300 tracking-wide mb-6">
+                        “ভ্রাতৃত্ব, বন্ধন, ঐক্য”
+                    </p>
+                    <p class="max-w-2xl mx-auto text-sm sm:text-base lg:text-lg text-emerald-100/90 leading-relaxed mb-9">
+                        কুরআন ও সুন্নাহর নির্দেশনানুযায়ী পারস্পরিক সঞ্চয়, সৎ ব্যবসা, আপদকালীন কর্জে হাসানাহ এবং সামাজিক কল্যাণের মাধ্যমে সদস্যদের আর্থিক উন্নয়ন ও সুদৃঢ় ভ্রাতৃত্বের বন্ধন গড়ে তোলার এক সম্মিলিত প্রয়াস।
+                    </p>
+
+                    <!-- Quick Jump Buttons -->
+                    <div class="flex flex-wrap items-center justify-center gap-3.5">
+                        <button type="button" onclick="switchTab('constitution')" class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-400 to-goldWarm hover:from-amber-300 hover:to-amber-400 text-slate-900 font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all text-sm sm:text-base">
+                            <i data-lucide="book-open" class="w-4 h-4"></i>
+                            <span>গঠনতন্ত্র পড়ুন</span>
+                        </button>
+                        <button type="button" onclick="switchTab('payment')" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white font-semibold px-6 py-3.5 rounded-xl border border-white/25 transition-all text-sm sm:text-base">
+                            <i data-lucide="wallet" class="w-4 h-4 text-amber-300"></i>
+                            <span>অনলাইন পেমেন্ট</span>
+                        </button>
+                        <button type="button" onclick="switchTab('committee')" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white font-semibold px-6 py-3.5 rounded-xl border border-white/25 transition-all text-sm sm:text-base">
+                            <i data-lucide="users" class="w-4 h-4 text-amber-300"></i>
+                            <span>কমিটি ও সদস্য</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compact Latest Notice Highlight Bar -->
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-10">
+                <div onclick="switchTab('notices')" class="cursor-pointer bg-white rounded-2xl border border-emerald-200/80 shadow-md p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-emeraldMid/50 transition-colors">
+                    <div class="flex items-start sm:items-center gap-3">
+                        <span class="inline-flex items-center gap-1.5 bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1.5 rounded-lg shrink-0">
+                            <i data-lucide="megaphone" class="w-3.5 h-3.5"></i>
+                            <span>সর্বশেষ নোটিশ</span>
+                        </span>
+                        <p class="text-sm font-medium text-slate-700 leading-snug">
+                            মজলিসে শুরার মাসিক সাধারণ সভা প্রতি ইংরেজি মাসের প্রথম শুক্রবার এশার নামাজের পর অনুষ্ঠিত হবে।
+                        </p>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 text-sm font-bold text-emeraldMid hover:text-emeraldDeep shrink-0 self-end sm:self-center">
+                        <span>সব নোটিশ দেখুন</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Core Stats Strip (4 Clean Cards) -->
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                    <div class="bg-white rounded-2xl border border-slate-200/80 p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-11 h-11 rounded-xl bg-emeraldLight text-emeraldMid flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="users" class="w-5 h-5"></i>
+                        </div>
+                        <div class="text-2xl sm:text-3xl font-bold text-emeraldDeep">৯০+ জন</div>
+                        <div class="text-xs sm:text-sm text-slate-500 mt-1 font-medium">নিবন্ধিত সদস্য</div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200/80 p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-11 h-11 rounded-xl bg-emeraldLight text-emeraldMid flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <div class="text-2xl sm:text-3xl font-bold text-emeraldDeep">১২ জন</div>
+                        <div class="text-xs sm:text-sm text-slate-500 mt-1 font-medium">মজলিসে শুরা (৫ জন কার্যনির্বাহী)</div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200/80 p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-11 h-11 rounded-xl bg-amber-50 text-goldAccent flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                        </div>
+                        <div class="text-2xl sm:text-3xl font-bold text-emeraldDeep">২০২৬–২০৩০</div>
+                        <div class="text-xs sm:text-sm text-slate-500 mt-1 font-medium">মেয়াদকাল</div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200/80 p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-11 h-11 rounded-xl bg-amber-50 text-goldAccent flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                        </div>
+                        <div class="text-lg sm:text-xl font-bold text-emeraldDeep mt-1">নন্দীপাড়া, বাসাবো</div>
+                        <div class="text-xs sm:text-sm text-slate-500 mt-1 font-medium">ঢাকা, বাংলাদেশ</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Core Identity Cards (3 Clean Concise Cards) -->
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="inline-block text-emeraldMid font-semibold text-xs sm:text-sm bg-emeraldLight px-3.5 py-1 rounded-full mb-2.5">মূল পরিচয়</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-emeraldDeep">আমাদের নীতি, লক্ষ্য ও কার্যক্রম</h2>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-2xl border border-slate-200/80 p-7 shadow-sm hover:border-emeraldMid/40 transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-emeraldDeep text-amber-300 flex items-center justify-center mb-5 shadow-sm">
+                            <i data-lucide="scale" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">নীতি ও আদর্শ</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            কুরআন ও সুন্নাহর নির্দেশনানুযায়ী চলা, সম্পূর্ণ অরাজনৈতিক থাকা এবং সকল ক্ষেত্রে ন্যায্যতা, আমানতদারিতা ও ভ্রাতৃত্ব বজায় রাখা।
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200/80 p-7 shadow-sm hover:border-emeraldMid/40 transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-emeraldMid text-white flex items-center justify-center mb-5 shadow-sm">
+                            <i data-lucide="trending-up" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">লক্ষ্য ও উদ্দেশ্য</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            নিয়মিত সঞ্চয়, সৎ ব্যবসা, আপদকালীন কর্জে হাসানাহ, সদস্যদের আর্থিক উন্নয়ন এবং সামাজিক কল্যাণমূলক কার্যক্রম পরিচালনা করা।
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200/80 p-7 shadow-sm hover:border-emeraldMid/40 transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-goldAccent text-white flex items-center justify-center mb-5 shadow-sm">
+                            <i data-lucide="calendar-clock" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2">সাধারণ সভার সময়সূচি</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            শুরা সদস্যদের সাধারণ সভা প্রতি ইংরেজি মাসের প্রথম শুক্রবার এশার নামাজের পর এবং সাধারণ সদস্যদের সভা বছরে একবার অনুষ্ঠিত হবে।
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: গঠনতন্ত্র (CONSTITUTION) ==================== -->
+        <section id="view-constitution" class="tab-view-hidden py-10 sm:py-14">
+            <div id="constitutionPrintableArea" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Header Banner -->
+                <div class="bg-gradient-to-r from-emeraldDeep to-emeraldMid rounded-3xl p-6 sm:p-8 text-white shadow-md mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                    <div class="flex items-center gap-4">
+                        <div class="logo-emerald-box w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-emeraldDeep/60 shadow-lg border-2 border-amber-300/60 shrink-0 p-1 flex items-center justify-center">
+                            <img src="Gemini_Generated_Image_5386vs5386vs5386.png" alt="আল-আমানাহ পরিষদ লোগো" class="custom-logo-img hidden w-full h-full object-contain mix-blend-screen" onload="onLogoImageLoaded(this)" onerror="onLogoImageError(this)">
+                            <svg class="custom-logo-svg w-full h-full" role="img" aria-label="আল-আমানাহ পরিষদ লোগো">
+                                <use href="#al-amanah-full-logo"></use>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 bg-white/15 text-amber-300 text-xs font-bold px-3 py-1 rounded-full mb-2">
+                                <i data-lucide="scroll-text" class="w-3.5 h-3.5"></i>
+                                <span>দাপ্তরিক নথি • স্থাপিত: ২০২৬ ইং</span>
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-bold leading-tight">গঠনতন্ত্র ও কার্যবিবরণী শীট</h2>
+                            <p class="text-sm text-emerald-100 mt-1">সংগঠনের মূল চালিকাশক্তি ও নথিপত্র — আল-আমানাহ পরিষদ বাংলাদেশ</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="printConstitution()" class="no-print inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-5 py-3 rounded-xl shadow transition-colors text-sm shrink-0">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>গঠনতন্ত্র প্রিন্ট করুন</span>
+                    </button>
+                </div>
+
+                <!-- Sub-navigation Filter Pills -->
+                <div class="no-print flex flex-wrap gap-2 mb-8 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+                    <button type="button" onclick="filterConstitution('all')" id="const-pill-all" class="const-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emeraldDeep text-white transition-all">সব দেখুন</button>
+                    <button type="button" onclick="filterConstitution('intro')" id="const-pill-intro" class="const-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-emeraldLight hover:text-emeraldDeep transition-all">ভূমিকা ও পরিচিতি</button>
+                    <button type="button" onclick="filterConstitution('rules')" id="const-pill-rules" class="const-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-emeraldLight hover:text-emeraldDeep transition-all">বিধিমালা ও ধারাসমূহ</button>
+                    <button type="button" onclick="filterConstitution('founders')" id="const-pill-founders" class="const-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-emeraldLight hover:text-emeraldDeep transition-all">উদ্যোক্তাবৃন্দ (২৩ জন)</button>
+                    <button type="button" onclick="filterConstitution('shura')" id="const-pill-shura" class="const-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-emeraldLight hover:text-emeraldDeep transition-all">কার্যনির্বাহী ও শুরা কমিটি</button>
+                </div>
+
+                <div class="space-y-8">
+                    <!-- Section A & B: ভূমিকা ও পরিচিতি -->
+                    <div data-const-section="intro" class="space-y-6">
+                        <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                            <div class="text-center mb-5 pb-4 border-b border-slate-100">
+                                <span class="inline-block text-xs font-bold text-goldAccent bg-amber-50 px-3 py-1 rounded-full mb-2">ভূমিকা ও অনুমোদন</span>
+                                <h3 class="text-xl sm:text-2xl font-bold text-emeraldDeep">বিসমিল্লাহির রাহমানির রাহিম</h3>
+                            </div>
+                            <p class="text-sm sm:text-base text-slate-700 leading-relaxed text-justify">
+                                আমরা নিম্নস্বাক্ষরকারী উদ্যোক্তাগণ পরম শ্রদ্ধাবোধ ও ভালোবাসার টানে “আল-আমানাহ পরিষদ” নামক এই অরাজনৈতিক, সামাজিক ও কল্যাণমূলক সংগঠনটির উদ্যোগ গ্রহণ করেছি। এই পরিষদের মূল চালিকাশক্তি ও প্রধান উদ্দেশ্য হলো আমাদের মধ্যকার পারস্পরিক গভীর বন্ধুত্ব, ঐক্য এবং সুদৃঢ় ভ্রাতৃত্বের বন্ধনকে আজীবন এক সুতোয় বেঁধে রাখা। ব্যস্ত জীবন আর সময়ের স্রোতে আমরা যেন কখনো একে অপরের থেকে দূরে হারিয়ে না যাই, বরং সবসময় কাঁধে কাঁধ মিলিয়ে একে অপরের পাশে দাঁড়াতে পারি সেই তাগিদ থেকেই আমাদের এই পথচলা। ইসলামের ভ্রাতৃত্ববোধের আদর্শকে বুকে ধারণ করে আমরা কেবল নিজেদের বন্ধনকেই মজবুত করতে চাই না, বরং আমাদের এই ঐক্যের শক্তিকে কাজে লাগিয়ে সদস্যদের আর্থিক উন্নয়ন, সৎ ব্যবসা, আপদকালীন কর্জে হাসানাহ এবং পারস্পরিক সঞ্চয়ের মাধ্যমে একটি স্বনির্ভর ও সুশৃঙ্খল সুন্দর সমাজ গড়ে তুলতে চাই। আমাদের আন্তরিকতা ও সততাই হবে এই সংগঠনের মূল ভিত্তি। সংগঠনের সুশৃঙ্খল পরিচালনা, সম্পূর্ণ স্বচ্ছতা বজায় রাখা, সঠিক নীতি নির্ধারণ এবং ভবিষ্যৎ কার্যক্রমকে গতিশীল করতে আজ উপস্থিত ও অনুপস্থিত সকল উদ্যোক্তাগণের সর্বসম্মতিক্রমে এবং পরামর্শক্রমে এই গঠনতন্ত্র অনুমোদিত ও গৃহীত হলো। আল্লাহ আমাদের এই সৎ উদ্দেশ্যকে কবুল করুন এবং আমাদের ভ্রাতৃত্বকে দীর্ঘজীবী করুন। আমিন।
+                            </p>
+                        </div>
+
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                                <h4 class="text-base font-bold text-emeraldDeep mb-3 flex items-center gap-2">
+                                    <i data-lucide="building" class="w-5 h-5 text-emeraldMid"></i>
+                                    <span>পরিচিতি</span>
+                                </h4>
+                                <ul class="text-sm text-slate-700 space-y-2">
+                                    <li><strong>প্রতিষ্ঠানের নাম:</strong> আল-আমানাহ পরিষদ বাংলাদেশ</li>
+                                    <li><strong>অস্থায়ী কার্যালয়:</strong> নন্দীপাড়া, বাসাবো, ঢাকা</li>
+                                    <li><strong>স্থাপিত:</strong> ২০২৬ ইং</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                                <h4 class="text-base font-bold text-emeraldDeep mb-3 flex items-center gap-2">
+                                    <i data-lucide="compass" class="w-5 h-5 text-emeraldMid"></i>
+                                    <span>নীতি ও আদর্শ</span>
+                                </h4>
+                                <ul class="text-sm text-slate-700 space-y-2 list-disc list-inside">
+                                    <li>কুরআন ও সুন্নাহর নির্দেশনানুযায়ী চলা।</li>
+                                    <li>কোনো দলীয় বা রাজনৈতিক কার্যক্রমে সম্পৃক্ত না থাকা।</li>
+                                    <li>ন্যায্যতা, আমানতদারিতা ও ভ্রাতৃত্ব বজায় রাখা।</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                                <h4 class="text-base font-bold text-emeraldDeep mb-3 flex items-center gap-2">
+                                    <i data-lucide="target" class="w-5 h-5 text-emeraldMid"></i>
+                                    <span>লক্ষ্য ও উদ্দেশ্য</span>
+                                </h4>
+                                <p class="text-sm text-slate-700 leading-relaxed">
+                                    সঞ্চয়, ব্যবসা, কর্জে হাসানাহ, সদস্যদের আর্থিক উন্নয়ন, সামাজিক কল্যাণ ইত্যাদি।
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section C: মূল বিধিমালা ও ধারাসমূহ -->
+                    <div data-const-section="rules" class="space-y-5">
+                        <div class="flex items-center gap-3">
+                            <span class="w-2 h-7 bg-goldWarm rounded-full"></span>
+                            <h3 class="text-xl sm:text-2xl font-bold text-emeraldDeep">মূল বিধিমালা ও ধারাসমূহ</h3>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-5">
+                            <!-- 1. কমিটি গঠন -->
+                            <div class="md:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                                <div class="flex items-center gap-2 mb-4">
+                                    <span class="bg-emeraldDeep text-white text-xs font-bold px-2.5 py-1 rounded-lg">১</span>
+                                    <h4 class="text-lg font-bold text-emeraldDeep">কমিটি গঠন</h4>
+                                </div>
+                                <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+                                    <p><strong class="text-emeraldMid">ধারা ১:</strong> সাধারণ সদস্যদের পরামর্শে শুরা কমিটি নির্বাচন করা হবে।</p>
+                                    <div>
+                                        <strong class="text-emeraldMid">ধারা ২:</strong>
+                                        <ul class="mt-1 space-y-1 pl-4">
+                                            <li>(ক) মজলিসে শুরা সমিতির সভাপতি, সেক্রেটারি, ক্যাশিয়ার নির্বাচন ও অপসারণ প্রক্রিয়া পরিচালনার জন্য একজন নির্বাচন তদারক নিয়োগ করবে।</li>
+                                            <li>(খ) সভাপতি, সেক্রেটারি, ক্যাশিয়ার অপসারণের ক্ষেত্রে মজলিসে শুরার বিশেষ মিটিংয়ে তারা উপস্থিত থাকবে না।</li>
+                                            <li>(গ) নির্বাচন তদারকের সিদ্ধান্তই শুরা মজলিসের বিশেষ মিটিংয়ে চূড়ান্ত ও কার্যকর বলে গণ্য হবে।</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <strong class="text-emeraldMid">ধারা ৩:</strong>
+                                        <ul class="mt-1 space-y-1 pl-4">
+                                            <li>(ক) সভাপতি, সেক্রেটারি, ক্যাশিয়ার শুরার সদস্য হিসেবে থাকবে। শুরার মাধ্যমে সমিতির সকল নীতি নির্ধারণ ও কার্যক্রম বাস্তবায়ন করবে।</li>
+                                            <li>(খ) সভাপতি সাধারণ সভা পরিচালনায় প্রধান থাকবে এবং সকল সিদ্ধান্ত গ্রহণে শুরা সদস্যদের পরামর্শক্রমে কাজ করবে।</li>
+                                            <li>(গ) সভাপতি, সেক্রেটারি, ক্যাশিয়ার শুরার সদস্য হিসেবে সাধারণ কার্যক্রমে পরামর্শ ও আলোচনায় অংশগ্রহণ করবে।</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 2. সদস্যদের অধিকার -->
+                            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="bg-emeraldDeep text-white text-xs font-bold px-2.5 py-1 rounded-lg">২</span>
+                                    <h4 class="text-base font-bold text-emeraldDeep">সদস্যদের অধিকার</h4>
+                                </div>
+                                <ul class="text-sm text-slate-700 space-y-2">
+                                    <li>(ক) শুরা সদস্য নির্বাচনে সাধারণ সদস্যদের মত পেশ করার অধিকার থাকবে।</li>
+                                    <li>(খ) বার্ষিক সভায় সকল সদস্যদের সার্বিক বিষয়ে মতামত পেশ করার অধিকার থাকবে।</li>
+                                </ul>
+                            </div>
+
+                            <!-- 3. সাধারণ সভা -->
+                            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="bg-emeraldDeep text-white text-xs font-bold px-2.5 py-1 rounded-lg">৩</span>
+                                    <h4 class="text-base font-bold text-emeraldDeep">সাধারণ সভা</h4>
+                                </div>
+                                <ul class="text-sm text-slate-700 space-y-2">
+                                    <li>(ক) শুরা সদস্যদের সাধারণ সভা প্রতি ইংরেজি মাসের প্রথম শুক্রবার এশার নামাজের পর অনুষ্ঠিত হবে।</li>
+                                    <li>(খ) সাধারণ সদস্যদের সাধারণ সভা বছরে একবার অনুষ্ঠিত হবে।</li>
+                                </ul>
+                            </div>
+
+                            <!-- 4. মেয়াদ -->
+                            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="bg-emeraldDeep text-white text-xs font-bold px-2.5 py-1 rounded-lg">৪</span>
+                                    <h4 class="text-base font-bold text-emeraldDeep">মেয়াদ</h4>
+                                </div>
+                                <ul class="text-sm text-slate-700 space-y-2">
+                                    <li>(ক) এই সমিতিটি ২০২৬ থেকে ২০৩০ সাল পর্যন্ত বহাল থাকবে।</li>
+                                    <li>(খ) প্রতি দুই বছর পর সদস্যদের পরামর্শক্রমে মজলিসে শুরা এবং শুরা সদস্যদের পরামর্শক্রমে সভাপতি, সেক্রেটারি, ক্যাশিয়ার নির্বাচন করা হবে।</li>
+                                </ul>
+                            </div>
+
+                            <!-- 5. লেনদেন নীতি -->
+                            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="bg-emeraldDeep text-white text-xs font-bold px-2.5 py-1 rounded-lg">৫</span>
+                                    <h4 class="text-base font-bold text-emeraldDeep">লেনদেন নীতি</h4>
+                                </div>
+                                <ul class="text-sm text-slate-700 space-y-2">
+                                    <li>(ক) দায়িত্বশীলদের কাউকে পরিবর্তন করা হলে, মজলিসে শুরার সর্বনিম্ন তিন জন উপস্থিত থেকে উক্ত দায়িত্বশীল থেকে হিসাব পরিপূর্ণ বুঝে নিতে হবে।</li>
+                                    <li>(খ) সমস্ত আয় রশিদের (Receipt) মাধ্যমে এবং ব্যয় ভাউচারের (Voucher) মাধ্যমে করতে হবে।</li>
+                                </ul>
+                            </div>
+
+                            <!-- 6. নিরপেক্ষ নীতি -->
+                            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="bg-amber-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">৬</span>
+                                    <h4 class="text-base font-bold text-emeraldDeep">নিরপেক্ষ নীতি</h4>
+                                </div>
+                                <p class="text-sm text-slate-700 leading-relaxed">
+                                    ইহা একটি সম্পূর্ণ অরাজনৈতিক সংস্থা। সুতরাং এই সংস্থার নাম দিয়ে যদি কেউ কোনো ধরনের অনৈসলামিক, অসামাজিক, রাষ্ট্রবিরোধী এবং রাজনৈতিক কোনো কাজে জড়িত হয়, তাহলে এর জন্য সংস্থাটি দায়ী নয়।
+                                </p>
+                            </div>
+
+                            <!-- 7. বহিষ্কার নীতি -->
+                            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="bg-red-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">৭</span>
+                                    <h4 class="text-base font-bold text-emeraldDeep">বহিষ্কার নীতি</h4>
+                                </div>
+                                <p class="text-sm text-slate-700 leading-relaxed">
+                                    যদি কোনো সদস্য সমিতির নিয়ম বহির্ভূত কোনো কাজ করে বা রাষ্ট্রবিরোধী কোনো কাজে জড়িত বলে প্রমাণিত হয়, তাহলে সমিতি থেকে বহিষ্কৃত বলে বিবেচিত হবে।
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section D: সংগঠনের উদ্যোক্তা সদস্যবৃন্দ (২৩ জন) -->
+                    <div data-const-section="founders" class="space-y-5">
+                        <div class="flex items-center gap-3">
+                            <span class="w-2 h-7 bg-goldWarm rounded-full"></span>
+                            <h3 class="text-xl sm:text-2xl font-bold text-emeraldDeep">সংগঠনের উদ্যোক্তা সদস্যবৃন্দ (২৩ জন)</h3>
+                        </div>
+
+                        <div class="grid lg:grid-cols-2 gap-6">
+                            <!-- উপস্থিত ১৪ জন -->
+                            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                                <h4 class="text-base font-bold text-emeraldDeep mb-4 pb-2 border-b border-slate-100 flex items-center justify-between">
+                                    <span>আনুষ্ঠানিক মিটিংয়ে উপস্থিত ছিলেন</span>
+                                    <span class="text-xs bg-emeraldLight text-emeraldDeep px-2.5 py-1 rounded-full">১৪ জন</span>
+                                </h4>
+                                <ol class="grid sm:grid-cols-2 gap-2 text-sm text-slate-700">
+                                    <li>১. মাওলানা আশরাফুল ইসলাম</li>
+                                    <li>২. মাওলানা উমরে আওয়াল আকন্দ</li>
+                                    <li>৩. মাওলানা মেহেদি হাসান জীম</li>
+                                    <li>৪. মাওলানা মুস্তাকিম বিল্লাহ</li>
+                                    <li>৫. মাওলানা আবু বকর সিদ্দীক</li>
+                                    <li>৬. মাওলানা মিসবাহুল ইসলাম</li>
+                                    <li>৭. মুফতি মোহাম্মাদুল্লাহ</li>
+                                    <li>৮. মাওলানা কায়কোবাদ</li>
+                                    <li>৯. মাওলানা আব্দুল কাদের</li>
+                                    <li>১০. মাওলানা রইসুল ইসলাম</li>
+                                    <li>১১. মাওলানা আসাদুজ্জামান নূর</li>
+                                    <li>১২. মাওলানা ইউসুফ হাসান</li>
+                                    <li>১৩. মাওলানা ফিরোজ আহমেদ</li>
+                                    <li>১৪. মাওলানা সোহেল আহমেদ</li>
+                                </ol>
+                            </div>
+
+                            <!-- অনুপস্থিত ৯ জন -->
+                            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                                <h4 class="text-base font-bold text-emeraldDeep mb-4 pb-2 border-b border-slate-100 flex items-center justify-between">
+                                    <span>আনুষ্ঠানিক মিটিংয়ে অনুপস্থিত ছিলেন</span>
+                                    <span class="text-xs bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">৯ জন</span>
+                                </h4>
+                                <ol class="grid sm:grid-cols-2 gap-2 text-sm text-slate-700">
+                                    <li>১৫. মাওলানা জায়েদ আহমদ</li>
+                                    <li>১৬. মাওলানা ইযযুদ্দিন গালিব</li>
+                                    <li>১৭. মাওলানা আব্দুল্লাহ আল মাসুদ</li>
+                                    <li>১৮. মাওলানা জাহিদুল ইসলাম রায়হান হাজি</li>
+                                    <li>১৯. মাওলানা সা'দ আব্দুল্লাহ</li>
+                                    <li>২০. হাফেজ রুম্মান আলী</li>
+                                    <li>২১. হাফেজ তানভীর আহমেদ</li>
+                                    <li>২২. মাওলানা মাহদি হাসান মুন্সিগঞ্জ</li>
+                                    <li>২৩. হাফেজ আমির উদ্দিন</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section E & F: বর্তমান কার্যনির্বাহী কমিটি ও মজলিসে শুরা + অঙ্গীকার -->
+                    <div data-const-section="shura" class="space-y-6">
+                        <div class="flex items-center gap-3">
+                            <span class="w-2 h-7 bg-goldWarm rounded-full"></span>
+                            <h3 class="text-xl sm:text-2xl font-bold text-emeraldDeep">বর্তমান কার্যনির্বাহী কমিটি ও মজলিসে শুরা (মেয়াদ: ২০২৬–২০২৭)</h3>
+                        </div>
+
+                        <div class="grid lg:grid-cols-2 gap-6">
+                            <!-- (ক) কার্যনির্বাহী কমিটি -->
+                            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                                <h4 class="text-base font-bold text-emeraldDeep mb-4 pb-2 border-b border-slate-100">(ক) কার্যনির্বাহী কমিটি (৬ জন)</h4>
+                                <ul class="space-y-2.5 text-sm text-slate-700">
+                                    <li class="flex justify-between gap-2"><span>১. <strong>মাওলানা আশরাফুল ইসলাম</strong></span><span class="text-emeraldMid font-medium text-right">সভাপতি ও শুরা সদস্য</span></li>
+                                    <li class="flex justify-between gap-2"><span>২. <strong>মাওলানা উমরে আওয়াল</strong></span><span class="text-emeraldMid font-medium text-right">সহ-সভাপতি ও শুরা সদস্য</span></li>
+                                    <li class="flex justify-between gap-2"><span>৩. <strong>মাওলানা মেহেদি হাসান জীম</strong></span><span class="text-emeraldMid font-medium text-right">সেক্রেটারি ও শুরা সদস্য</span></li>
+                                    <li class="flex justify-between gap-2"><span>৪. <strong>মাওলানা আবু বকর সিদ্দীক</strong></span><span class="text-emeraldMid font-medium text-right">সহকারী সেক্রেটারি ও শুরা সদস্য</span></li>
+                                    <li class="flex justify-between gap-2"><span>৫. <strong>মাওলানা মোস্তাকিম বিল্লাহ</strong></span><span class="text-emeraldMid font-medium text-right">ক্যাশিয়ার ও শুরা সদস্য</span></li>
+                                    <li class="flex justify-between gap-2"><span>৬. <strong>মুফতি মোহাম্মদুল্লাহ</strong></span><span class="text-emeraldMid font-medium text-right">নির্বাচন তদারক ও শুরা সদস্য</span></li>
+                                </ul>
+                            </div>
+
+                            <!-- (খ) মজলিসে শুরার সাধারণ সদস্যবৃন্দ -->
+                            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                                <h4 class="text-base font-bold text-emeraldDeep mb-4 pb-2 border-b border-slate-100">(খ) মজলিসে শুরার সাধারণ সদস্যবৃন্দ (৬ জন)</h4>
+                                <ul class="space-y-2.5 text-sm text-slate-700">
+                                    <li>৭. <strong>মাওলানা কায়কোবাদ</strong></li>
+                                    <li>৮. <strong>হাফেজ আব্দুল্লাহ</strong></li>
+                                    <li>৯. <strong>মাওলানা আসাদুজ্জামান নূর</strong></li>
+                                    <li>১০. <strong>মাওলানা সোহেল আহমেদ</strong></li>
+                                    <li>১১. <strong>মাওলানা জায়েদ আহমেদ</strong></li>
+                                    <li>১২. <strong>মাওলানা মিসবাহুল ইসলাম</strong></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Section F: ঘোষণা ও অঙ্গীকার -->
+                        <div class="bg-gradient-to-r from-emeraldLight to-amber-50/70 rounded-3xl border-2 border-emeraldMid/30 p-6 sm:p-8 text-center shadow-sm">
+                            <span class="inline-flex items-center gap-1.5 bg-emeraldDeep text-amber-300 text-xs font-bold px-3.5 py-1 rounded-full mb-3">
+                                <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                                <span>ঘোষণা ও অঙ্গীকার</span>
+                            </span>
+                            <p class="text-base sm:text-lg font-semibold text-emeraldDeep max-w-3xl mx-auto leading-relaxed">
+                                “আমরা নিম্নরূপ প্রতিজ্ঞা করছি যে, উপরোক্ত গঠনতন্ত্রের সকল নিয়ম-কানুন আমরা সম্পূর্ণ মেনে চলবো এবং আল-আমানাহ পরিষদের লক্ষ্য ও উদ্দেশ্য বাস্তবায়নে সর্বদা সচেষ্ট থাকবো।”
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: প্রজেক্টসমূহ (PROJECTS) ==================== -->
+        <section id="view-projects" class="tab-view-hidden py-10 sm:py-14">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-8">
+                    <span class="inline-block text-emeraldMid font-semibold text-xs sm:text-sm bg-emeraldLight px-3.5 py-1 rounded-full mb-2">বিনিয়োগ ও কল্যাণ</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-emeraldDeep">আমাদের প্রজেক্টসমূহ</h2>
+                    <p class="text-sm text-slate-600 mt-1">সদস্যদের সম্মিলিত পুঁজিতে পরিচালিত হালাল ব্যবসা ও মানবিক উদ্যোগ</p>
+                </div>
+
+                <div id="projectsGrid" class="grid md:grid-cols-3 gap-6">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: নোটিশ বোর্ড (NOTICES) ==================== -->
+        <section id="view-notices" class="tab-view-hidden py-10 sm:py-14">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <span class="inline-block text-emeraldMid font-semibold text-xs sm:text-sm bg-emeraldLight px-3.5 py-1 rounded-full mb-2">দাপ্তরিক বিজ্ঞপ্তি</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-emeraldDeep">নোটিশ বোর্ড</h2>
+                        <p class="text-sm text-slate-600 mt-1">সংগঠনের সকল সিদ্ধান্ত, সভা ও গুরুত্বপূর্ণ ঘোষণা</p>
+                    </div>
+                    <div class="relative w-full sm:w-64">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="noticeSearchInput" oninput="renderNotices()" placeholder="নোটিশ খুঁজুন..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:border-emeraldMid outline-none">
+                    </div>
+                </div>
+
+                <!-- Category Filters -->
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <button type="button" onclick="setNoticeFilter('সব')" data-notice-cat="সব" class="notice-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emeraldDeep text-white transition-all">সব নোটিশ</button>
+                    <button type="button" onclick="setNoticeFilter('জরুরি')" data-notice-cat="জরুরি" class="notice-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-600 hover:border-emeraldMid transition-all">জরুরি</button>
+                    <button type="button" onclick="setNoticeFilter('সভা')" data-notice-cat="সভা" class="notice-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-600 hover:border-emeraldMid transition-all">সভা</button>
+                    <button type="button" onclick="setNoticeFilter('সাধারণ')" data-notice-cat="সাধারণ" class="notice-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-600 hover:border-emeraldMid transition-all">সাধারণ</button>
+                </div>
+
+                <div id="noticesList" class="space-y-4">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+
+                <!-- Separate Categorized Savings & Profit Decision Section inside Notices -->
+                <div id="noticeCategoriesSection" class="mt-10 pt-8 border-t border-slate-200 space-y-5">
+                    <div>
+                        <span class="inline-block text-goldAccent font-semibold text-xs sm:text-sm bg-amber-50 px-3.5 py-1 rounded-full mb-2">মিটিংয়ের সিদ্ধান্ত ও শ্রেণিবিন্যাস</span>
+                        <h3 class="text-xl sm:text-2xl font-bold text-emeraldDeep">বার্ষিক লভ্যাংশ নীতিমালা ও ৩ ক্যাটাগরির তালিকা</h3>
+                        <p class="text-sm text-slate-600 mt-1">সঞ্চয় প্রদানের নিয়মিততার ভিত্তিতে সদস্যদের ৩টি ক্যাটাগরি ও লভ্যাংশের শর্তাবলি</p>
+                    </div>
+
+                    <!-- Meeting Policy Notice Banner (Collapsible) -->
+                    <div class="bg-gradient-to-r from-emeraldLight via-white to-amber-50/70 rounded-2xl border border-emeraldMid/30 p-4 sm:p-5 shadow-sm">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-emeraldDeep text-amber-300 flex items-center justify-center shrink-0">
+                                    <i data-lucide="file-text" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm sm:text-base font-bold text-emeraldDeep">বিশ তারিখের মিটিংয়ে গৃহীত বার্ষিক লভ্যাংশ প্রদান নীতিমালা</h4>
+                                    <p class="text-xs text-slate-600 mt-0.5">সঞ্চয় প্রদানের নিয়মিততার ভিত্তিতে ৯০ জন সদস্যকে ৩টি শ্রেণিতে বিভক্ত করা হয়েছে।</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="togglePolicyDetails()" id="policyToggleBtn" class="inline-flex items-center gap-1.5 text-xs font-bold text-emeraldDeep bg-white hover:bg-emeraldLight border border-emeraldMid/30 px-3.5 py-2 rounded-xl transition-colors shrink-0 self-start sm:self-center">
+                                <span>সিদ্ধান্তের বিস্তারিত দেখুন</span>
+                                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <div id="policyDetailsBox" class="hidden mt-4 pt-4 border-t border-emeraldMid/20 grid md:grid-cols-3 gap-3 text-xs leading-relaxed">
+                            <div class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-3.5">
+                                <div class="font-bold text-emeraldDeep mb-1">ক্যাটাগরি ৩: ৮–১২ মাস (লভ্যাংশ পাবেন)</div>
+                                <p class="text-slate-700">ইতোমধ্যে ৮ থেকে ১২ মাস সঞ্চয় প্রদানকারী সদস্যরা কোনো অতিরিক্ত শর্ত ছাড়াই চলতি বছরের লভ্যাংশ পাওয়ার জন্য নিশ্চিতভাবে যোগ্য।</p>
+                            </div>
+                            <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-3.5">
+                                <div class="font-bold text-amber-900 mb-1">ক্যাটাগরি ২: ১–৭ মাস (১৫ ডিসেম্বরের শর্ত)</div>
+                                <p class="text-slate-700">আগামী ১৫ ডিসেম্বরের মধ্যে মোট ৮ মাসের সঞ্চয় পূর্ণ করলে চলতি বছরের পূর্ণ লভ্যাংশ পাবেন; অন্যথায় যোগ্য হবেন না।</p>
+                            </div>
+                            <div class="bg-red-50/80 border border-red-200 rounded-xl p-3.5">
+                                <div class="font-bold text-red-800 mb-1">ক্যাটাগরি ১: ০ মাস (লভ্যাংশ পাবেন না)</div>
+                                <p class="text-slate-700">চলতি বছরে কোনো মাসের নির্ধারিত সঞ্চয় প্রদান না করায় তাঁদের চলতি বছরের লভ্যাংশ সম্পূর্ণরূপে বাতিল করা হয়েছে।</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3-Category Filter Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <button type="button" onclick="setNoticeMemberCategory('cat3')" id="ncat-btn-cat3" class="text-left p-4 rounded-2xl border-2 border-emeraldMid bg-emeraldLight text-emeraldDeep shadow-md transition-all">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-bold text-emeraldMid">ক্যাটাগরি ৩ (৮–১২ মাস)</span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                            </div>
+                            <div class="text-xl font-bold text-emeraldDeep"><span id="catCount3">৫১</span> জন</div>
+                            <div class="text-[11px] text-emerald-700 font-medium mt-0.5">লভ্যাংশ পাবেন (নিশ্চিত)</div>
+                        </button>
+
+                        <button type="button" onclick="setNoticeMemberCategory('cat2')" id="ncat-btn-cat2" class="text-left p-4 rounded-2xl border border-amber-200 bg-white hover:border-amber-500 text-slate-800 shadow-sm transition-all">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-bold text-amber-700">ক্যাটাগরি ২ (১–৭ মাস)</span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                            </div>
+                            <div class="text-xl font-bold text-amber-900"><span id="catCount2">৩১</span> জন</div>
+                            <div class="text-[11px] text-amber-700 font-medium mt-0.5">১৫ ডিসেম্বরে ৮ মাস শর্ত</div>
+                        </button>
+
+                        <button type="button" onclick="setNoticeMemberCategory('cat1')" id="ncat-btn-cat1" class="text-left p-4 rounded-2xl border border-red-200 bg-white hover:border-red-500 text-slate-800 shadow-sm transition-all">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-bold text-red-700">ক্যাটাগরি ১ (০ মাস)</span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                            </div>
+                            <div class="text-xl font-bold text-red-800"><span id="catCount1">৮</span> জন</div>
+                            <div class="text-[11px] text-red-600 font-medium mt-0.5">লভ্যাংশ পাবেন না</div>
+                        </button>
+                    </div>
+
+                    <!-- Search & Count Bar for Categorized List -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+                        <div class="relative flex-1 max-w-md">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="noticeCatSearchInput" oninput="renderNoticeCategoryTable()" placeholder="এই ক্যাটাগরিতে নাম বা সদস্য নং খুঁজুন..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emeraldMid outline-none">
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs text-slate-500 flex items-center gap-1 bg-slate-100 px-3 py-1.5 rounded-xl">
+                                <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 text-emeraldMid"></i>
+                                <span>বিস্তারিত দেখতে নামের ওপর ট্যাপ করুন</span>
+                            </span>
+                            <div class="text-xs sm:text-sm font-semibold text-emeraldDeep bg-emeraldLight px-3.5 py-1.5 rounded-xl">
+                                প্রদর্শিত: <span id="noticeCatCountBadge">৫১</span> জন
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Categorized Members Table inside Notices -->
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-emeraldDeep text-white text-xs sm:text-sm">
+                                        <th class="py-3.5 px-4 font-semibold">সদস্য নং</th>
+                                        <th class="py-3.5 px-4 font-semibold">সদস্যের নাম ও ঠিকানা</th>
+                                        <th class="py-3.5 px-4 font-semibold">পরিশোধ / বকেয়া</th>
+                                        <th class="py-3.5 px-4 font-semibold">ক্যাটাগরি ও লভ্যাংশ</th>
+                                        <th class="py-3.5 px-4 font-semibold text-right">প্রোফাইল</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="noticeCatTableBody" class="divide-y divide-slate-100 text-sm">
+                                    <!-- Populated via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 5: কমিটি ও সদস্য (COMMITTEE & MEMBERS) ==================== -->
+        <section id="view-committee" class="tab-view-hidden py-10 sm:py-14">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                    <div>
+                        <span class="inline-block text-emeraldMid font-semibold text-xs sm:text-sm bg-emeraldLight px-3.5 py-1 rounded-full mb-2">পরিচালনা পর্ষদ ও তালিকা</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-emeraldDeep">কমিটি ও সদস্যবৃন্দ</h2>
+                        <p class="text-sm text-slate-600 mt-1">কার্যনির্বাহী কমিটি, মজলিসে শুরা এবং উদ্যোক্তা ও সাধারণ সদস্য তালিকা</p>
+                    </div>
+                    <button type="button" onclick="openAddMemberModal()" class="inline-flex items-center justify-center gap-2 bg-emeraldDeep hover:bg-emeraldMid text-white font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-colors text-sm shrink-0">
+                        <i data-lucide="user-plus" class="w-4 h-4 text-amber-300"></i>
+                        <span>+ নতুন সদস্য এন্ট্রি</span>
+                    </button>
+                </div>
+
+                <!-- Sub-tabs inside Committee & Members -->
+                <div class="flex flex-wrap gap-2 mb-8 bg-white p-1.5 rounded-2xl border border-slate-200 inline-flex shadow-sm">
+                    <button type="button" onclick="switchCommitteeSubTab('core')" id="subtab-core" class="px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-emeraldDeep text-white shadow-sm">
+                        কার্যনির্বাহী কমিটি (৫ জন)
+                    </button>
+                    <button type="button" onclick="switchCommitteeSubTab('exec')" id="subtab-exec" class="px-5 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-600 hover:text-emeraldDeep">
+                        মজলিসে শুরা (১২ জন)
+                    </button>
+                    <button type="button" onclick="switchCommitteeSubTab('members')" id="subtab-members" class="px-5 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-600 hover:text-emeraldDeep">
+                        সদস্য তালিকা (৯০ জন)
+                    </button>
+                </div>
+
+                <!-- Sub-view A & B: Core & Executive Committee Cards -->
+                <div id="committeeCardsContainer" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Sub-view C: Total Members Directory & Personal Information -->
+                <div id="membersTableContainer" class="hidden space-y-5">
+                    <!-- Total Members Summary Card -->
+                    <div class="bg-gradient-to-r from-emeraldDeep to-emeraldMid text-white rounded-2xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-2xl bg-white/15 border border-amber-300/40 flex items-center justify-center shrink-0">
+                                <i data-lucide="users" class="w-6 h-6 text-amber-300"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-medium text-emerald-100">সর্বমোট নিবন্ধিত সদস্য তালিকা</div>
+                                <div class="text-2xl font-bold"><span id="catCountAll">৯০</span> জন সদস্য</div>
+                            </div>
+                        </div>
+                        <button type="button" onclick="openNoticeCategoriesFromMembers()" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors self-start sm:self-center">
+                            <i data-lucide="bell" class="w-4 h-4 text-amber-300"></i>
+                            <span>লভ্যাংশের ৩ ক্যাটাগরি নোটিশে দেখুন</span>
+                        </button>
+                    </div>
+
+                    <!-- Search & Info Bar -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+                        <div class="relative flex-1 max-w-md">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="memberSearchInput" oninput="renderMembersTable()" placeholder="নাম, সদস্য নং, ঠিকানা বা মোবাইল দিয়ে খুঁজুন..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emeraldMid outline-none">
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs text-slate-500 flex items-center gap-1 bg-slate-100 px-3 py-1.5 rounded-xl">
+                                <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 text-emeraldMid"></i>
+                                <span>ব্যক্তিগত প্রোফাইল দেখতে নামের ওপর ট্যাপ করুন</span>
+                            </span>
+                            <div class="text-xs sm:text-sm font-semibold text-emeraldDeep bg-emeraldLight px-3.5 py-1.5 rounded-xl">
+                                প্রদর্শিত: <span id="membersCountBadge">৯০</span> জন
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Members Personal Directory Table -->
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-emeraldDeep text-white text-xs sm:text-sm">
+                                        <th class="py-3.5 px-4 font-semibold">সদস্য নং</th>
+                                        <th class="py-3.5 px-4 font-semibold">সদস্যের নাম</th>
+                                        <th class="py-3.5 px-4 font-semibold">ঠিকানা</th>
+                                        <th class="py-3.5 px-4 font-semibold">মোবাইল নম্বর</th>
+                                        <th class="py-3.5 px-4 font-semibold text-right">প্রোফাইল</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="membersTableBody" class="divide-y divide-slate-100 text-sm">
+                                    <!-- Populated via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 6: অনলাইন পেমেন্ট (PAYMENT) ==================== -->
+        <section id="view-payment" class="tab-view-hidden py-10 sm:py-14">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-8">
+                    <span class="inline-block text-emeraldMid font-semibold text-xs sm:text-sm bg-emeraldLight px-3.5 py-1 rounded-full mb-2">স্বচ্ছ লেনদেন</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-emeraldDeep">অনলাইন পেমেন্ট ও ডিজিটাল রশিদ</h2>
+                    <p class="text-sm text-slate-600 mt-1">বিকাশ, নগদ, রকেট বা ব্যাংক ট্রান্সফারের মাধ্যমে চাঁদা জমা দিয়ে তাৎক্ষণিক ডিজিটাল রশিদ সংগ্রহ করুন</p>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-6">
+                    <!-- Left: Payment Channels & Copy Number -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+                            <h3 class="text-base font-bold text-emeraldDeep mb-4 flex items-center gap-2">
+                                <i data-lucide="smartphone" class="w-5 h-5 text-emeraldMid"></i>
+                                <span>১. পেমেন্ট মাধ্যম নির্বাচন করুন</span>
+                            </h3>
+
+                            <div class="grid grid-cols-2 gap-2.5 mb-5">
+                                <button type="button" onclick="selectPayMethod('bkash')" id="pay-btn-bkash" class="pay-method-btn p-3 rounded-xl border-2 border-emeraldDeep bg-emeraldLight text-emeraldDeep font-bold text-sm transition-all">বিকাশ (bKash)</button>
+                                <button type="button" onclick="selectPayMethod('nagad')" id="pay-btn-nagad" class="pay-method-btn p-3 rounded-xl border border-slate-200 bg-white text-slate-700 font-semibold text-sm hover:border-emeraldMid transition-all">নগদ (Nagad)</button>
+                                <button type="button" onclick="selectPayMethod('rocket')" id="pay-btn-rocket" class="pay-method-btn p-3 rounded-xl border border-slate-200 bg-white text-slate-700 font-semibold text-sm hover:border-emeraldMid transition-all">রকেট (Rocket)</button>
+                                <button type="button" onclick="selectPayMethod('bank')" id="pay-btn-bank" class="pay-method-btn p-3 rounded-xl border border-slate-200 bg-white text-slate-700 font-semibold text-sm hover:border-emeraldMid transition-all">ব্যাংক ট্রান্সফার</button>
+                            </div>
+
+                            <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-2.5">
+                                <div class="flex items-center justify-between">
+                                    <span id="payChannelLabel" class="text-xs font-bold uppercase tracking-wider text-emeraldMid">বিকাশ (পার্সোনাল / মার্চেন্ট)</span>
+                                    <span class="text-[11px] bg-amber-100 text-amber-800 font-semibold px-2 py-0.5 rounded-full">অফিশিয়াল</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-2 bg-white p-3 rounded-xl border border-slate-200">
+                                    <span id="payAccountNumber" class="font-mono font-bold text-base sm:text-lg text-slate-900 select-all">01898-288200</span>
+                                    <button type="button" onclick="copyPayNumber()" class="inline-flex items-center gap-1 bg-emeraldDeep hover:bg-emeraldMid text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors shrink-0">
+                                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                        <span>কপি</span>
+                                    </button>
+                                </div>
+                                <p id="payAccountNote" class="text-xs text-slate-600 leading-relaxed">
+                                    বিকাশ অ্যাপ থেকে Send Money করুন এবং ডানপাশের ফর্মে আপনার Transaction ID জমা দিন।
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Submission Form -->
+                    <div class="lg:col-span-7">
+                        <form id="paymentForm" onsubmit="handlePaymentSubmit(event)" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+                            <h3 class="text-base font-bold text-emeraldDeep mb-2 flex items-center gap-2">
+                                <i data-lucide="file-check-2" class="w-5 h-5 text-emeraldMid"></i>
+                                <span>২. লেনদেনের তথ্য জমা দিন</span>
+                            </h3>
+
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">সদস্য আইডি <span class="text-red-500">*</span></label>
+                                    <input type="text" id="payMemberId" required placeholder="যেমন: AAP-001" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emeraldMid outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">সদস্যের নাম <span class="text-red-500">*</span></label>
+                                    <input type="text" id="payMemberName" required placeholder="আপনার পূর্ণ নাম" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emeraldMid outline-none">
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">পেমেন্টের ধরন <span class="text-red-500">*</span></label>
+                                    <select id="payType" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:border-emeraldMid outline-none">
+                                        <option value="মাসিক শেয়ার ও কল্যাণ ফান্ড (উভয়)">মাসিক শেয়ার ও কল্যাণ ফান্ড (উভয়)</option>
+                                        <option value="মাসিক শেয়ার">মাসিক শেয়ার</option>
+                                        <option value="কল্যাণ ফান্ড">কল্যাণ ফান্ড</option>
+                                        <option value="কর্জে হাসানাহ (Qard-e-Hasanah)">কর্জে হাসানাহ (Qard-e-Hasanah)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">মাস / সময়কাল <span class="text-red-500">*</span></label>
+                                    <input type="text" id="payMonth" required value="ডিসেম্বর ২০২৬" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emeraldMid outline-none">
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">টাকার পরিমাণ (৳) <span class="text-red-500">*</span></label>
+                                    <input type="number" id="payAmount" required min="50" placeholder="যেমন: 1000" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emeraldMid outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">প্রেরক নম্বর <span class="text-red-500">*</span></label>
+                                    <input type="text" id="paySender" required placeholder="01XXXXXXXXX" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emeraldMid outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">ট্রানজেকশন আইডি <span class="text-red-500">*</span></label>
+                                    <input type="text" id="payTrxId" required placeholder="যেমন: 8K9L2M4N" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-mono uppercase focus:border-emeraldMid outline-none">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full bg-gradient-to-r from-emeraldDeep to-emeraldMid hover:from-emeraldMid hover:to-emeraldDeep text-white font-bold py-3.5 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 text-sm sm:text-base">
+                                <i data-lucide="receipt" class="w-5 h-5 text-amber-300"></i>
+                                <span>পেমেন্ট জমা দিন ও ডিজিটাল রশিদ তৈরি করুন</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-emeraldDeep text-emerald-100 py-10 border-t-4 border-goldWarm mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 border-b border-white/15">
+                <div class="flex items-center gap-3.5">
+                    <div class="logo-emerald-box w-12 h-12 rounded-2xl overflow-hidden bg-emeraldMid/35 shadow-md border border-amber-300/60 shrink-0 p-0.5 flex items-center justify-center">
+                        <img src="Gemini_Generated_Image_5386vs5386vs5386.png" alt="আল-আমানাহ পরিষদ লোগো" class="custom-logo-img hidden w-full h-full object-cover object-top scale-110 mix-blend-screen" onload="onLogoImageLoaded(this)" onerror="onLogoImageError(this)">
+                        <svg class="custom-logo-svg w-full h-full" role="img" aria-label="আল-আমানাহ পরিষদ লোগো">
+                            <use href="#al-amanah-mark"></use>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white">আল-আমানাহ পরিষদ বাংলাদেশ</h3>
+                        <p class="text-xs text-amber-300 mt-0.5">ভ্রাতৃত্ব, বন্ধন, ঐক্য • স্থাপিত: ২০২৬ ইং</p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-5 text-xs sm:text-sm">
+                    <span class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-4 h-4 text-amber-300"></i> অস্থায়ী কার্যালয়: নন্দীপাড়া, বাসাবো, ঢাকা, বাংলাদেশ</span>
+                    <span class="flex items-center gap-1.5"><i data-lucide="phone" class="w-4 h-4 text-amber-300"></i> ০১৮৯৮-২৮৮২০০</span>
+                    <span class="flex items-center gap-1.5"><i data-lucide="mail" class="w-4 h-4 text-amber-300"></i> info@alamanaparishad.org</span>
+                </div>
+            </div>
+            <div class="pt-5 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-emerald-200/80">
+                <p>© ২০২৬ আল-আমানাহ পরিষদ বাংলাদেশ। সর্বস্বত্ব সংরক্ষিত।</p>
+                <p>মাল্টি-ট্যাব ওয়েব অ্যাপ্লিকেশন প্রোটোটাইপ</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MOBILE BOTTOM NAVIGATION BAR ==================== -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 shadow-lg px-1 py-1.5 grid grid-cols-6 gap-0.5">
+        <button type="button" onclick="switchTab('home')" data-tab="home" class="bottom-nav-btn flex flex-col items-center justify-center py-1 rounded-lg text-[10px] font-semibold">
+            <i data-lucide="home" class="w-4 h-4 mb-0.5"></i><span>হোম</span>
+        </button>
+        <button type="button" onclick="switchTab('constitution')" data-tab="constitution" class="bottom-nav-btn flex flex-col items-center justify-center py-1 rounded-lg text-[10px] font-semibold">
+            <i data-lucide="book-open" class="w-4 h-4 mb-0.5"></i><span>গঠনতন্ত্র</span>
+        </button>
+        <button type="button" onclick="switchTab('projects')" data-tab="projects" class="bottom-nav-btn flex flex-col items-center justify-center py-1 rounded-lg text-[10px] font-semibold">
+            <i data-lucide="briefcase" class="w-4 h-4 mb-0.5"></i><span>প্রজেক্ট</span>
+        </button>
+        <button type="button" onclick="switchTab('notices')" data-tab="notices" class="bottom-nav-btn flex flex-col items-center justify-center py-1 rounded-lg text-[10px] font-semibold">
+            <i data-lucide="bell" class="w-4 h-4 mb-0.5"></i><span>নোটিশ</span>
+        </button>
+        <button type="button" onclick="switchTab('committee')" data-tab="committee" class="bottom-nav-btn flex flex-col items-center justify-center py-1 rounded-lg text-[10px] font-semibold">
+            <i data-lucide="users" class="w-4 h-4 mb-0.5"></i><span>সদস্য</span>
+        </button>
+        <button type="button" onclick="switchTab('payment')" data-tab="payment" class="bottom-nav-btn flex flex-col items-center justify-center py-1 rounded-lg text-[10px] font-semibold">
+            <i data-lucide="wallet" class="w-4 h-4 mb-0.5"></i><span>পেমেন্ট</span>
+        </button>
+    </nav>
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- Generic Detail Modal (Project / Notice) -->
+    <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative">
+            <button type="button" onclick="closeModal('detailModal')" class="absolute top-4 right-4 p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <span id="detailBadge" class="inline-block text-xs font-bold px-3 py-1 rounded-full mb-3"></span>
+            <h3 id="detailTitle" class="text-xl font-bold text-emeraldDeep mb-2"></h3>
+            <p id="detailMeta" class="text-xs text-slate-500 mb-4"></p>
+            <p id="detailBody" class="text-sm text-slate-700 leading-relaxed mb-6"></p>
+            <button type="button" onclick="closeModal('detailModal')" class="w-full bg-emeraldDeep hover:bg-emeraldMid text-white font-semibold py-2.5 rounded-xl transition-colors text-sm">বন্ধ করুন</button>
+        </div>
+    </div>
+
+    <!-- Add New Member Modal -->
+    <div id="addMemberModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative">
+            <button type="button" onclick="closeModal('addMemberModal')" class="absolute top-4 right-4 p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <h3 class="text-lg font-bold text-emeraldDeep mb-4">নতুন সদস্য এন্ট্রি</h3>
+            <form onsubmit="handleAddMember(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">সদস্যের নাম *</label>
+                    <input type="text" id="newMemberName" required placeholder="পূর্ণ নাম লিখুন" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-emeraldMid">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">ঠিকানা / জেলা</label>
+                        <input type="text" id="newMemberAddress" value="ঢাকা" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-emeraldMid">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">মোবাইল নম্বর</label>
+                        <input type="text" id="newMemberPhone" placeholder="০১XXXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-emeraldMid">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">পরিশোধকৃত মাস (০ থেকে ১২)</label>
+                    <input type="number" id="newMemberPaidMonths" value="0" min="0" max="12" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-emeraldMid">
+                </div>
+                <button type="submit" class="w-full bg-emeraldDeep hover:bg-emeraldMid text-white font-bold py-2.5 rounded-xl transition-colors text-sm">তালিকায় যুক্ত করুন</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Individual Member Profile Modal -->
+    <div id="memberProfileModal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative my-auto border border-slate-200">
+            <button type="button" onclick="closeModal('memberProfileModal')" class="absolute top-4 right-4 p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <!-- Profile Header -->
+            <div class="flex items-center gap-4 pb-5 border-b border-slate-100 pr-8">
+                <div id="profAvatar" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emeraldDeep to-emeraldMid text-amber-300 flex items-center justify-center font-bold text-xl shrink-0 shadow-md">
+                    ০১
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                        <span id="profIdBadge" class="text-xs font-bold font-mono bg-emeraldLight text-emeraldDeep px-2.5 py-0.5 rounded-lg">সদস্য নং: ০১</span>
+                        <span id="profCatBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-lg"></span>
+                    </div>
+                    <h3 id="profName" class="text-xl font-bold text-slate-900 leading-tight"></h3>
+                    <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500 mt-1">
+                        <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-emeraldMid"></i> <span id="profAddress"></span></span>
+                        <span class="flex items-center gap-1"><i data-lucide="phone" class="w-3.5 h-3.5 text-emeraldMid"></i> <span id="profPhone"></span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paid vs Due Summary Cards -->
+            <div class="grid grid-cols-3 gap-3 my-5">
+                <div class="bg-emeraldLight/70 border border-emerald-200 rounded-2xl p-3 text-center">
+                    <div class="text-[11px] font-semibold text-emeraldDeep">পরিশোধিত</div>
+                    <div id="profPaidCount" class="text-xl font-bold text-emeraldDeep mt-0.5">০ মাস</div>
+                </div>
+                <div class="bg-red-50/80 border border-red-200 rounded-2xl p-3 text-center">
+                    <div class="text-[11px] font-semibold text-red-700">বকেয়া (১২ মাসে)</div>
+                    <div id="profDueCount" class="text-xl font-bold text-red-700 mt-0.5">০ মাস</div>
+                </div>
+                <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-3 text-center">
+                    <div class="text-[11px] font-semibold text-amber-800">অগ্রগতি</div>
+                    <div id="profPercent" class="text-xl font-bold text-amber-900 mt-0.5">০%</div>
+                </div>
+            </div>
+
+            <!-- Profit Eligibility Status Box -->
+            <div id="profEligibilityBox" class="rounded-2xl p-3.5 mb-5 text-xs leading-relaxed border">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- 12-Month Visual Savings Tracker -->
+            <div class="mb-6">
+                <div class="flex items-center justify-between mb-2.5">
+                    <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wide">মাসভিত্তিক সঞ্চয় বিবরণী (জানুয়ারি – ডিসেম্বর)</h4>
+                    <span id="profPeriodNote" class="text-[11px] font-medium text-emeraldMid"></span>
+                </div>
+                <div id="profMonthsGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                    <!-- 12 months rendered via JS -->
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button type="button" id="profPayNowBtn" class="flex-1 bg-gradient-to-r from-emeraldDeep to-emeraldMid hover:from-emeraldMid hover:to-emeraldDeep text-white font-bold py-3 rounded-xl shadow-sm transition-all text-sm flex items-center justify-center gap-2">
+                    <i data-lucide="wallet" class="w-4 h-4 text-amber-300"></i>
+                    <span>বকেয়া সঞ্চয় পরিশোধ করুন</span>
+                </button>
+                <button type="button" onclick="closeModal('memberProfileModal')" class="px-5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3 rounded-xl transition-colors text-sm">
+                    বন্ধ করুন
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Digital Receipt Modal -->
+    <div id="receiptModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div id="receiptPrintableArea" class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative border border-slate-200">
+            <button type="button" onclick="closeModal('receiptModal')" class="no-print absolute top-4 right-4 p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <div class="text-center border-b border-dashed border-slate-300 pb-4 mb-4">
+                <div class="logo-emerald-box w-16 h-16 rounded-2xl overflow-hidden bg-gradient-to-br from-emeraldDeep to-emeraldMid shadow-md border-2 border-goldWarm/60 mx-auto mb-2.5 p-1 flex items-center justify-center">
+                    <img src="Gemini_Generated_Image_5386vs5386vs5386.png" alt="আল-আমানাহ পরিষদ অফিসিয়াল লোগো" class="custom-logo-img hidden w-full h-full object-contain mix-blend-screen" onload="onLogoImageLoaded(this)" onerror="onLogoImageError(this)">
+                    <svg class="custom-logo-svg w-full h-full" role="img" aria-label="আল-আমানাহ পরিষদ অফিসিয়াল লোগো">
+                        <use href="#al-amanah-full-logo"></use>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold text-emeraldDeep">আল-আমানাহ পরিষদ বাংলাদেশ</h3>
+                <p class="text-xs text-slate-500">দাপ্তরিক ডিজিটাল রশিদ (Receipt) • নন্দীপাড়া, বাসাবো, ঢাকা</p>
+                <div class="mt-2.5 inline-flex items-center gap-1.5 bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full border border-amber-300">
+                    <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                    <span>যাচাইকরণ প্রক্রিয়াধীন (Pending Verification)</span>
+                </div>
+            </div>
+
+            <div class="space-y-2.5 text-sm mb-4">
+                <div class="flex justify-between"><span class="text-slate-500">রসিদ নং:</span><span id="recNo" class="font-bold font-mono text-slate-800"></span></div>
+                <div class="flex justify-between"><span class="text-slate-500">তারিখ:</span><span id="recDate" class="font-medium text-slate-800"></span></div>
+                <div class="flex justify-between"><span class="text-slate-500">সদস্য আইডি:</span><span id="recId" class="font-bold font-mono text-emeraldDeep"></span></div>
+                <div class="flex justify-between"><span class="text-slate-500">সদস্যের নাম:</span><span id="recName" class="font-bold text-slate-800"></span></div>
+                <div class="flex justify-between"><span class="text-slate-500">পেমেন্টের ধরন:</span><span id="recType" class="font-medium text-slate-800 text-right"></span></div>
+                <div class="flex justify-between"><span class="text-slate-500">মাস:</span><span id="recMonth" class="font-medium text-slate-800"></span></div>
+                <div class="flex justify-between"><span class="text-slate-500">মাধ্যম ও প্রেরক:</span><span id="recMethodSender" class="font-medium text-slate-800 text-right"></span></div>
+                <div class="flex justify-between"><span class="text-slate-500">ট্রানজেকশন আইডি:</span><span id="recTrx" class="font-bold font-mono bg-slate-100 px-2 py-0.5 rounded"></span></div>
+                <div class="pt-3 mt-2 border-t border-dashed border-slate-300 flex justify-between items-center">
+                    <span class="font-bold text-slate-700">মোট পরিশোধিত:</span>
+                    <span id="recAmount" class="font-bold text-2xl text-emeraldDeep">৳ ০</span>
+                </div>
+            </div>
+
+            <p class="text-[11px] text-slate-500 text-center bg-slate-50 p-2 rounded-lg mb-5">
+                গঠনতন্ত্রের লেনদেন নীতি অনুযায়ী সংগঠনের সকল আয় দাপ্তরিক রশিদের (Receipt) মাধ্যমে সংরক্ষণ করা হয়।
+            </p>
+
+            <div class="no-print flex gap-3">
+                <button type="button" onclick="window.print()" class="flex-1 bg-emeraldDeep hover:bg-emeraldMid text-white font-bold py-2.5 rounded-xl transition-colors text-sm flex items-center justify-center gap-1.5">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    <span>প্রিন্ট / PDF</span>
+                </button>
+                <button type="button" onclick="closeModal('receiptModal')" class="px-5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 rounded-xl transition-colors text-sm">বন্ধ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toastBox" class="hidden fixed bottom-20 lg:bottom-6 right-4 z-50 bg-emeraldDeep text-white px-4 py-3 rounded-xl shadow-xl border border-goldWarm/40 text-sm font-medium flex items-center gap-2">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-300"></i>
+        <span id="toastMessage"></span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // Initialize Lucide icons safely
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
+
+        // ---------------- 0. OFFICIAL PNG LOGO LOADER & BLEND HANDLER ----------------
+        function onLogoImageLoaded(imgEl) {
+            if (!imgEl || !imgEl.naturalWidth) return;
+            imgEl.classList.remove('hidden');
+            const fallbackSvg = imgEl.parentElement ? imgEl.parentElement.querySelector('.custom-logo-svg') : null;
+            if (fallbackSvg) fallbackSvg.classList.add('hidden');
+        }
+
+        function onLogoImageError(imgEl) {
+            if (!imgEl) return;
+            imgEl.classList.add('hidden');
+            const fallbackSvg = imgEl.parentElement ? imgEl.parentElement.querySelector('.custom-logo-svg') : null;
+            if (fallbackSvg) fallbackSvg.classList.remove('hidden');
+        }
+
+        function triggerLogoUpload() {
+            const input = document.getElementById('logoFileInput');
+            if (input) input.click();
+        }
+
+        function applyCustomLogoUrl(srcUrl) {
+            document.querySelectorAll('.custom-logo-img').forEach(function (imgEl) {
+                imgEl.src = srcUrl;
+            });
+        }
+
+        function handleLogoFileUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            try {
+                const objectUrl = URL.createObjectURL(file);
+                applyCustomLogoUrl(objectUrl);
+
+                // Persist in browser storage so the exact PNG stays applied across refreshes
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    try {
+                        localStorage.setItem('al_amanah_official_logo', e.target.result);
+                    } catch (storageErr) {
+                        // Ignore quota limits; active session objectUrl already applied
+                    }
+                };
+                reader.readAsDataURL(file);
+                showToast('আপনার মূল লোগোটি ওয়েবসাইটের সব জায়গায় যুক্ত হয়েছে!');
+            } catch (err) {
+                showToast('লোগো ফাইলটি লোড করতে সমস্যা হয়েছে।');
+            }
+            event.target.value = '';
+        }
+
+        // ---------------- 1. TAB NAVIGATION LOGIC ----------------
+        const allTabs = ['home', 'constitution', 'projects', 'notices', 'committee', 'payment'];
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        function switchTab(tabName) {
+            // Toggle views
+            allTabs.forEach(function (t) {
+                const section = document.getElementById('view-' + t);
+                if (!section) return;
+                if (t === tabName) {
+                    section.classList.remove('tab-view-hidden');
+                    section.classList.add('tab-view-active');
+                } else {
+                    section.classList.remove('tab-view-active');
+                    section.classList.add('tab-view-hidden');
+                }
+            });
+
+            // Update Desktop Nav Buttons
+            document.querySelectorAll('.nav-tab-btn').forEach(function (btn) {
+                if (btn.dataset.tab === tabName) {
+                    btn.className = 'nav-tab-btn px-3.5 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-1.5 bg-emeraldDeep text-white shadow-sm';
+                } else {
+                    btn.className = 'nav-tab-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-600 hover:text-emeraldDeep hover:bg-white';
+                }
+            });
+
+            // Update Mobile Slide-down Menu Buttons
+            document.querySelectorAll('.mobile-tab-btn').forEach(function (btn) {
+                if (btn.dataset.tab === tabName) {
+                    btn.className = 'mobile-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-left bg-emeraldDeep text-white';
+                } else {
+                    btn.className = 'mobile-tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-left text-slate-700 hover:bg-emeraldLight';
+                }
+            });
+
+            // Update Bottom Mobile Nav Buttons
+            document.querySelectorAll('.bottom-nav-btn').forEach(function (btn) {
+                if (btn.dataset.tab === tabName) {
+                    btn.className = 'bottom-nav-btn flex flex-col items-center justify-center py-1 rounded-lg text-[10px] font-bold text-emeraldDeep bg-emeraldLight';
+                } else {
+                    btn.className = 'bottom-nav-btn flex flex-col items-center justify-center py-1 rounded-lg text-[10px] font-medium text-slate-500';
+                }
+            });
+
+            mobileMenu.classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Constitution Filter & Print Logic
+        function filterConstitution(section) {
+            document.querySelectorAll('.const-pill').forEach(function (p) {
+                p.className = 'const-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-emeraldLight hover:text-emeraldDeep transition-all';
+            });
+            const activePill = document.getElementById('const-pill-' + section);
+            if (activePill) {
+                activePill.className = 'const-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emeraldDeep text-white transition-all';
+            }
+
+            document.querySelectorAll('[data-const-section]').forEach(function (el) {
+                if (section === 'all' || el.dataset.constSection === section) {
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+        }
+
+        function printConstitution() {
+            filterConstitution('all');
+            document.body.classList.add('printing-constitution');
+            window.print();
+            setTimeout(function () {
+                document.body.classList.remove('printing-constitution');
+            }, 500);
+        }
+
+        // ---------------- 2. PROJECTS DATA & RENDER ----------------
+        const projectsData = [
+            {
+                id: 1,
+                title: 'যৌথ ব্যবসা প্রজেক্ট',
+                status: 'চলমান',
+                statusClass: 'bg-emerald-100 text-emeraldDeep',
+                progress: 65,
+                budget: '৫,০০,০০০ ৳',
+                icon: 'sprout',
+                shortDesc: 'সদস্যদের মাসিক শেয়ার পুঁজি দিয়ে হালাল, স্বচ্ছ ও নিরাপদ যৌথ ব্যবসা পরিচালনা।',
+                fullDesc: 'কুরআন ও সুন্নাহর নির্দেশনানুযায়ী সদস্যদের সম্মিলিত মাসিক শেয়ার সঞ্চয়কে নিরাপদ ও হালাল ব্যবসায় বিনিয়োগ করা হচ্ছে। প্রতি ৬ মাস পরপর লাভ-ক্ষতির স্বচ্ছ হিসাব সদস্যদের সামনে উপস্থাপন করা হবে।'
+            },
+            {
+                id: 2,
+                title: 'কর্জে হাসানাহ ও কল্যাণ ফান্ড',
+                status: 'চলমান',
+                statusClass: 'bg-emerald-100 text-emeraldDeep',
+                progress: 85,
+                budget: 'স্থায়ী তহবিল',
+                icon: 'heart-handshake',
+                shortDesc: 'সদস্যদের আপদকালীন প্রয়োজন, চিকিৎসা ও সামাজিক কল্যাণে সুদমুক্ত কর্জে হাসানাহ।',
+                fullDesc: 'মূল শেয়ার ফান্ডের বাইরে পৃথকভাবে পরিচালিত কল্যাণ ফান্ড ও কর্জে হাসানাহ তহবিলের মাধ্যমে সংগঠনের কোনো সদস্য বা তাঁর পরিবার আকস্মিক বিপদে পড়লে তাৎক্ষণিক মানবিক সহায়তা প্রদান করা হয়।'
+            },
+            {
+                id: 3,
+                title: 'ভবিষ্যৎ বৃহৎ বিনিয়োগ প্রজেক্ট',
+                status: 'পরিকল্পিত',
+                statusClass: 'bg-amber-100 text-amber-800',
+                progress: 25,
+                budget: '১৫,০০,০০০ ৳',
+                icon: 'building-2',
+                shortDesc: '২০২৬–২০৩০ মেয়াদে দীর্ঘমেয়াদি সঞ্চয়ের মাধ্যমে নিজস্ব বাণিজ্যিক প্রতিষ্ঠান স্থাপন।',
+                fullDesc: 'আমাদের দীর্ঘমেয়াদি ভিশনের অংশ হিসেবে ২০২৬ থেকে ২০৩০ মেয়াদের মধ্যে সকল সদস্যের সম্মিলিত পুঁজিতে একটি আধুনিক ও টেকসই বাণিজ্যিক প্রতিষ্ঠান গড়ে তোলার পরিকল্পনা চলমান রয়েছে।'
+            }
+        ];
+
+        function renderProjects() {
+            const container = document.getElementById('projectsGrid');
+            if (!container) return;
+            container.innerHTML = projectsData.map(function (p) {
+                return `
+                    <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 rounded-2xl bg-emeraldLight text-emeraldMid flex items-center justify-center">
+                                    <i data-lucide="${p.icon}" class="w-6 h-6"></i>
+                                </div>
+                                <span class="text-xs font-bold px-3 py-1 rounded-full ${p.statusClass}">${p.status}</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-emeraldDeep mb-2">${p.title}</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-5">${p.shortDesc}</p>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1.5">
+                                <span>লক্ষ্যমাত্রা: ${p.budget}</span>
+                                <span class="text-emeraldMid">${p.progress}%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-5">
+                                <div class="h-full bg-gradient-to-r from-emeraldDeep to-emeraldMid rounded-full" style="width: ${p.progress}%"></div>
+                            </div>
+                            <button type="button" onclick="openProjectDetail(${p.id})" class="w-full py-2.5 rounded-xl bg-emeraldLight hover:bg-emeraldDeep text-emeraldDeep hover:text-white font-semibold text-sm transition-colors">
+                                বিস্তারিত দেখুন
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function openProjectDetail(id) {
+            const p = projectsData.find(function (item) { return item.id === id; });
+            if (!p) return;
+            document.getElementById('detailBadge').className = 'inline-block text-xs font-bold px-3 py-1 rounded-full mb-3 ' + p.statusClass;
+            document.getElementById('detailBadge').textContent = p.status;
+            document.getElementById('detailTitle').textContent = p.title;
+            document.getElementById('detailMeta').textContent = 'বাজেট / লক্ষ্য: ' + p.budget + ' • অগ্রগতি: ' + p.progress + '%';
+            document.getElementById('detailBody').textContent = p.fullDesc;
+            document.getElementById('detailModal').classList.remove('hidden');
+        }
+
+        // ---------------- 3. NOTICES DATA & FILTER ----------------
+        const noticesData = [
+            {
+                id: 1,
+                category: 'সভা',
+                catClass: 'bg-amber-100 text-amber-800',
+                date: '১২ ডিসেম্বর, ২০২৬',
+                title: 'মজলিসে শুরার মাসিক সাধারণ সভা (প্রতি ইংরেজি মাসের প্রথম শুক্রবার এশার পর)',
+                body: 'গঠনতন্ত্রের নিয়ম অনুযায়ী মজলিসে শুরার মাসিক সাধারণ সভা প্রতি ইংরেজি মাসের প্রথম শুক্রবার এশার নামাজের পর নন্দীপাড়া, বাসাবো অস্থায়ী কার্যালয়ে অনুষ্ঠিত হবে। সকল শুরা সদস্যকে যথাসময়ে উপস্থিত থাকার জন্য অনুরোধ করা হলো।'
+            },
+            {
+                id: 2,
+                category: 'জরুরি',
+                catClass: 'bg-red-100 text-red-700',
+                date: '১০ ডিসেম্বর, ২০২৬',
+                title: 'চলতি মাসের শেয়ার ও কল্যাণ ফান্ডের চাঁদা পরিশোধ বিজ্ঞপ্তি',
+                body: 'সকল সম্মানিত সদস্যকে জানানো যাচ্ছে যে, প্রতি মাসের ১০ তারিখের মধ্যে মাসিক শেয়ার ও কল্যাণ ফান্ডের চাঁদা পরিশোধ করতে হবে। বিকাশ, নগদ, রকেট বা ব্যাংক ট্রান্সফারের মাধ্যমে টাকা পাঠিয়ে অনলাইন পেমেন্ট ট্যাবে ট্রানজেকশন আইডি জমা দিয়ে দাপ্তরিক রশিদ (Receipt) সংগ্রহ করুন।'
+            },
+            {
+                id: 3,
+                category: 'সাধারণ',
+                catClass: 'bg-emeraldLight text-emeraldDeep',
+                date: '০২ ডিসেম্বর, ২০২৬',
+                title: 'বার্ষিক সাধারণ সভা ও তথ্য হালনাগাদ প্রসঙ্গে',
+                body: 'গঠনতন্ত্র অনুযায়ী সাধারণ সদস্যদের বার্ষিক সাধারণ সভা বছরে একবার অনুষ্ঠিত হবে। সকল সদস্যকে নিজ নিজ মোবাইল নম্বর ও ঠিকানা যাচাই করে সেক্রেটারি বরাবর নিশ্চিত করার অনুরোধ করা হলো।'
+            }
+        ];
+
+        let currentNoticeCategory = 'সব';
+
+        function setNoticeFilter(cat) {
+            currentNoticeCategory = cat;
+            document.querySelectorAll('.notice-cat-btn').forEach(function (btn) {
+                if (btn.dataset.noticeCat === cat) {
+                    btn.className = 'notice-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emeraldDeep text-white transition-all';
+                } else {
+                    btn.className = 'notice-cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-600 hover:border-emeraldMid transition-all';
+                }
+            });
+            renderNotices();
+        }
+
+        function renderNotices() {
+            const container = document.getElementById('noticesList');
+            if (!container) return;
+            const query = (document.getElementById('noticeSearchInput').value || '').toLowerCase();
+
+            const filtered = noticesData.filter(function (n) {
+                const matchesCat = currentNoticeCategory === 'সব' || n.category === currentNoticeCategory;
+                const matchesText = n.title.toLowerCase().includes(query) || n.body.toLowerCase().includes(query);
+                return matchesCat && matchesText;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">কোনো নোটিশ পাওয়া যায়নি।</div>';
+                return;
+            }
+
+            container.innerHTML = filtered.map(function (n) {
+                return `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm hover:border-emeraldMid/50 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-lg ${n.catClass}">${n.category}</span>
+                                <span class="text-xs text-slate-500 flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5"></i> ${n.date}</span>
+                            </div>
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900">${n.title}</h3>
+                            <p class="text-sm text-slate-600 line-clamp-2">${n.body}</p>
+                        </div>
+                        <button type="button" onclick="openNoticeDetail(${n.id})" class="shrink-0 self-start sm:self-center px-4 py-2 rounded-xl bg-emeraldLight hover:bg-emeraldDeep text-emeraldDeep hover:text-white font-semibold text-xs sm:text-sm transition-colors">
+                            বিস্তারিত পড়ুন
+                        </button>
+                    </div>
+                `;
+            }).join('');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function openNoticeDetail(id) {
+            const n = noticesData.find(function (item) { return item.id === id; });
+            if (!n) return;
+            document.getElementById('detailBadge').className = 'inline-block text-xs font-bold px-3 py-1 rounded-full mb-3 ' + n.catClass;
+            document.getElementById('detailBadge').textContent = n.category;
+            document.getElementById('detailTitle').textContent = n.title;
+            document.getElementById('detailMeta').textContent = 'প্রকাশের তারিখ: ' + n.date;
+            document.getElementById('detailBody').textContent = n.body;
+            document.getElementById('detailModal').classList.remove('hidden');
+        }
+
+        // ---------------- 4. COMMITTEE & MEMBERS ----------------
+        const coreCommittee = [
+            { name: 'হাফেজ আব্দুল্লাহ', role: 'সভাপতি', tag: 'কার্যনির্বাহী কমিটি' },
+            { name: 'মাওলানা উমরে আওয়াল আকন্দ', role: 'সহ-সভাপতি', tag: 'কার্যনির্বাহী কমিটি' },
+            { name: 'মাওলানা মেহেদী হাসান জীম', role: 'সেক্রেটারি', tag: 'কার্যনির্বাহী কমিটি' },
+            { name: 'মাওলানা আবু বকর সিদ্দীক', role: 'সহকারী সেক্রেটারি', tag: 'কার্যনির্বাহী কমিটি' },
+            { name: 'মাওলানা মোস্তাকিম বিল্লাহ', role: 'ক্যাশিয়ার', tag: 'কার্যনির্বাহী কমিটি' }
+        ];
+
+        const execCommittee = [
+            { name: 'হাফেজ আব্দুল্লাহ', role: 'মজলিসে শুরা সদস্য (সভাপতি)', tag: 'মজলিসে শুরা' },
+            { name: 'মাওলানা উমরে আওয়াল আকন্দ', role: 'মজলিসে শুরা সদস্য (সহ-সভাপতি)', tag: 'মজলিসে শুরা' },
+            { name: 'মাওলানা মেহেদী হাসান জীম', role: 'মজলিসে শুরা সদস্য (সেক্রেটারি)', tag: 'মজলিসে শুরা' },
+            { name: 'মাওলানা আবু বকর সিদ্দীক', role: 'মজলিসে শুরা সদস্য (সহকারী সেক্রেটারি)', tag: 'মজলিসে শুরা' },
+            { name: 'মাওলানা মোস্তাকিম বিল্লাহ', role: 'মজলিসে শুরা সদস্য (ক্যাশিয়ার)', tag: 'মজলিসে শুরা' },
+            { name: 'মুফতি মোহাম্মদুল্লাহ', role: 'মজলিসে শুরা সদস্য (নির্বাচন তদারক)', tag: 'মজলিসে শুরা' },
+            { name: 'মাওলানা আশরাফুল ইসলাম', role: 'মজলিসে শুরা সদস্য', tag: 'মজলিসে শুরা' },
+            { name: 'মাওলানা কায়কোবাদ', role: 'মজলিসে শুরা সদস্য', tag: 'মজলিসে শুরা' },
+            { name: 'মাওলানা আসাদুজ্জামান নূর', role: 'মজলিসে শুরা সদস্য', tag: 'মজলিসে শুরা' },
+            { name: 'মাওলানা সোহেল আহমেদ', role: 'মজলিসে শুরা সদস্য', tag: 'মজলিসে শুরা' },
+            { name: 'মাওলানা জায়েদ আহমেদ', role: 'মজলিসে শুরা সদস্য', tag: 'মজলিসে শুরা' },
+            { name: 'মাওলানা মিসবাহুল ইসলাম', role: 'মজলিসে শুরা সদস্য', tag: 'মজলিসে শুরা' }
+        ];
+
+        // Bengali Numeral Helper
+        function toBnNum(num) {
+            const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+            return String(num).replace(/\d/g, function (d) { return bnDigits[d]; });
+        }
+
+        const bnMonthNames = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+
+        // Complete 90 Members Savings Data from PDF (সদস্যদের সঞ্চয়ের তালিকা-1.pdf)
+        let membersList = [
+            // ক্যাটাগরি ১: ০ মাস (৮ জন)
+            { no: '০৩', name: 'জাকারিয়া আল কাউছার', address: 'গাজিপুর', phone: '০১৭৭৩৪৪৯৫৯০', paid: 0, period: 'কোনো মাস পরিশোধ করা হয়নি' },
+            { no: '০৮', name: 'কায়কোবাদ', address: 'নেত্রকোনা', phone: '০১৭৯৭১১৮৭৫৯', paid: 0, period: 'কোনো মাস পরিশোধ করা হয়নি' },
+            { no: '১২', name: 'রুমান আলী', address: 'নারায়নগঞ্জ', phone: 'নেই', paid: 0, period: 'কোনো মাস পরিশোধ করা হয়নি' },
+            { no: '৬৫', name: 'ইযযুদ্দীন গালিব', address: 'কিশোরগঞ্জ', phone: '০১৯৮৪৫১৩২৮৪', paid: 0, period: 'কোনো মাস পরিশোধ করা হয়নি' },
+            { no: '৭৪', name: 'শাহিদুর রহমান', address: 'জামালপুর', phone: '০১৭৭৯৬২৪৫৫০', paid: 0, period: 'কোনো মাস পরিশোধ করা হয়নি' },
+            { no: '৭৭', name: 'যায়েদ আহমদ', address: 'কিশোরগঞ্জ', phone: '০১৭২৭৫০১২১০', paid: 0, period: 'কোনো মাস পরিশোধ করা হয়নি' },
+            { no: '৮৯', name: 'মোঃ মাহমুদুল হাসান', address: 'গাইবান্ধা', phone: 'নেই', paid: 0, period: 'কোনো মাস পরিশোধ করা হয়নি' },
+            { no: '৯০', name: 'মোহাম্মদুল্লাহ', address: 'মোমেনশাহী', phone: '০১৬২১৩২৭০৮৯', paid: 0, period: 'কোনো মাস পরিশোধ করা হয়নি' },
+
+            // ক্যাটাগরি ২: ১ থেকে ৭ মাস (৩১ জন)
+            { no: '০৪', name: 'সোহেল আহমদ', address: 'জামালপুর', phone: '০১৭৭৫৭৮১২৫', paid: 7, period: 'জানুয়ারি থেকে জুলাই পর্যন্ত' },
+            { no: '০৫', name: 'তারেক আজিজ', address: 'ময়মনসিংহ', phone: '০১৭৯০৩৪৩০৭৩', paid: 7, period: 'জানুয়ারি থেকে জুলাই পর্যন্ত' },
+            { no: '০৬', name: 'জাহিদুল ইসলাম', address: 'বরিশাল', phone: '০১৭০৭৫৫৭১০৫', paid: 4, period: 'জানুয়ারি থেকে এপ্রিল পর্যন্ত' },
+            { no: '০৭', name: 'আবু তালহা', address: 'কিশোরগঞ্জ', phone: '০১৬১২৫৮৩৪৭', paid: 1, period: 'এপ্রিল মাস পর্যন্ত' },
+            { no: '১০', name: 'আহমদুল্লাহ', address: 'ময়মনসিংহ', phone: '০১৪০০৬৮১৯৩৯', paid: 6, period: 'জানুয়ারি থেকে জুন পর্যন্ত (৬ মাস)' },
+            { no: '১১', name: 'ফিরোজ আহমদ', address: 'জামালপুর', phone: '০১৭৪৬৭৪৯৯৩২', paid: 6, period: 'জানুয়ারি থেকে জুন পর্যন্ত' },
+            { no: '১৩', name: 'ইকরামুল হক', address: 'চাঁদপুর', phone: '০১৩২৩২০৬৯৭৯', paid: 5, period: 'জানুয়ারি থেকে মে পর্যন্ত' },
+            { no: '১৫', name: 'আমির উদ্দিন সোহেল', address: 'ভোলা', phone: '০১৭২৬৯৩৪৩১৬', paid: 4, period: 'জানুয়ারি থেকে এপ্রিল পর্যন্ত' },
+            { no: '৩৩', name: 'জাহিদুল ইসলাম রায়হান', address: 'মুন্সীগঞ্জ', phone: '০১৭৯০২০৮৮০ / ০১৭৯০৫৪৪৫৬৫', paid: 3, period: 'জানুয়ারি থেকে মার্চ পর্যন্ত' },
+            { no: '৩৮', name: 'রেজাউল করিম', address: 'কুমিল্লা', phone: '০১৭৯৫৪১৯৯২৬', paid: 3, period: 'জানুয়ারি থেকে মার্চ পর্যন্ত' },
+            { no: '৩৯', name: 'সিদরাতুল মুনতাহা', address: 'কুমিল্লা', phone: '০১৬৩৬০৬৯০১৬', paid: 3, period: 'জানুয়ারি থেকে মার্চ পর্যন্ত' },
+            { no: '৪০', name: 'ফয়সাল হাজারী', address: 'কুমিল্লা', phone: '০১৬০৩২৩৬৪৫৯', paid: 4, period: 'জানুয়ারি থেকে এপ্রিল পর্যন্ত' },
+            { no: '৪১', name: 'ইমরান হোসাইন', address: 'ভোলা', phone: '০১৭৫৫৭৩৬৫৮০', paid: 2, period: 'জানুয়ারি থেকে ফেব্রুয়ারি পর্যন্ত' },
+            { no: '৪৬', name: 'মাহমুদুর রহমান', address: 'জামালপুর', phone: '০১৮২৬৪২৫৪১৬', paid: 3, period: 'জানুয়ারি থেকে মার্চ পর্যন্ত (৩ মাস)' },
+            { no: '৪৭', name: 'আলমগীর হোসেন', address: 'ঢাকা', phone: '০১৭৩৬৩৮৪৪০', paid: 6, period: 'জানুয়ারি থেকে জুন পর্যন্ত' },
+            { no: '৪৮', name: 'আব্দুল্লাহ মাহদী', address: 'মাদারীপুর', phone: '০১৭০৪৭৪২১২৪', paid: 4, period: 'জানুয়ারি থেকে এপ্রিল পর্যন্ত' },
+            { no: '৫২', name: 'শাফায়াতুল্লাহ', address: 'ঝিনাইদহ', phone: '০১৯৩৯৮৩০৮১৮', paid: 5, period: 'জানুয়ারি থেকে মে পর্যন্ত' },
+            { no: '৫৩', name: 'জেরিন জান্নাত', address: 'ঢাকা', phone: '০১৩৪১৭৫৯৭১১', paid: 5, period: 'জানুয়ারি থেকে মে পর্যন্ত' },
+            { no: '৫৪', name: 'মেহেদী হাসান জীম', address: 'ঢাকা', phone: '০১৭৬৬৫০৫২৯১', paid: 5, period: 'জানুয়ারি থেকে মে পর্যন্ত' },
+            { no: '৫৫', name: 'আনোয়ার হোসাইন', address: 'জামালপুর', phone: '০১৭৫৯৬৯২৪১৪', paid: 1, period: 'জানুয়ারি মাস পর্যন্ত' },
+            { no: '৫৯', name: 'আবদুল কাদের', address: 'কিশোরগঞ্জ', phone: '০১৮২৮১০৪৪০১', paid: 2, period: 'জানুয়ারি থেকে ফেব্রুয়ারি পর্যন্ত' },
+            { no: '৬০', name: 'মোহাম্মদ বিন হাসান', address: 'কিশোরগঞ্জ', phone: '০১৯৫৭২১৫৭০৭', paid: 5, period: 'জানুয়ারি থেকে মে পর্যন্ত' },
+            { no: '৬১', name: 'আশরাফ আলী', address: 'নারায়নগঞ্জ', phone: '০১৭২৭৫১২২০৮', paid: 6, period: 'জানুয়ারি থেকে জুন পর্যন্ত' },
+            { no: '৬৬', name: 'সাব্বির হাসান', address: 'বি-বাড়ীয়া', phone: '০১৮৭০০০৬০৬৪', paid: 5, period: 'জানুয়ারি থেকে মে পর্যন্ত' },
+            { no: '৭০', name: 'দেলোয়ার হোসেন', address: 'লক্ষ্মীপুর', phone: '০১৬০৮৭৭৮২২৭৬', paid: 1, period: 'জানুয়ারি মাস পর্যন্ত' },
+            { no: '৭১', name: 'রইসুল ইসলাম', address: 'গাইবান্ধা', phone: '০১৭০৪২৮৫৫৫০', paid: 2, period: 'জানুয়ারি থেকে ফেব্রুয়ারি পর্যন্ত' },
+            { no: '৭৩', name: 'আল মামুন (আনোয়ার)', address: 'গাইবান্ধা', phone: '০১৭৬৮০৫২৮০০', paid: 2, period: 'জানুয়ারি থেকে ফেব্রুয়ারি পর্যন্ত' },
+            { no: '৭৫', name: 'আল আমিন', address: 'নন্দিপাড়া', phone: '০১৭১০৬০৯৬০৯', paid: 2, period: 'জানুয়ারি থেকে ফেব্রুয়ারি পর্যন্ত' },
+            { no: '৭৯', name: 'মারুফ হাসান', address: 'চুয়াডাঙ্গা', phone: '০১৯৮৯২৬৮৮৭২', paid: 5, period: 'জানুয়ারি থেকে মে পর্যন্ত' },
+            { no: '৮১', name: 'সাখাওয়াত হোসাইন', address: 'ফরিদপুর', phone: 'নেই', paid: 5, period: 'জানুয়ারি থেকে মে পর্যন্ত' },
+            { no: '৮৫', name: 'মোঃ অলিউল্লাহ নবাব', address: 'কিশোরগঞ্জ', phone: '০১৩২৭৪৫১৫৬৮', paid: 6, period: 'জানুয়ারি থেকে জুন পর্যন্ত' },
+
+            // ক্যাটাগরি ৩: ৮ থেকে ১২ মাস (৫১ জন)
+            { no: '০১', name: 'মোস্তাকিম বিল্লাহ', address: 'বি-বাড়ীয়া', phone: '০১৩১৭৮৬৩২৯৩', paid: 9, period: 'জানুয়ারি থেকে সেপ্টেম্বর পর্যন্ত' },
+            { no: '০২', name: 'শাব্বির আহমদ', address: 'কুমিল্লা', phone: '০১৮৬৫', paid: 12, period: 'জানুয়ারি থেকে ডিসেম্বর পর্যন্ত' },
+            { no: '০৯', name: 'ইউসুফ হাসান', address: 'মুন্সিগঞ্জ', phone: '০১৭৫৮২২৬৪০১ / ০১৮৩০৬৬৫২২২', paid: 8, period: 'জানুয়ারি থেকে অক্টোবর পর্যন্ত (৮ মাস)' },
+            { no: '১৪', name: 'তানভীর আহমদ', address: 'ময়মনসিংহ', phone: '০১৭৪৩১৬১৪৬৯', paid: 9, period: 'জানুয়ারি থেকে সেপ্টেম্বর পর্যন্ত' },
+            { no: '১৬', name: 'আমান উল্লাহ', address: 'বি-বাড়ীয়া', phone: '০১৩০২০৪২৬৪৮', paid: 10, period: 'জানুয়ারি থেকে অক্টোবর পর্যন্ত' },
+            { no: '১৭', name: 'আমান উল্লাহ', address: 'বরিশাল', phone: '০১৮১২০৭১০৯০', paid: 10, period: 'জানুয়ারি থেকে অক্টোবর পর্যন্ত' },
+            { no: '১৮', name: 'হাসিবুল ইসলাম', address: 'রাজশাহী', phone: '০১৭৮১৯৭২৪৭৭', paid: 11, period: 'জানুয়ারি থেকে নভেম্বর পর্যন্ত' },
+            { no: '১৯', name: 'আঃ আল মাসুদ আকন্দ', address: 'শেরপুর', phone: '০১৭১৮৩৫৬৫৪৩', paid: 10, period: 'জানুয়ারি থেকে অক্টোবর পর্যন্ত' },
+            { no: '২০', name: 'উমর আউয়াল আকন্দ', address: 'শেরপুর', phone: '০১৩১৩৬৫২৭৩৬', paid: 10, period: 'জানুয়ারি থেকে অক্টোবর পর্যন্ত' },
+            { no: '২১', name: 'মোঃ মাসরুর হোসাইন', address: 'কুমিল্লা', phone: '০১৩৩৯১৫২১২৩', paid: 10, period: 'জানুয়ারি থেকে অক্টোবর পর্যন্ত' },
+            { no: '২২', name: 'মোঃ আবদুল্লাহ', address: 'জামালপুর', phone: '০১৭১০৭৩১৬৫৯', paid: 12, period: 'জানুয়ারি থেকে ডিসেম্বর পর্যন্ত' },
+            { no: '২৩', name: 'নাইমুর রহমান', address: 'জামালপুর', phone: '০১৭১০৭৩১৬৫৯', paid: 12, period: 'জানুয়ারি থেকে ডিসেম্বর পর্যন্ত' },
+            { no: '২৪', name: 'ফাইয়াজ হোসেন নোমান', address: 'জামালপুর', phone: '০১৭১০৭৩১৬৫৯', paid: 12, period: 'জানুয়ারি থেকে ডিসেম্বর পর্যন্ত' },
+            { no: '২৫', name: 'আবু বকর সিদ্দীক', address: 'মাদারীপুর', phone: '০১৯৭৬১৬৪৪১৬', paid: 8, period: 'জানুয়ারি থেকে আগস্ট পর্যন্ত' },
+            { no: '২৬', name: 'আবু নাইম হাসান', address: 'কুমিল্লা', phone: '০১৩৩৯৩০৬০৮৩', paid: 12, period: 'জানুয়ারি থেকে ডিসেম্বর পর্যন্ত' },
+            { no: '২৭', name: 'আবদুল্লাহ আল হাদী', address: 'বি-বাড়ীয়া', phone: '০১৮৮৬১০০০৩৮', paid: 12, period: 'জানুয়ারি থেকে ডিসেম্বর পর্যন্ত' },
+            { no: '২৮', name: 'নুরুল ইসলাম', address: 'বি-বাড়ীয়া', phone: '৯৬৬৫৭২৪৮১৪১২', paid: 9, period: 'জানুয়ারি থেকে সেপ্টেম্বর পর্যন্ত' },
+            { no: '২৯', name: 'মোছাঃ মার্জিয়া আফরিন ইকরা', address: 'বি-বাড়ীয়া', phone: '০১৬৪৪১৬৯৩২৬', paid: 12, period: 'জানুয়ারি থেকে ডিসেম্বর পর্যন্ত' },
+            { no: '৩০', name: 'তাহিয়া কবির', address: 'বি-বাড়ীয়া', phone: '০১৩৯৬৯২৬২৯৪', paid: 9, period: 'জানুয়ারি থেকে সেপ্টেম্বর পর্যন্ত' },
+            { no: '৩১', name: 'তাসলিমা কবির', address: 'বি-বাড়ীয়া', phone: '০১৭৫৪৬৯০৫৬৪', paid: 11, period: 'জানুয়ারি থেকে নভেম্বর পর্যন্ত' },
+            { no: '৩২', name: 'নাইমুর রহমান দিগন্ত', address: 'বি-বাড়ীয়া', phone: '০১৬৩০০৮০৫২৪', paid: 11, period: 'জানুয়ারি থেকে নভেম্বর পর্যন্ত' },
+            { no: '৩৪', name: 'সাদিকুল ইসলাম', address: 'ময়মনসিংহ', phone: '০১৯৭৯০২০৮৮০', paid: 12, period: 'জানুয়ারি থেকে ডিসেম্বর পর্যন্ত' },
+            { no: '৩৫', name: 'আশরাফুল ইসলাম', address: 'ময়মনসিংহ', phone: '০১৬০৩৭৯১৯৭১', paid: 12, period: 'জানুয়ারি থেকে ডিসেম্বর পর্যন্ত' },
+            { no: '৩৬', name: 'আসাদুজ্জামান নূর', address: 'ঠাকুরগাঁও', phone: '০১৭৬৪৮১৫৯০২', paid: 9, period: 'জানুয়ারি থেকে সেপ্টেম্বর পর্যন্ত' },
+            { no: '৩৭', name: 'মিসবাহুল ইসলাম', address: 'টাঙ্গাইল', phone: '০১৮২০৪৩৩৪২২', paid: 9, period: 'জানুয়ারি থেকে সেপ্টেম্বর পর্যন্ত' },
+            { no: '৪২', name: 'মুহাম্মদ', address: 'নোয়াখালী', phone: 'নেই', paid: 12, period: 'জানুয়ারি থেকে ডিসেম্বর পর্যন্ত' },
+            { no: '৪৩', name: 'জুনায়েদ হোসাইন', address: 'চাঁদপুর', phone: '০১৭৩১১৬৫২৬০', paid: 9, period: 'জানুয়ারি থেকে সেপ্টেম্বর পর্যন্ত' },
+            { no: '৪৪', name: 'জুবায়ের আহমেদ', address: 'ফরিদপুর', phone: '০১৭৪৫১৪৫৩৮৩', paid: 9, period: 'জানুয়ারি থেকে সেপ্টেম্বর পর্যন্ত' },
+            { no: '৪৫', name: 'আরাফাত হোসাইন', address: 'ঢাকা', phone: '০১৭৩৪১১১৯৬৮', paid: 11, period: 'জানুয়ারি থেকে নভেম্বর পর্যন্ত' },
+            { no: '৪৯', name: 'মাহমুদুল হাসান', address: 'পিরোজপুর', phone: '০১৭৬২২১৬২১৯', paid: 8, period: 'জানুয়ারি থেকে আগস্ট পর্যন্ত' },
+            { no: '৫০', name: 'মাহদী হাসান', address: 'মাদারীপুর', phone: '০১৬১৯৩৬৬০৩০', paid: 8, period: 'জানুয়ারি থেকে আগস্ট পর্যন্ত' },
+            { no: '৫১', name: 'মাসুদ হাসান', address: 'শেরপুর', phone: 'নেই', paid: 9, period: 'জানুয়ারি থেকে সেপ্টেম্বর পর্যন্ত' },
+            { no: '৫৬', name: 'কেফায়াতুল্লাহ কাশাফী', address: 'কুমিল্লা', phone: 'নেই', paid: 9, period: 'জানুয়ারি থেকে সেপ্টেম্বর পর্যন্ত' },
+            { no: '৫৭', name: 'রউফুল ইসলাম নাইম', address: 'গাজিপুর', phone: '০১৬৪৭৬২৩৬৭৩', paid: 10, period: 'জানুয়ারি থেকে অক্টোবর পর্যন্ত' },
+            { no: '৫৮', name: 'আবু সাঈদ হৃদয়', address: 'হোমনাশি', phone: '০১৬২৫২৫৮৪৯৯', paid: 11, period: 'জানুয়ারি থেকে নভেম্বর পর্যন্ত' },
+            { no: '৬২', name: 'আরমান হোসেন', address: 'নাটোর', phone: '০১৩৩২০৭৩৫৭৭', paid: 11, period: 'জানুয়ারি থেকে নভেম্বর পর্যন্ত' },
+            { no: '৬৩', name: 'মাহদী হাসান', address: 'মুন্সিগঞ্জ', phone: '০১৭৪৮৬৩৩১৮২', paid: 9, period: 'জানুয়ারি থেকে সেপ্টেম্বর পর্যন্ত' },
+            { no: '৬৪', name: 'রাকিবুল ইসলাম জনি', address: 'ঢাকা', phone: 'নেই', paid: 11, period: 'জানুয়ারি থেকে নভেম্বর পর্যন্ত' },
+            { no: '৬৭', name: 'মোকাররম বিল্লাহ', address: 'বি-বাড়ীয়া', phone: '০১৭৪১৭৬৯৯৯১', paid: 9, period: 'জানুয়ারি থেকে সেপ্টেম্বর পর্যন্ত' },
+            { no: '৬৮', name: 'ইমরানুল হক মাছুম', address: 'বি-বাড়ীয়া', phone: '০১৯২২২৩৩১২৯', paid: 9, period: 'জানুয়ারি থেকে সেপ্টেম্বর পর্যন্ত' },
+            { no: '৬৯', name: 'ইমামুল হক', address: 'বি-বাড়ীয়া', phone: '০১৮১০৫৮৫৯০৭', paid: 11, period: 'জানুয়ারি থেকে নভেম্বর পর্যন্ত' },
+            { no: '৭২', name: 'আব্দুল্লাহ আল মামুন', address: 'সিরাজগঞ্জ', phone: '০১৭৫০২২৬৫৩৪', paid: 11, period: 'জানুয়ারি থেকে নভেম্বর পর্যন্ত' },
+            { no: '৭৬', name: 'কাজী জাইফ', address: 'ঢাকা', phone: '১০৯০৮৮০৯০৯', paid: 8, period: 'জানুয়ারি থেকে আগস্ট পর্যন্ত' },
+            { no: '৭৮', name: 'সাদ আব্দুল্লাহ', address: 'ঢাকা', phone: '০১৭৯২৯৯২৭২৯', paid: 8, period: 'জানুয়ারি থেকে আগস্ট পর্যন্ত' },
+            { no: '৮০', name: 'ওয়ালিদ বিন আজম', address: 'ঢাকা', phone: '০১৩০১৪৩৪৬৮৮', paid: 10, period: 'জানুয়ারি থেকে অক্টোবর পর্যন্ত' },
+            { no: '৮২', name: 'বিল্লাল হোসেন', address: 'মাদারীপুর', phone: '০২৫৫৭১৫০০০০', paid: 8, period: 'জানুয়ারি থেকে আগস্ট পর্যন্ত' },
+            { no: '৮৩', name: 'সাবিকুন নাহার', address: 'মৌলভীবাজার', phone: '০১৭৩১৫৭৬৮৩৫', paid: 9, period: 'জানুয়ারি থেকে সেপ্টেম্বর পর্যন্ত' },
+            { no: '৮৪', name: 'আব্দুল্লাহ আল কাজেম', address: 'ময়মনসিংহ', phone: 'নেই', paid: 11, period: 'জানুয়ারি থেকে নভেম্বর পর্যন্ত' },
+            { no: '৮৬', name: 'মোঃ আমিনুল ইসলাম', address: 'পিরোজপুর', phone: '০১৭৯৯৩৭৩৪৩', paid: 8, period: 'জানুয়ারি থেকে আগস্ট পর্যন্ত' },
+            { no: '৮৭', name: 'মোঃ রেজাউল করিম রায়হান', address: 'জামালপুর', phone: '০১৮৪০৩৬৬৯২৬', paid: 9, period: 'জানুয়ারি থেকে সেপ্টেম্বর পর্যন্ত' },
+            { no: '৮৮', name: 'আরিফুল ইসলাম', address: 'জামালপুর', phone: '০১৭৭৭৭৬৬৩৪৭', paid: 12, period: 'জানুয়ারি থেকে ডিসেম্বর পর্যন্ত' }
+        ];
+
+        let currentNoticeMemberCategory = 'cat3';
+
+        function getMemberCategory(paidMonths) {
+            if (paidMonths === 0) return 'cat1';
+            if (paidMonths >= 1 && paidMonths <= 7) return 'cat2';
+            return 'cat3';
+        }
+
+        function getCategoryMeta(cat) {
+            if (cat === 'cat3') {
+                return {
+                    label: 'ক্যাটাগরি ৩ (লভ্যাংশ পাবেন)',
+                    shortLabel: 'লভ্যাংশের যোগ্য',
+                    badgeClass: 'bg-emeraldLight text-emeraldDeep border border-emerald-200'
+                };
+            }
+            if (cat === 'cat2') {
+                return {
+                    label: 'ক্যাটাগরি ২ (১৫ ডিসেম্বরে ৮ মাস শর্ত)',
+                    shortLabel: 'শর্তসাপেক্ষ (১৫ ডিসে.)',
+                    badgeClass: 'bg-amber-100 text-amber-800 border border-amber-200'
+                };
+            }
+            return {
+                label: 'ক্যাটাগরি ১ (লভ্যাংশ পাবেন না)',
+                shortLabel: 'লভ্যাংশ বাতিল',
+                badgeClass: 'bg-red-100 text-red-700 border border-red-200'
+            };
+        }
+
+        function togglePolicyDetails() {
+            const box = document.getElementById('policyDetailsBox');
+            if (box) box.classList.toggle('hidden');
+        }
+
+        function openNoticeCategoriesFromMembers() {
+            switchTab('notices');
+            setTimeout(function () {
+                const sec = document.getElementById('noticeCategoriesSection');
+                if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 120);
+        }
+
+        function updateCategoryCounts() {
+            const c1 = membersList.filter(function (m) { return getMemberCategory(m.paid) === 'cat1'; }).length;
+            const c2 = membersList.filter(function (m) { return getMemberCategory(m.paid) === 'cat2'; }).length;
+            const c3 = membersList.filter(function (m) { return getMemberCategory(m.paid) === 'cat3'; }).length;
+            const elAll = document.getElementById('catCountAll');
+            const el1 = document.getElementById('catCount1');
+            const el2 = document.getElementById('catCount2');
+            const el3 = document.getElementById('catCount3');
+            if (elAll) elAll.textContent = toBnNum(membersList.length);
+            if (el1) el1.textContent = toBnNum(c1);
+            if (el2) el2.textContent = toBnNum(c2);
+            if (el3) el3.textContent = toBnNum(c3);
+            const subBtn = document.getElementById('subtab-members');
+            if (subBtn) subBtn.textContent = 'সদস্য তালিকা (' + toBnNum(membersList.length) + ' জন)';
+        }
+
+        function setNoticeMemberCategory(cat) {
+            currentNoticeMemberCategory = cat;
+            const styleMap = {
+                cat3: {
+                    active: 'text-left p-4 rounded-2xl border-2 border-emeraldMid bg-emeraldLight text-emeraldDeep shadow-md transition-all',
+                    inactive: 'text-left p-4 rounded-2xl border border-emerald-200 bg-white hover:border-emeraldMid text-slate-800 shadow-sm transition-all'
+                },
+                cat2: {
+                    active: 'text-left p-4 rounded-2xl border-2 border-amber-500 bg-amber-50 text-amber-900 shadow-md transition-all',
+                    inactive: 'text-left p-4 rounded-2xl border border-amber-200 bg-white hover:border-amber-500 text-slate-800 shadow-sm transition-all'
+                },
+                cat1: {
+                    active: 'text-left p-4 rounded-2xl border-2 border-red-500 bg-red-50 text-red-900 shadow-md transition-all',
+                    inactive: 'text-left p-4 rounded-2xl border border-red-200 bg-white hover:border-red-500 text-slate-800 shadow-sm transition-all'
+                }
+            };
+
+            ['cat3', 'cat2', 'cat1'].forEach(function (k) {
+                const btn = document.getElementById('ncat-btn-' + k);
+                if (btn) btn.className = (k === cat) ? styleMap[k].active : styleMap[k].inactive;
+            });
+
+            renderNoticeCategoryTable();
+        }
+
+        function renderNoticeCategoryTable() {
+            const tbody = document.getElementById('noticeCatTableBody');
+            const countBadge = document.getElementById('noticeCatCountBadge');
+            if (!tbody) return;
+
+            const searchInput = document.getElementById('noticeCatSearchInput');
+            const query = ((searchInput && searchInput.value) || '').trim().toLowerCase();
+
+            const bnToEn = function (str) {
+                return String(str).replace(/[০-৯]/g, function (d) { return '০১২৩৪৫৬৭৮৯'.indexOf(d); });
+            };
+
+            const filtered = membersList
+                .filter(function (m) {
+                    const cat = getMemberCategory(m.paid);
+                    const matchesCat = cat === currentNoticeMemberCategory;
+                    const matchesText = !query ||
+                        m.name.toLowerCase().includes(query) ||
+                        m.no.toLowerCase().includes(query) ||
+                        bnToEn(m.no).includes(query) ||
+                        m.address.toLowerCase().includes(query) ||
+                        m.phone.toLowerCase().includes(query);
+                    return matchesCat && matchesText;
+                })
+                .sort(function (a, b) {
+                    return parseInt(bnToEn(a.no), 10) - parseInt(bnToEn(b.no), 10);
+                });
+
+            if (countBadge) countBadge.textContent = toBnNum(filtered.length);
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="py-10 text-center text-slate-500">এই ক্যাটাগরিতে কোনো সদস্য পাওয়া যায়নি।</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(function (m) {
+                const cat = getMemberCategory(m.paid);
+                const meta = getCategoryMeta(cat);
+                const due = Math.max(0, 12 - m.paid);
+                return `
+                    <tr onclick="openMemberProfile('${m.no}')" class="cursor-pointer hover:bg-emeraldLight/50 transition-colors group">
+                        <td class="py-3.5 px-4 font-mono font-bold text-emeraldDeep whitespace-nowrap">নং-${m.no}</td>
+                        <td class="py-3.5 px-4">
+                            <div class="font-bold text-slate-900 group-hover:text-emeraldDeep transition-colors">${m.name}</div>
+                            <div class="text-xs text-slate-500">${m.address} • ${m.phone === 'নেই' ? 'মোবাইল সংরক্ষিত নয়' : m.phone}</div>
+                        </td>
+                        <td class="py-3.5 px-4 whitespace-nowrap">
+                            <span class="font-bold text-emeraldDeep">${toBnNum(m.paid)} মাস</span>
+                            <span class="text-xs text-slate-400 mx-1">/</span>
+                            <span class="text-xs font-semibold ${due > 0 ? 'text-red-600' : 'text-emeraldMid'}">বকেয়া ${toBnNum(due)} মাস</span>
+                        </td>
+                        <td class="py-3.5 px-4">
+                            <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-full whitespace-nowrap ${meta.badgeClass}">${meta.shortLabel}</span>
+                        </td>
+                        <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                            <span class="inline-flex items-center gap-1 text-xs font-bold text-emeraldDeep bg-emeraldLight group-hover:bg-emeraldDeep group-hover:text-white px-3 py-1.5 rounded-lg transition-colors">
+                                <span>প্রোফাইল</span>
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function switchCommitteeSubTab(subtab) {
+            ['core', 'exec', 'members'].forEach(function (id) {
+                const btn = document.getElementById('subtab-' + id);
+                if (!btn) return;
+                if (id === subtab) {
+                    btn.className = 'px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-emeraldDeep text-white shadow-sm';
+                } else {
+                    btn.className = 'px-5 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-600 hover:text-emeraldDeep';
+                }
+            });
+
+            const cardsBox = document.getElementById('committeeCardsContainer');
+            const tableBox = document.getElementById('membersTableContainer');
+
+            if (subtab === 'members') {
+                cardsBox.classList.add('hidden');
+                tableBox.classList.remove('hidden');
+                updateCategoryCounts();
+                renderMembersTable();
+            } else {
+                tableBox.classList.add('hidden');
+                cardsBox.classList.remove('hidden');
+                const data = subtab === 'core' ? coreCommittee : execCommittee;
+                cardsBox.innerHTML = data.map(function (c, idx) {
+                    return `
+                        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:border-emeraldMid/50 transition-all flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emeraldDeep to-emeraldMid text-amber-300 flex items-center justify-center font-bold text-lg shrink-0 shadow-sm">
+                                ${toBnNum(idx + 1)}
+                            </div>
+                            <div>
+                                <span class="inline-block text-[11px] font-bold text-goldAccent bg-amber-50 px-2.5 py-0.5 rounded-full mb-1">${c.tag}</span>
+                                <h3 class="text-base font-bold text-slate-900">${c.name}</h3>
+                                <p class="text-xs sm:text-sm text-emeraldMid font-medium">${c.role}</p>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function renderMembersTable() {
+            const tbody = document.getElementById('membersTableBody');
+            const countBadge = document.getElementById('membersCountBadge');
+            if (!tbody) return;
+
+            const query = (document.getElementById('memberSearchInput').value || '').trim().toLowerCase();
+
+            // Sort numerically by Bengali member number
+            const bnToEn = function (str) {
+                return String(str).replace(/[০-৯]/g, function (d) { return '০১২৩৪৫৬৭৮৯'.indexOf(d); });
+            };
+
+            const filtered = membersList
+                .filter(function (m) {
+                    return !query ||
+                        m.name.toLowerCase().includes(query) ||
+                        m.no.toLowerCase().includes(query) ||
+                        bnToEn(m.no).includes(query) ||
+                        m.address.toLowerCase().includes(query) ||
+                        m.phone.toLowerCase().includes(query);
+                })
+                .sort(function (a, b) {
+                    return parseInt(bnToEn(a.no), 10) - parseInt(bnToEn(b.no), 10);
+                });
+
+            if (countBadge) countBadge.textContent = toBnNum(filtered.length);
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="py-10 text-center text-slate-500">কোনো সদস্য পাওয়া যায়নি।</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(function (m) {
+                return `
+                    <tr onclick="openMemberProfile('${m.no}')" class="cursor-pointer hover:bg-emeraldLight/50 transition-colors group">
+                        <td class="py-3.5 px-4 font-mono font-bold text-emeraldDeep whitespace-nowrap">নং-${m.no}</td>
+                        <td class="py-3.5 px-4 font-bold text-slate-900 group-hover:text-emeraldDeep transition-colors whitespace-nowrap">${m.name}</td>
+                        <td class="py-3.5 px-4 text-slate-600 whitespace-nowrap">${m.address}</td>
+                        <td class="py-3.5 px-4 font-mono text-slate-700 whitespace-nowrap">${m.phone === 'নেই' ? '<span class="text-slate-400 font-sans text-xs">সংরক্ষিত নয়</span>' : m.phone}</td>
+                        <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                            <span class="inline-flex items-center gap-1 text-xs font-bold text-emeraldDeep bg-emeraldLight group-hover:bg-emeraldDeep group-hover:text-white px-3 py-1.5 rounded-lg transition-colors">
+                                <span>প্রোফাইল</span>
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function openMemberProfile(memberNo) {
+            const m = membersList.find(function (item) { return item.no === memberNo; });
+            if (!m) return;
+
+            const cat = getMemberCategory(m.paid);
+            const meta = getCategoryMeta(cat);
+            const due = Math.max(0, 12 - m.paid);
+            const percent = Math.round((m.paid / 12) * 100);
+
+            document.getElementById('profAvatar').textContent = m.no;
+            document.getElementById('profIdBadge').textContent = 'সদস্য নং: ' + m.no;
+            document.getElementById('profCatBadge').className = 'text-xs font-bold px-2.5 py-0.5 rounded-lg ' + meta.badgeClass;
+            document.getElementById('profCatBadge').textContent = meta.shortLabel;
+            document.getElementById('profName').textContent = m.name;
+            document.getElementById('profAddress').textContent = m.address;
+            document.getElementById('profPhone').textContent = m.phone === 'নেই' ? 'দেওয়া নেই' : m.phone;
+
+            document.getElementById('profPaidCount').textContent = toBnNum(m.paid) + ' মাস';
+            document.getElementById('profDueCount').textContent = toBnNum(due) + ' মাস';
+            document.getElementById('profPercent').textContent = toBnNum(percent) + '%';
+            document.getElementById('profPeriodNote').textContent = m.period;
+
+            // Eligibility message
+            const eligBox = document.getElementById('profEligibilityBox');
+            if (cat === 'cat3') {
+                eligBox.className = 'rounded-2xl p-3.5 mb-5 text-xs leading-relaxed border bg-emerald-50 border-emerald-200 text-emeraldDeep';
+                eligBox.innerHTML = '<strong>লভ্যাংশের অবস্থা (ক্যাটাগরি ৩):</strong> আলহামদুলিল্লাহ! আপনি চলতি বছরে <strong>' + toBnNum(m.paid) + ' মাস</strong> সঞ্চয় প্রদান করেছেন। আপনি কোনো অতিরিক্ত শর্ত ছাড়াই চলতি বছরের লভ্যাংশ পাওয়ার জন্য নিশ্চিতভাবে যোগ্য।';
+            } else if (cat === 'cat2') {
+                const needFor8 = Math.max(0, 8 - m.paid);
+                eligBox.className = 'rounded-2xl p-3.5 mb-5 text-xs leading-relaxed border bg-amber-50 border-amber-200 text-amber-900';
+                eligBox.innerHTML = '<strong>লভ্যাংশের অবস্থা (ক্যাটাগরি ২):</strong> আপনি <strong>' + toBnNum(m.paid) + ' মাস</strong> সঞ্চয় প্রদান করেছেন। চলতি বছরের পূর্ণ লভ্যাংশ পেতে হলে আগামী <strong>১৫ ডিসেম্বরের মধ্যে আরও ' + toBnNum(needFor8) + ' মাসের</strong> সঞ্চয় জমা দিয়ে মোট ৮ মাস পূর্ণ করতে হবে।';
+            } else {
+                eligBox.className = 'rounded-2xl p-3.5 mb-5 text-xs leading-relaxed border bg-red-50 border-red-200 text-red-800';
+                eligBox.innerHTML = '<strong>লভ্যাংশের অবস্থা (ক্যাটাগরি ১):</strong> চলতি বছরে কোনো মাসের সঞ্চয় প্রদান না করায় বিশ তারিখের মিটিংয়ের সিদ্ধান্ত অনুযায়ী চলতি বছরের লভ্যাংশ বাতিল করা হয়েছে।';
+            }
+
+            // 12-Month Grid (Paid vs Unpaid)
+            const grid = document.getElementById('profMonthsGrid');
+            grid.innerHTML = bnMonthNames.map(function (monthName, idx) {
+                const isPaid = idx < m.paid;
+                if (isPaid) {
+                    return `
+                        <div class="rounded-xl border border-emerald-200 bg-emeraldLight/70 px-2.5 py-2 flex items-center justify-between gap-1">
+                            <span class="text-xs font-semibold text-emeraldDeep">${monthName}</span>
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emeraldMid shrink-0"></i>
+                        </div>
+                    `;
+                }
+                return `
+                    <div class="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 flex items-center justify-between gap-1 opacity-80">
+                        <span class="text-xs font-medium text-slate-500">${monthName}</span>
+                        <i data-lucide="x-circle" class="w-4 h-4 text-red-400 shrink-0"></i>
+                    </div>
+                `;
+            }).join('');
+
+            // Wire up Quick Pay button
+            const payBtn = document.getElementById('profPayNowBtn');
+            payBtn.onclick = function () {
+                closeModal('memberProfileModal');
+                document.getElementById('payMemberId').value = 'সদস্য নং-' + m.no;
+                document.getElementById('payMemberName').value = m.name;
+                switchTab('payment');
+                showToast(m.name + '-এর তথ্য পেমেন্ট ফর্মে যুক্ত করা হয়েছে।');
+            };
+
+            document.getElementById('memberProfileModal').classList.remove('hidden');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function openAddMemberModal() {
+            document.getElementById('addMemberModal').classList.remove('hidden');
+        }
+
+        function handleAddMember(event) {
+            event.preventDefault();
+            const name = document.getElementById('newMemberName').value.trim();
+            const address = document.getElementById('newMemberAddress').value.trim() || 'ঢাকা';
+            const phone = document.getElementById('newMemberPhone').value.trim() || 'নেই';
+            const paid = Math.min(12, Math.max(0, parseInt(document.getElementById('newMemberPaidMonths').value, 10) || 0));
+
+            const nextNo = toBnNum(String(membersList.length + 1).padStart(2, '0'));
+            const periodText = paid === 0
+                ? 'কোনো মাস পরিশোধ করা হয়নি'
+                : (paid === 1 ? 'জানুয়ারি মাস পর্যন্ত' : 'জানুয়ারি থেকে ' + bnMonthNames[paid - 1] + ' পর্যন্ত');
+
+            membersList.push({
+                no: nextNo,
+                name: name,
+                address: address,
+                phone: phone,
+                paid: paid,
+                period: periodText
+            });
+
+            closeModal('addMemberModal');
+            document.getElementById('newMemberName').value = '';
+            document.getElementById('newMemberPhone').value = '';
+            document.getElementById('newMemberPaidMonths').value = '0';
+            updateCategoryCounts();
+            renderNoticeCategoryTable();
+            switchCommitteeSubTab('members');
+            showToast('নতুন সদস্য (নং-' + nextNo + ') সফলভাবে তালিকায় যুক্ত হয়েছে!');
+        }
+
+        // ---------------- 5. PAYMENT & DIGITAL RECEIPT ----------------
+        const paymentChannels = {
+            bkash: {
+                name: 'বিকাশ (bKash)',
+                label: 'বিকাশ (পার্সোনাল / মার্চেন্ট)',
+                number: '01898-288200',
+                note: 'বিকাশ অ্যাপ থেকে Send Money করুন এবং ডানপাশের ফর্মে Transaction ID জমা দিন।'
+            },
+            nagad: {
+                name: 'নগদ (Nagad)',
+                label: 'নগদ (পার্সোনাল / মার্চেন্ট)',
+                number: '01898-288200',
+                note: 'নগদ অ্যাপ থেকে Send Money করুন এবং ডানপাশের ফর্মে Transaction ID জমা দিন।'
+            },
+            rocket: {
+                name: 'রকেট (Rocket)',
+                label: 'রকেট (ডাচ-বাংলা মোবাইল ব্যাংকিং)',
+                number: '01898-288200',
+                note: 'রকেট অ্যাপ থেকে টাকা পাঠিয়ে ডানপাশের ফর্মে Transaction ID জমা দিন।'
+            },
+            bank: {
+                name: 'ব্যাংক ট্রান্সফার',
+                label: 'ইসলামী ব্যাংক বাংলাদেশ পিএলসি',
+                number: '2050-0000-0000-0000',
+                note: 'অ্যাকাউন্টের নাম: আল-আমানাহ পরিষদ বাংলাদেশ। ডিপোজিট স্লিপ বা ট্রান্সফার রেফারেন্স নম্বর দিন।'
+            }
+        };
+
+        let selectedPayMethod = 'bkash';
+
+        function selectPayMethod(method) {
+            selectedPayMethod = method;
+            ['bkash', 'nagad', 'rocket', 'bank'].forEach(function (m) {
+                const btn = document.getElementById('pay-btn-' + m);
+                if (!btn) return;
+                if (m === method) {
+                    btn.className = 'pay-method-btn p-3 rounded-xl border-2 border-emeraldDeep bg-emeraldLight text-emeraldDeep font-bold text-sm transition-all';
+                } else {
+                    btn.className = 'pay-method-btn p-3 rounded-xl border border-slate-200 bg-white text-slate-700 font-semibold text-sm hover:border-emeraldMid transition-all';
+                }
+            });
+
+            const ch = paymentChannels[method];
+            document.getElementById('payChannelLabel').textContent = ch.label;
+            document.getElementById('payAccountNumber').textContent = ch.number;
+            document.getElementById('payAccountNote').textContent = ch.note;
+        }
+
+        function copyPayNumber() {
+            const num = document.getElementById('payAccountNumber').textContent;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = num;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('নম্বর কপি করা হয়েছে: ' + num);
+            } catch (err) {
+                showToast('নম্বরটি সিলেক্ট করে কপি করুন।');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function handlePaymentSubmit(event) {
+            event.preventDefault();
+            const memberId = document.getElementById('payMemberId').value.trim();
+            const memberName = document.getElementById('payMemberName').value.trim();
+            const payType = document.getElementById('payType').value;
+            const payMonth = document.getElementById('payMonth').value.trim();
+            const amount = document.getElementById('payAmount').value.trim();
+            const sender = document.getElementById('paySender').value.trim();
+            const trxId = document.getElementById('payTrxId').value.trim().toUpperCase();
+
+            const receiptNo = 'AAP-' + Math.floor(100000 + Math.random() * 900000);
+            const today = new Date().toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric' });
+
+            document.getElementById('recNo').textContent = receiptNo;
+            document.getElementById('recDate').textContent = today;
+            document.getElementById('recId').textContent = memberId;
+            document.getElementById('recName').textContent = memberName;
+            document.getElementById('recType').textContent = payType;
+            document.getElementById('recMonth').textContent = payMonth;
+            document.getElementById('recMethodSender').textContent = paymentChannels[selectedPayMethod].name + ' (' + sender + ')';
+            document.getElementById('recTrx').textContent = trxId;
+            document.getElementById('recAmount').textContent = '৳ ' + amount;
+
+            document.getElementById('receiptModal').classList.remove('hidden');
+            showToast('পেমেন্ট তথ্য জমা হয়েছে এবং ডিজিটাল রশিদ তৈরি হয়েছে!');
+        }
+
+        // ---------------- 6. MODAL & TOAST HELPERS ----------------
+        function closeModal(modalId) {
+            const el = document.getElementById(modalId);
+            if (el) el.classList.add('hidden');
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            const text = document.getElementById('toastMessage');
+            if (!box || !text) return;
+            text.textContent = msg;
+            box.classList.remove('hidden');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () {
+                box.classList.add('hidden');
+            }, 3000);
+        }
+
+        // ---------------- 7. INITIALIZE APP ON LOAD ----------------
+        window.addEventListener('DOMContentLoaded', function () {
+            try {
+                const savedLogo = localStorage.getItem('al_amanah_official_logo');
+                if (savedLogo) {
+                    applyCustomLogoUrl(savedLogo);
+                }
+            } catch (e) {
+                // LocalStorage unavailable in sandboxed iframe
+            }
+            switchTab('home');
+            renderProjects();
+            renderNotices();
+            updateCategoryCounts();
+            setNoticeMemberCategory('cat3');
+            switchCommitteeSubTab('core');
+            selectPayMethod('bkash');
+        });
+    </script>
+</body>
+</html>

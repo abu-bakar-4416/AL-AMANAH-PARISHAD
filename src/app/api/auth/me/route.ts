@@ -1,0 +1,23 @@
+import { NextResponse } from "next/server";
+import { getSession } from "@/lib/auth";
+import { getMemberFullProfile } from "@/lib/queries";
+
+export async function GET() {
+  const session = await getSession();
+  if (!session) {
+    return NextResponse.json({ user: null, profile: null });
+  }
+
+  const profile =
+    session.memberNo > 0 ? await getMemberFullProfile(session.memberId) : null;
+
+  return NextResponse.json({
+    user: {
+      memberId: session.memberId,
+      memberNo: session.memberNo,
+      name: session.name,
+      role: session.role,
+    },
+    profile,
+  });
+}

@@ -1,0 +1,1530 @@
+[
+  {
+    "memberNo": 1,
+    "name": "মোস্তাকিম বিল্লাহ",
+    "district": "বি-বাড়ীয়া",
+    "phone": "০১৩১৭৮৬৩২৯৩",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে সেপ্টেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 2,
+    "name": "শাব্বির আহমদ",
+    "district": "কুমিল্লা",
+    "phone": "০১৮৬৫",
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে ডিসেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 3,
+    "name": "জাকারিয়া আল কাউছার",
+    "district": "গাজিপুর",
+    "phone": "০১৭৭৩৪৪৯৫৯০",
+    "shares": 1,
+    "paidMonths": [],
+    "legacyPeriodNote": "কোনো মাস পরিশোধ করা হয়নি"
+  },
+  {
+    "memberNo": 4,
+    "name": "সোহেল আহমদ",
+    "district": "জামালপুর",
+    "phone": "০১৭৭৫৭৮১২৫",
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে জুলাই পর্যন্ত"
+  },
+  {
+    "memberNo": 5,
+    "name": "তারেক আজিজ",
+    "district": "ময়মনসিংহ",
+    "phone": "০১৭৯০৩৪৩০৭৩",
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে জুলাই পর্যন্ত"
+  },
+  {
+    "memberNo": 6,
+    "name": "জাহিদুল ইসলাম",
+    "district": "বরিশাল",
+    "phone": "০১৭০৭৫৫৭১০৫",
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে এপ্রিল পর্যন্ত"
+  },
+  {
+    "memberNo": 7,
+    "name": "আবু তালহা",
+    "district": "কিশোরগঞ্জ",
+    "phone": "০১৬১২৫৮৩৪৭",
+    "shares": 1,
+    "paidMonths": [
+      4
+    ],
+    "legacyPeriodNote": "এপ্রিল মাস (১ মাস)"
+  },
+  {
+    "memberNo": 8,
+    "name": "কায়কোবাদ",
+    "district": "নেত্রকোনা",
+    "phone": "০১৭৯৭১১৮৭৫৯",
+    "shares": 1,
+    "paidMonths": [],
+    "legacyPeriodNote": "কোনো মাস পরিশোধ করা হয়নি"
+  },
+  {
+    "memberNo": 9,
+    "name": "ইউসুফ হাসান",
+    "district": "মুন্সিগঞ্জ",
+    "phone": "০১৭৫৮২২৬৪০১ / ০১৮৩০৬৬৫২২২",
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "legacyPeriodNote": "৮ মাস (জানু–অক্টোবর সমন্বিত)"
+  },
+  {
+    "memberNo": 10,
+    "name": "আহমদুল্লাহ",
+    "district": "ময়মনসিংহ",
+    "phone": "০১৪০০৬৮১৯৩৯",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে জুন পর্যন্ত"
+  },
+  {
+    "memberNo": 11,
+    "name": "ফিরোজ আহমদ",
+    "district": "জামালপুর",
+    "phone": "০১৭৪৬৭৪৯৯৩২",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে জুন পর্যন্ত"
+  },
+  {
+    "memberNo": 12,
+    "name": "রুমান আলী",
+    "district": "নারায়নগঞ্জ",
+    "phone": null,
+    "shares": 2,
+    "paidMonths": [],
+    "legacyPeriodNote": "কোনো মাস পরিশোধ করা হয়নি"
+  },
+  {
+    "memberNo": 13,
+    "name": "ইকরামুল হক",
+    "district": "চাঁদপুর",
+    "phone": "০১৩২৩২০৬৯৭৯",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে মে পর্যন্ত"
+  },
+  {
+    "memberNo": 14,
+    "name": "তানভীর আহমদ",
+    "district": "ময়মনসিংহ",
+    "phone": "০১৭৪৩১৬১৪৬৯",
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে সেপ্টেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 15,
+    "name": "আমির উদ্দিন সোহেল",
+    "district": "ভোলা",
+    "phone": "০১৭২৬৯৩৪৩১৬",
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে এপ্রিল পর্যন্ত"
+  },
+  {
+    "memberNo": 16,
+    "name": "আমান উল্লাহ",
+    "district": "বি-বাড়ীয়া",
+    "phone": "০১৩০২০৪২৬৪৮",
+    "shares": 10,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে অক্টোবর পর্যন্ত"
+  },
+  {
+    "memberNo": 17,
+    "name": "আমান উল্লাহ",
+    "district": "বরিশাল",
+    "phone": "০১৮১২০৭১০৯০",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে অক্টোবর পর্যন্ত"
+  },
+  {
+    "memberNo": 18,
+    "name": "হাসিবুল ইসলাম",
+    "district": "রাজশাহী",
+    "phone": "০১৭৮১৯৭২৪৭৭",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে নভেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 19,
+    "name": "আঃ আল মাসুদ আকন্দ",
+    "district": "শেরপুর",
+    "phone": "০১৭১৮৩৫৬৫৪৩",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে অক্টোবর পর্যন্ত"
+  },
+  {
+    "memberNo": 20,
+    "name": "উমর আউয়াল আকন্দ",
+    "district": "শেরপুর",
+    "phone": "০১৩১৩৬৫২৭৩৬",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে অক্টোবর পর্যন্ত"
+  },
+  {
+    "memberNo": 21,
+    "name": "মোঃ মাসরুর হোসাইন",
+    "district": "কুমিল্লা",
+    "phone": "০১৩৩৯১৫২১২৩",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে অক্টোবর পর্যন্ত"
+  },
+  {
+    "memberNo": 22,
+    "name": "মোঃ আবদুল্লাহ",
+    "district": "জামালপুর",
+    "phone": "০১৭১০৭৩১৬৫৯",
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে ডিসেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 23,
+    "name": "নাইমুর রহমান",
+    "district": "জামালপুর",
+    "phone": "০১৭১০৭৩১৬৫৯",
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে ডিসেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 24,
+    "name": "ফাইয়াজ হোসেন নোমান",
+    "district": "জামালপুর",
+    "phone": "০১৭১০৭৩১৬৫৯",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে ডিসেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 25,
+    "name": "আবু বকর সিদ্দীক",
+    "district": "মাদারীপুর",
+    "phone": "০১৯৭৬১৬৪৪১৬",
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে আগস্ট পর্যন্ত"
+  },
+  {
+    "memberNo": 26,
+    "name": "আবু নাইম হাসান",
+    "district": "কুমিল্লা",
+    "phone": "০১৩৩৯৩০৬০৮৩",
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে ডিসেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 27,
+    "name": "আবদুল্লাহ আল হাদী",
+    "district": "বি-বাড়ীয়া",
+    "phone": "০১৮৮৬১০০০৩৮",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে ডিসেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 28,
+    "name": "নুরুল ইসলাম",
+    "district": "বি-বাড়ীয়া",
+    "phone": "৯৬৬৫৭২৪৮১৪১২",
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে সেপ্টেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 29,
+    "name": "মোছাঃ মার্জিয়া আফরিন ইকরা",
+    "district": "বি-বাড়ীয়া",
+    "phone": "০১৬৪৪১৬৯৩২৬",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে ডিসেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 30,
+    "name": "তাহিয়া কবির",
+    "district": "বি-বাড়ীয়া",
+    "phone": "০১৩৯৬৯২৬২৯৪",
+    "shares": 3,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে সেপ্টেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 31,
+    "name": "তাসলিমা কবির",
+    "district": "বি-বাড়ীয়া",
+    "phone": "০১৭৫৪৬৯০৫৬৪",
+    "shares": 10,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে নভেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 32,
+    "name": "নাইমুর রহমান দিগন্ত",
+    "district": "বি-বাড়ীয়া",
+    "phone": "০১৬৩০০৮০৫২৪",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে নভেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 33,
+    "name": "জাহিদুল ইসলাম রায়হান",
+    "district": "মুন্সীগঞ্জ",
+    "phone": "০১৭৯০২০৮৮০ / ০১৭৯০৫৪৪৫৬৫",
+    "shares": 4,
+    "paidMonths": [
+      1,
+      2,
+      3
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে মার্চ পর্যন্ত"
+  },
+  {
+    "memberNo": 34,
+    "name": "সাদিকুল ইসলাম",
+    "district": "ময়মনসিংহ",
+    "phone": "০১৯৭৯০২০৮৮০",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে ডিসেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 35,
+    "name": "আশরাফুল ইসলাম",
+    "district": "ময়মনসিংহ",
+    "phone": "০১৬০৩৭৯১৯৭১",
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে ডিসেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 36,
+    "name": "আসাদুজ্জামান নূর",
+    "district": "ঠাকুরগাঁও",
+    "phone": "০১৭৬৪৮১৫৯০২",
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে সেপ্টেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 37,
+    "name": "মিসবাহুল ইসলাম",
+    "district": "টাঙ্গাইল",
+    "phone": "০১৮২০৪৩৩৪২২",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে সেপ্টেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 38,
+    "name": "রেজাউল করিম",
+    "district": "কুমিল্লা",
+    "phone": "০১৭৯৫৪১৯৯২৬",
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2,
+      3
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে মার্চ পর্যন্ত"
+  },
+  {
+    "memberNo": 39,
+    "name": "সিদরাতুল মুনতাহা",
+    "district": "কুমিল্লা",
+    "phone": "০১৬৩৬০৬৯০১৬",
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2,
+      3
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে মার্চ পর্যন্ত"
+  },
+  {
+    "memberNo": 40,
+    "name": "ফয়সাল হাজারী",
+    "district": "কুমিল্লা",
+    "phone": "০১৬০৩২৩৬৪৫৯",
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে এপ্রিল পর্যন্ত"
+  },
+  {
+    "memberNo": 41,
+    "name": "ইমরান হোসাইন",
+    "district": "ভোলা",
+    "phone": "০১৭৫৫৭৩৬৫৮০",
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে ফেব্রুয়ারি পর্যন্ত"
+  },
+  {
+    "memberNo": 42,
+    "name": "মুহাম্মদ",
+    "district": "নোয়াখালী",
+    "phone": null,
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে ডিসেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 43,
+    "name": "জুনায়েদ হোসাইন",
+    "district": "চাঁদপুর",
+    "phone": "০১৭৩১১৬৫২৬০",
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে সেপ্টেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 44,
+    "name": "জুবায়ের আহমেদ",
+    "district": "ফরিদপুর",
+    "phone": "০১৭৪৫১৪৫৩৮৩",
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে সেপ্টেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 45,
+    "name": "আরাফাত হোসাইন",
+    "district": "ঢাকা",
+    "phone": "০১৭৩৪১১১৯৬৮",
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে নভেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 46,
+    "name": "মাহমুদুর রহমান",
+    "district": "জামালপুর",
+    "phone": "০১৮২৬৪২৫৪১৬",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে মার্চ পর্যন্ত"
+  },
+  {
+    "memberNo": 47,
+    "name": "আলমগীর হোসেন",
+    "district": "ঢাকা",
+    "phone": "০১৭৩৬৩৮৪৪০",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে জুন পর্যন্ত"
+  },
+  {
+    "memberNo": 48,
+    "name": "আব্দুল্লাহ মাহদী",
+    "district": "মাদারীপুর",
+    "phone": "০১৭০৪৭৪২১২৪",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে এপ্রিল পর্যন্ত"
+  },
+  {
+    "memberNo": 49,
+    "name": "মাহমুদুল হাসান",
+    "district": "পিরোজপুর",
+    "phone": "০১৭৬২২১৬২১৯",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে আগস্ট পর্যন্ত"
+  },
+  {
+    "memberNo": 50,
+    "name": "মাহদী হাসান",
+    "district": "মাদারীপুর",
+    "phone": "০১৬১৯৩৬৬০৩০",
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে আগস্ট পর্যন্ত"
+  },
+  {
+    "memberNo": 51,
+    "name": "মাসুদ হাসান",
+    "district": "শেরপুর",
+    "phone": null,
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে সেপ্টেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 52,
+    "name": "শাফায়াতুল্লাহ",
+    "district": "ঝিনাইদহ",
+    "phone": "০১৯৩৯৮৩০৮১৮",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে মে পর্যন্ত"
+  },
+  {
+    "memberNo": 53,
+    "name": "জেরিন জান্নাত",
+    "district": "ঢাকা",
+    "phone": "০১৩৪১৭৫৯৭১১",
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে মে পর্যন্ত"
+  },
+  {
+    "memberNo": 54,
+    "name": "মেহেদী হাসান জীম",
+    "district": "ঢাকা",
+    "phone": "০১৭৬৬৫০৫২৯১",
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে মে পর্যন্ত"
+  },
+  {
+    "memberNo": 55,
+    "name": "আনোয়ার হোসাইন",
+    "district": "জামালপুর",
+    "phone": "০১৭৫৯৬৯২৪১৪",
+    "shares": 6,
+    "paidMonths": [
+      1
+    ],
+    "legacyPeriodNote": "জানুয়ারি মাস পর্যন্ত"
+  },
+  {
+    "memberNo": 56,
+    "name": "কেফায়াতুল্লাহ কাশাফী",
+    "district": "কুমিল্লা",
+    "phone": null,
+    "shares": 4,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে সেপ্টেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 57,
+    "name": "রউফুল ইসলাম নাইম",
+    "district": "গাজিপুর",
+    "phone": "০১৬৪৭৬২৩৬৭৩",
+    "shares": 6,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে অক্টোবর পর্যন্ত"
+  },
+  {
+    "memberNo": 58,
+    "name": "আবু সাঈদ হৃদয়",
+    "district": "হোমনাশি",
+    "phone": "০১৬২৫২৫৮৪৯৯",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে নভেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 59,
+    "name": "আবদুল কাদের",
+    "district": "কিশোরগঞ্জ",
+    "phone": "০১৮২৮১০৪৪০১",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে ফেব্রুয়ারি পর্যন্ত"
+  },
+  {
+    "memberNo": 60,
+    "name": "মোহাম্মদ বিন হাসান",
+    "district": "কিশোরগঞ্জ",
+    "phone": "০১৯৫৭২১৫৭০৭",
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে মে পর্যন্ত"
+  },
+  {
+    "memberNo": 61,
+    "name": "আশরাফ আলী",
+    "district": "নারায়নগঞ্জ",
+    "phone": "০১৭২৭৫১২২০৮",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে জুন পর্যন্ত"
+  },
+  {
+    "memberNo": 62,
+    "name": "আরমান হোসেন",
+    "district": "নাটোর",
+    "phone": "০১৩৩২০৭৩৫৭৭",
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে নভেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 63,
+    "name": "মাহদী হাসান",
+    "district": "মুন্সিগঞ্জ",
+    "phone": "০১৭৪৮৬৩৩১৮২",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে সেপ্টেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 64,
+    "name": "রাকিবুল ইসলাম জনি",
+    "district": "ঢাকা",
+    "phone": null,
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে নভেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 65,
+    "name": "ইযযুদ্দীন গালিব",
+    "district": "কিশোরগঞ্জ",
+    "phone": "০১৯৮৪৫১৩২৮৪",
+    "shares": 1,
+    "paidMonths": [],
+    "legacyPeriodNote": "কোনো মাস পরিশোধ করা হয়নি"
+  },
+  {
+    "memberNo": 66,
+    "name": "সাব্বির হাসান",
+    "district": "বি-বাড়ীয়া",
+    "phone": "০১৮৭০০০৬০৬৪",
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে মে পর্যন্ত"
+  },
+  {
+    "memberNo": 67,
+    "name": "মোকাররম বিল্লাহ",
+    "district": "বি-বাড়ীয়া",
+    "phone": "০১৭৪১৭৬৯৯৯১",
+    "shares": 4,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে সেপ্টেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 68,
+    "name": "ইমরানুল হক মাছুম",
+    "district": "বি-বাড়ীয়া",
+    "phone": "০১৯২২২৩৩১২৯",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে সেপ্টেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 69,
+    "name": "ইমামুল হক",
+    "district": "বি-বাড়ীয়া",
+    "phone": "০১৮১০৫৮৫৯০৭",
+    "shares": 4,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে নভেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 70,
+    "name": "দেলোয়ার হোসেন",
+    "district": "লক্ষ্মীপুর",
+    "phone": "০১৬০৮৭৭৮২২৭৬",
+    "shares": 1,
+    "paidMonths": [
+      1
+    ],
+    "legacyPeriodNote": "জানুয়ারি মাস পর্যন্ত"
+  },
+  {
+    "memberNo": 71,
+    "name": "রইসুল ইসলাম",
+    "district": "গাইবান্ধা",
+    "phone": "০১৭০৪২৮৫৫৫০",
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে ফেব্রুয়ারি পর্যন্ত"
+  },
+  {
+    "memberNo": 72,
+    "name": "আব্দুল্লাহ আল মামুন",
+    "district": "সিরাজগঞ্জ",
+    "phone": "০১৭৫০২২৬৫৩৪",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে নভেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 73,
+    "name": "আল মামুন (আনোয়ার)",
+    "district": "গাইবান্ধা",
+    "phone": "০১৭৬৮০৫২৮০০",
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে ফেব্রুয়ারি পর্যন্ত"
+  },
+  {
+    "memberNo": 74,
+    "name": "শাহিদুর রহমান",
+    "district": "জামালপুর",
+    "phone": "০১৭৭৯৬২৪৫৫০",
+    "shares": 2,
+    "paidMonths": [],
+    "legacyPeriodNote": "কোনো মাস পরিশোধ করা হয়নি"
+  },
+  {
+    "memberNo": 75,
+    "name": "আল আমিন",
+    "district": "নন্দিপাড়া",
+    "phone": "০১৭১০৬০৯৬০৯",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে ফেব্রুয়ারি পর্যন্ত"
+  },
+  {
+    "memberNo": 76,
+    "name": "কাজী জাইফ",
+    "district": "ঢাকা",
+    "phone": "১০৯০৮৮০৯০৯",
+    "shares": 2,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে আগস্ট পর্যন্ত"
+  },
+  {
+    "memberNo": 77,
+    "name": "যায়েদ আহমদ",
+    "district": "কিশোরগঞ্জ",
+    "phone": "০১৭২৭৫০১২১০",
+    "shares": 1,
+    "paidMonths": [],
+    "legacyPeriodNote": "কোনো মাস পরিশোধ করা হয়নি"
+  },
+  {
+    "memberNo": 78,
+    "name": "সাদ আব্দুল্লাহ",
+    "district": "ঢাকা",
+    "phone": "০১৭৯২৯৯২৭২৯",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে আগস্ট পর্যন্ত"
+  },
+  {
+    "memberNo": 79,
+    "name": "মারুফ হাসান",
+    "district": "চুয়াডাঙ্গা",
+    "phone": "০১৯৮৯২৬৮৮৭২",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে মে পর্যন্ত"
+  },
+  {
+    "memberNo": 80,
+    "name": "ওয়ালিদ বিন আজম",
+    "district": "ঢাকা",
+    "phone": "০১৩০১৪৩৪৬৮৮",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে অক্টোবর পর্যন্ত"
+  },
+  {
+    "memberNo": 81,
+    "name": "সাখাওয়াত হোসাইন",
+    "district": "ফরিদপুর",
+    "phone": null,
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে মে পর্যন্ত"
+  },
+  {
+    "memberNo": 82,
+    "name": "বিল্লাল হোসেন",
+    "district": "মাদারীপুর",
+    "phone": "০২৫৫৭১৫০০০০",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে আগস্ট পর্যন্ত"
+  },
+  {
+    "memberNo": 83,
+    "name": "সাবিকুন নাহার",
+    "district": "মৌলভীবাজার",
+    "phone": "০১৭৩১৫৭৬৮৩৫",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে সেপ্টেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 84,
+    "name": "আব্দুল্লাহ আল কাজেম",
+    "district": "ময়মনসিংহ",
+    "phone": null,
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে নভেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 85,
+    "name": "মোঃ অলিউল্লাহ নবাব",
+    "district": "কিশোরগঞ্জ",
+    "phone": "০১৩২৭৪৫১৫৬৮",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে জুন পর্যন্ত"
+  },
+  {
+    "memberNo": 86,
+    "name": "মোঃ আমিনুল ইসলাম",
+    "district": "পিরোজপুর",
+    "phone": "০১৭৯৯৩৭৩৪৩",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে আগস্ট পর্যন্ত"
+  },
+  {
+    "memberNo": 87,
+    "name": "মোঃ রেজাউল করিম রায়হান",
+    "district": "জামালপুর",
+    "phone": "০১৮৪০৩৬৬৯২৬",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে সেপ্টেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 88,
+    "name": "আরিফুল ইসলাম",
+    "district": "জামালপুর",
+    "phone": "০১৭৭৭৭৬৬৩৪৭",
+    "shares": 1,
+    "paidMonths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "legacyPeriodNote": "জানুয়ারি থেকে ডিসেম্বর পর্যন্ত"
+  },
+  {
+    "memberNo": 89,
+    "name": "মোঃ মাহমুদুল হাসান",
+    "district": "গাইবান্ধা",
+    "phone": null,
+    "shares": 1,
+    "paidMonths": [],
+    "legacyPeriodNote": "কোনো মাস পরিশোধ করা হয়নি"
+  },
+  {
+    "memberNo": 90,
+    "name": "মোহাম্মদুল্লাহ",
+    "district": "মোমেনশাহী",
+    "phone": "০১৬২১৩২৭০৮৯",
+    "shares": 1,
+    "paidMonths": [],
+    "legacyPeriodNote": "কোনো মাস পরিশোধ করা হয়নি"
+  }
+]
