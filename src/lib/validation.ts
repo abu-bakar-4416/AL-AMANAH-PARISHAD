@@ -18,6 +18,24 @@ export const loginSchema = z.object({
     .transform((v) => toEnDigits(v).trim()),
 });
 
+export const changePinSchema = z.object({
+  currentPin: z
+    .string()
+    .min(4, "বর্তমান বা অস্থায়ী পিন দিন")
+    .max(20)
+    .transform((v) => toEnDigits(v).trim()),
+  newPin: z
+    .string()
+    .min(6, "নতুন পিন কমপক্ষে ৬ অঙ্কের হতে হবে")
+    .max(20, "নতুন পিন সর্বোচ্চ ২০ অঙ্কের হতে পারবে")
+    .transform((v) => toEnDigits(v).trim()),
+  confirmPin: z
+    .string()
+    .min(6, "নিশ্চিতকরণ পিন দিন")
+    .max(20)
+    .transform((v) => toEnDigits(v).trim()),
+});
+
 export const createPaymentSchema = z.object({
   memberNo: z
     .union([z.number(), z.string()])

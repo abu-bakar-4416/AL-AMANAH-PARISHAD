@@ -1,5 +1,7 @@
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
+import { NextResponse } from "next/server";
+import { prisma } from "./db";
 
 export type SessionRole = "MEMBER" | "ADMIN" | "SHURA" | "WELFARE";
 
@@ -8,7 +10,12 @@ export interface SessionPayload {
   memberNo: number;
   name: string;
   role: SessionRole;
+  tokenVersion: number;
   exp: number;
+}
+
+export interface ActiveSession extends SessionPayload {
+  mustChangePin: boolean;
 }
 
 const COOKIE_NAME = "amanah_session";
@@ -55,17 +62,72 @@ export function verifySessionToken(token: string): SessionPayload | null {
     if (!parsed.exp || parsed.exp < Math.floor(Date.now() / 1000)) {
       return null;
     }
+    if (typeof parsed.tokenVersion !== "number") {
+      return null;
+    }
     return parsed;
   } catch {
     return null;
   }
 }
 
-export async function getSession(): Promise<SessionPayload | null> {
-  const cookieStore = await cookies();
-  const token = cookieStore.get(COOKIE_NAME)?.value;
+export async function getRawSession(): Promise<ActiveSession | null> {
+  let token: string | undefined;
+  try {
+    const cookieStore = await cookies();
+    token = cookieStore.get(COOKIE_NAME)?.value;
+  } catch {
+    return null;
+  }
   if (!token) return null;
-  return verifySessionToken(token);
+
+  const parsed = verifySessionToken(token);
+  if (!parsed) return null;
+
+  const member = await prisma.member.findUnique({
+    where: { id: parsed.memberId },
+    select: {
+      id: true,
+      memberNo: true,
+      name: true,
+      role: true,
+      tokenVersion: true,
+      mustChangePin: true,
+    },
+  });
+
+  if (!member || member.tokenVersion !== parsed.tokenVersion) {
+    return null;
+  }
+
+  return {
+    ...parsed,
+    memberNo: member.memberNo,
+    name: member.name,
+    role: member.role as SessionRole,
+    mustChangePin: member.mustChangePin,
+  };
+}
+
+export async function getSession(): Promise<ActiveSession | null> {
+  const raw = await getRawSession();
+  if (!raw || raw.mustChangePin) return null;
+  return raw;
+}
+
+export async function checkPinChangeGate(): Promise<NextResponse | null> {
+  const raw = await getRawSession();
+  if (raw && raw.mustChangePin) {
+    return NextResponse.json(
+      {
+        error:
+          "নিরাপত্তার স্বার্থে প্রথমে আপনার নতুন পিন সেট করুন। পিন পরিবর্তন না করা পর্যন্ত অন্য কোনো API বা পেজ ব্যবহার করা যাবে না।",
+        code: "PIN_CHANGE_REQUIRED",
+      },
+      { status: 403 }
+    );
+  }
+  return null;
 }
 
 export async function setSessionCookie(

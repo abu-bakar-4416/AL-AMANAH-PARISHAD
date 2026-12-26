@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
-import { getSession, isAdminRole } from "@/lib/auth";
+import { checkPinChangeGate, getSession, isAdminRole } from "@/lib/auth";
 import { updateMemberSchema } from "@/lib/validation";
 import { getMemberFullProfile } from "@/lib/queries";
 import { SHARE_UNIT_AMOUNT } from "@/lib/domain";
@@ -11,6 +11,9 @@ export async function GET(
   context: { params: Promise<{ memberNo: string }> }
 ) {
   try {
+    const blocked = await checkPinChangeGate();
+    if (blocked) return blocked;
+
     const { memberNo: rawNo } = await context.params;
     const memberNo = Number.parseInt(rawNo, 10);
     if (!Number.isInteger(memberNo) || memberNo < 1) {
@@ -59,6 +62,9 @@ export async function PATCH(
   context: { params: Promise<{ memberNo: string }> }
 ) {
   try {
+    const blocked = await checkPinChangeGate();
+    if (blocked) return blocked;
+
     const { memberNo: rawNo } = await context.params;
     const memberNo = Number.parseInt(rawNo, 10);
     if (!Number.isInteger(memberNo) || memberNo < 1) {

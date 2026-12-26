@@ -1,10 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
-import { getSession, isAdminRole } from "@/lib/auth";
+import { checkPinChangeGate, getSession, isAdminRole } from "@/lib/auth";
 import { gallerySchema } from "@/lib/validation";
 
 export async function GET(req: NextRequest) {
   try {
+    const blocked = await checkPinChangeGate();
+    if (blocked) return blocked;
+
     const category = req.nextUrl.searchParams.get("category");
     const where =
       category &&
@@ -28,6 +31,9 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
+    const blocked = await checkPinChangeGate();
+    if (blocked) return blocked;
+
     const session = await getSession();
     if (!session || !isAdminRole(session.role)) {
       return NextResponse.json(

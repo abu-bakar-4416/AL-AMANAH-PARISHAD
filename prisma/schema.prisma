@@ -13,9 +13,13 @@ model Member {
   name             String
   district         String
   phone            String?
-  shares           Int                   @default(1)
-  pinHash          String
-  role             String                @default("MEMBER")
+  shares             Int                   @default(1)
+  pinHash            String
+  mustChangePin      Boolean               @default(true)
+  tokenVersion       Int                   @default(1)
+  failedPinAttempts  Int                   @default(0)
+  pinLockedUntil     DateTime?
+  role               String                @default("MEMBER")
   isFounder        Boolean               @default(false)
   legacyPeriodNote String?
   joinedYear       Int                   @default(2026)

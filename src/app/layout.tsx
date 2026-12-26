@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Hind_Siliguri, Noto_Sans_Bengali } from "next/font/google";
 import "./globals.css";
+import { getRawSession } from "@/lib/auth";
 import { SiteShell } from "@/components/layout/SiteShell";
 
 const hindSiliguri = Hind_Siliguri({
@@ -46,18 +47,31 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const raw = await getRawSession();
+  const initialUser = raw
+    ? {
+        memberId: raw.memberId,
+        memberNo: raw.memberNo,
+        name: raw.name,
+        role: raw.role,
+        mustChangePin: raw.mustChangePin,
+      }
+    : null;
+
   return (
     <html
       lang="bn"
       className={`${hindSiliguri.variable} ${notoSansBengali.variable}`}
     >
       <body>
-        <SiteShell>{children}</SiteShell>
+        <SiteShell initialUser={initialUser}>
+          {raw?.mustChangePin ? null : children}
+        </SiteShell>
       </body>
     </html>
   );

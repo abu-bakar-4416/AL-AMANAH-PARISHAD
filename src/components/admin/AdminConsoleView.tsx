@@ -4,10 +4,12 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   BellPlus,
   CheckCircle2,
+  Copy,
   Download,
   FileSpreadsheet,
   FolderPlus,
   ImagePlus,
+  KeyRound,
   Lock,
   MailOpen,
   Save,
@@ -177,6 +179,16 @@ export function AdminConsoleView() {
   const [newPhone, setNewPhone] = useState("");
   const [newShares, setNewShares] = useState(1);
   const [newPaidCount, setNewPaidCount] = useState(0);
+
+  // One-time temporary PIN modal
+  const [tempPinModal, setTempPinModal] = useState<{
+    memberNo: number;
+    name: string;
+    temporaryPin: string;
+  } | null>(null);
+  const [resettingMemberNo, setResettingMemberNo] = useState<number | null>(
+    null
+  );
 
   // Voucher form
   const [vDirection, setVDirection] = useState<"INCOME" | "EXPENSE">("EXPENSE");
@@ -385,10 +397,49 @@ export function AdminConsoleView() {
       setNewPhone("");
       setNewShares(1);
       setNewPaidCount(0);
+      if (data.temporaryPin) {
+        setTempPinModal({
+          memberNo: data.member.memberNo,
+          name: data.member.name,
+          temporaryPin: data.temporaryPin,
+        });
+      }
       showToast(`নতুন সদস্য (নং-${data.member.memberNoBn}) যুক্ত হয়েছে!`);
       loadAdminData();
     } catch {
       showToast("সার্ভারের সাথে সংযোগ করতে সমস্যা হয়েছে", "error");
+    }
+  };
+
+  const handleResetMemberPin = async (m: AdminMemberRow) => {
+    if (
+      !window.confirm(
+        `সদস্য নং-${m.memberNoBn} (${m.name})-এর জন্য নতুন র‍্যান্ডম অস্থায়ী পিন তৈরি করবেন? এতে তাঁর পুরোনো সব সেশন বাতিল হয়ে যাবে এবং লগইনের পর নতুন পিন সেট করা বাধ্যতামূলক হবে।`
+      )
+    ) {
+      return;
+    }
+
+    setResettingMemberNo(m.memberNo);
+    try {
+      const res = await fetch(`/api/admin/members/${m.memberNo}/reset-pin`, {
+        method: "POST",
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || "পিন রিসেট করা যায়নি", "error");
+        return;
+      }
+      setTempPinModal({
+        memberNo: data.memberNo,
+        name: data.name,
+        temporaryPin: data.temporaryPin,
+      });
+      showToast(`সদস্য নং-${m.memberNoBn}-এর অস্থায়ী পিন তৈরি হয়েছে!`);
+    } catch {
+      showToast("সার্ভারের সাথে সংযোগ করতে সমস্যা হয়েছে", "error");
+    } finally {
+      setResettingMemberNo(null);
     }
   };
 
@@ -607,15 +658,14 @@ export function AdminConsoleView() {
           </h1>
           <p className="text-sm text-slate-600 leading-relaxed">
             অনলাইন পেমেন্ট যাচাই, সদস্যদের হিসাব, আয়-ব্যয় ভাউচার, প্রজেক্ট,
-            ছবির গ্যালারি ও ওয়েবসাইটের তথ্য পরিবর্তনের জন্য অ্যাডমিন মাস্টার পিন
-            দিন।
+            ছবির গ্যালারি ও ওয়েবসাইটের তথ্য পরিবর্তনের জন্য অ্যাডমিন পিন দিন।
           </p>
           <button
             type="button"
             onClick={() => openLoginModal({ mode: "admin" })}
             className="w-full bg-gradient-to-r from-emeraldDeep to-emeraldMid text-white font-bold py-3 rounded-xl shadow-xs text-sm"
           >
-            অ্যাডমিন মাস্টার পিন দিয়ে আনলক করুন
+            অ্যাডমিন পিন দিয়ে আনলক করুন
           </button>
         </div>
       </FadeIn>
@@ -871,14 +921,29 @@ export function AdminConsoleView() {
                           {m.periodSummary}
                         </div>
                       </td>
-                      <td className="py-3 px-4 text-right">
-                        <button
-                          type="button"
-                          onClick={() => openEditMember(m)}
-                          className="bg-emeraldLight hover:bg-emeraldDeep text-emeraldDeep hover:text-white text-xs font-bold px-3 py-1.5 rounded-lg transition-colors"
-                        >
-                          হিসাব আপডেট
-                        </button>
+                      <td className="py-3 px-4 text-right whitespace-nowrap">
+                        <div className="inline-flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => openEditMember(m)}
+                            className="bg-emeraldLight hover:bg-emeraldDeep text-emeraldDeep hover:text-white text-xs font-bold px-3 py-1.5 rounded-lg transition-colors"
+                          >
+                            হিসাব আপডেট
+                          </button>
+                          <button
+                            type="button"
+                            disabled={resettingMemberNo === m.memberNo}
+                            onClick={() => handleResetMemberPin(m)}
+                            className="bg-amber-100 hover:bg-amber-500 text-amber-900 hover:text-white text-xs font-bold px-3 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1 disabled:opacity-50"
+                          >
+                            <KeyRound className="w-3 h-3" />
+                            <span>
+                              {resettingMemberNo === m.memberNo
+                                ? "রিসেট হচ্ছে..."
+                                : "পিন রিসেট"}
+                            </span>
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   ))}
@@ -1766,6 +1831,66 @@ export function AdminConsoleView() {
             যুক্ত করুন
           </button>
         </form>
+      </ModalShell>
+
+      {/* One-Time Temporary PIN Modal */}
+      <ModalShell
+        open={Boolean(tempPinModal)}
+        onClose={() => setTempPinModal(null)}
+        title="এককালীন অস্থায়ী পিন"
+        maxWidth="max-w-md"
+      >
+        {tempPinModal && (
+          <div className="space-y-4">
+            <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs sm:text-sm text-amber-950 leading-relaxed">
+              <strong>সতর্কতা:</strong> এই অস্থায়ী পিনটি নিরাপত্তার জন্য{" "}
+              <strong>শুধুমাত্র একবারই</strong> দেখানো হচ্ছে। ডায়ালগ বন্ধ করলে
+              এটি আর দেখা যাবে না।
+            </div>
+
+            <div className="text-sm text-slate-700 space-y-1">
+              <div>
+                <strong>সদস্য:</strong> নং-{toBnDigits(tempPinModal.memberNo)} •{" "}
+                {tempPinModal.name}
+              </div>
+              <div className="text-xs text-slate-500">
+                তাঁর পূর্বের সব লগইন সেশন বাতিল হয়েছে। এই অস্থায়ী পিন দিয়ে প্রথমবার
+                প্রবেশ করলে তাঁকে নতুন ৬+ অঙ্কের পিন সেট করতে হবে।
+              </div>
+            </div>
+
+            <div className="bg-slate-900 text-amber-300 rounded-2xl p-4 flex items-center justify-between gap-3">
+              <span className="font-mono text-2xl font-bold tracking-[0.2em] select-all">
+                {tempPinModal.temporaryPin}
+              </span>
+              <button
+                type="button"
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(
+                      tempPinModal.temporaryPin
+                    );
+                    showToast("অস্থায়ী পিন কপি করা হয়েছে!");
+                  } catch {
+                    showToast("পিনটি সিলেক্ট করে কপি করুন।", "error");
+                  }
+                }}
+                className="inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs font-bold px-3.5 py-2 rounded-xl shrink-0"
+              >
+                <Copy className="w-3.5 h-3.5" />
+                <span>কপি</span>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setTempPinModal(null)}
+              className="w-full bg-emeraldDeep hover:bg-emeraldMid text-white font-bold py-2.5 rounded-xl text-sm"
+            >
+              বুঝেছি ও সংরক্ষণ করেছি (বন্ধ করুন)
+            </button>
+          </div>
+        )}
       </ModalShell>
     </FadeIn>
   );

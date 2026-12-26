@@ -3,12 +3,88 @@ import { prisma } from "@/lib/db";
 import { verifyPin } from "@/lib/crypto";
 import { setSessionCookie, SessionRole } from "@/lib/auth";
 import { loginSchema } from "@/lib/validation";
-import { checkRateLimit, clearRateLimit } from "@/lib/rate-limit";
+import { toBnDigits } from "@/lib/bengali";
+import { checkRateLimit } from "@/lib/rate-limit";
+
+const MAX_PIN_ATTEMPTS = 5;
+const LOCK_DURATION_MS = 15 * 60 * 1000; // 15 minutes
+
+async function handleFailedPinAttempt(member: {
+  id: number;
+  memberNo: number;
+  name: string;
+  failedPinAttempts: number;
+  pinLockedUntil: Date | null;
+}) {
+  const now = new Date();
+  const previousLockExpired =
+    member.pinLockedUntil !== null && member.pinLockedUntil <= now;
+  const baseAttempts = previousLockExpired ? 0 : member.failedPinAttempts;
+  const nextAttempts = baseAttempts + 1;
+
+  if (nextAttempts >= MAX_PIN_ATTEMPTS) {
+    const lockedUntil = new Date(now.getTime() + LOCK_DURATION_MS);
+    await prisma.$transaction([
+      prisma.member.update({
+        where: { id: member.id },
+        data: {
+          failedPinAttempts: MAX_PIN_ATTEMPTS,
+          pinLockedUntil: lockedUntil,
+        },
+      }),
+      prisma.auditLog.create({
+        data: {
+          actorId: member.id,
+          actorName: member.name,
+          action: "PIN_LOCKED",
+          entityType: "AUTH",
+          entityId: String(member.memberNo),
+          details: "Locked for 15 minutes after 5 consecutive wrong PIN attempts",
+        },
+      }),
+    ]);
+
+    return NextResponse.json(
+      {
+        error:
+          "পরপর ৫ বার ভুল পিন দেওয়ায় নিরাপত্তার স্বার্থে অ্যাকাউন্টটি ১৫ মিনিটের জন্য সাময়িকভাবে লক করা হয়েছে।",
+      },
+      { status: 429 }
+    );
+  }
+
+  await prisma.member.update({
+    where: { id: member.id },
+    data: {
+      failedPinAttempts: nextAttempts,
+      pinLockedUntil: null,
+    },
+  });
+
+  const remaining = MAX_PIN_ATTEMPTS - nextAttempts;
+  return NextResponse.json(
+    {
+      error: `ভুল পিন কোড! আর ${toBnDigits(remaining)} বার ভুল হলে অ্যাকাউন্ট ১৫ মিনিটের জন্য লক হয়ে যাবে।`,
+    },
+    { status: 401 }
+  );
+}
 
 export async function POST(req: NextRequest) {
   try {
     const ip =
       req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+
+    const floodRate = checkRateLimit(`login-ip:${ip}`, 30, 60_000);
+    if (!floodRate.allowed) {
+      return NextResponse.json(
+        {
+          error: `অনেকগুলো অনুরোধ পাঠানো হয়েছে। ${toBnDigits(floodRate.retryAfterSec)} সেকেন্ড পর আবার চেষ্টা করুন।`,
+        },
+        { status: 429 }
+      );
+    }
+
     const body = await req.json();
     const parsed = loginSchema.safeParse(body);
 
@@ -20,44 +96,65 @@ export async function POST(req: NextRequest) {
     }
 
     const { mode, memberNo, pin } = parsed.data;
-    const rateKey = `login:${ip}:${mode}:${memberNo ?? "admin"}`;
-    const rate = checkRateLimit(rateKey, 10, 60_000);
-    if (!rate.allowed) {
-      return NextResponse.json(
-        {
-          error: `অনেকবার ভুল চেষ্টা হয়েছে। ${rate.retryAfterSec} সেকেন্ড পর আবার চেষ্টা করুন।`,
-        },
-        { status: 429 }
-      );
-    }
+    const now = new Date();
 
     if (mode === "admin") {
       const adminMember = await prisma.member.findUnique({
         where: { memberNo: 0 },
       });
+
+      if (!adminMember) {
+        return NextResponse.json(
+          { error: "অ্যাডমিন অ্যাকাউন্ট পাওয়া যায়নি" },
+          { status: 404 }
+        );
+      }
+
+      if (adminMember.pinLockedUntil && adminMember.pinLockedUntil > now) {
+        const minsLeft = Math.max(
+          1,
+          Math.ceil(
+            (adminMember.pinLockedUntil.getTime() - now.getTime()) / 60_000
+          )
+        );
+        return NextResponse.json(
+          {
+            error: `পরপর ৫ বার ভুল পিন দেওয়ায় অ্যাডমিন লগইন সাময়িকভাবে লক আছে। অনুগ্রহ করে ${toBnDigits(minsLeft)} মিনিট পর চেষ্টা করুন।`,
+          },
+          { status: 429 }
+        );
+      }
+
       const envPin = process.env.ADMIN_MASTER_PIN;
       const isValid =
-        (adminMember && verifyPin(pin, adminMember.pinHash)) ||
+        verifyPin(pin, adminMember.pinHash) ||
         (envPin ? pin === envPin : false);
 
-      if (!isValid || !adminMember) {
-        return NextResponse.json(
-          { error: "ভুল অ্যাডমিন পিন! সঠিক মাস্টার পিন দিন।" },
-          { status: 401 }
-        );
+      if (!isValid) {
+        return handleFailedPinAttempt(adminMember);
+      }
+
+      if (
+        adminMember.failedPinAttempts > 0 ||
+        adminMember.pinLockedUntil !== null
+      ) {
+        await prisma.member.update({
+          where: { id: adminMember.id },
+          data: { failedPinAttempts: 0, pinLockedUntil: null },
+        });
       }
 
       const isHttps =
         req.headers.get("x-forwarded-proto") === "https" ||
         req.nextUrl.protocol === "https:";
 
-      clearRateLimit(rateKey);
       await setSessionCookie(
         {
           memberId: adminMember.id,
           memberNo: adminMember.memberNo,
           name: adminMember.name,
           role: "ADMIN",
+          tokenVersion: adminMember.tokenVersion,
         },
         isHttps
       );
@@ -68,6 +165,7 @@ export async function POST(req: NextRequest) {
           memberNo: adminMember.memberNo,
           name: adminMember.name,
           role: "ADMIN",
+          mustChangePin: false,
         },
       });
     }
@@ -90,32 +188,37 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Allow either member's own PIN or Admin master PIN
-    const adminMember = await prisma.member.findUnique({
-      where: { memberNo: 0 },
-    });
-    const isMemberPinValid = verifyPin(pin, member.pinHash);
-    const isAdminOverride =
-      (adminMember && verifyPin(pin, adminMember.pinHash)) ||
-      (process.env.ADMIN_MASTER_PIN
-        ? pin === process.env.ADMIN_MASTER_PIN
-        : false);
-
-    if (!isMemberPinValid && !isAdminOverride) {
-      return NextResponse.json(
-        { error: "ভুল পিন কোড! সঠিক পিন দিন।" },
-        { status: 401 }
+    if (member.pinLockedUntil && member.pinLockedUntil > now) {
+      const minsLeft = Math.max(
+        1,
+        Math.ceil((member.pinLockedUntil.getTime() - now.getTime()) / 60_000)
       );
+      return NextResponse.json(
+        {
+          error: `পরপর ৫ বার ভুল পিন দেওয়ায় আপনার অ্যাকাউন্ট সাময়িকভাবে লক আছে। অনুগ্রহ করে ${toBnDigits(minsLeft)} মিনিট পর আবার চেষ্টা করুন।`,
+        },
+        { status: 429 }
+      );
+    }
+
+    // Strict verification: ONLY the member's own PIN works (admin override removed)
+    const isMemberPinValid = verifyPin(pin, member.pinHash);
+    if (!isMemberPinValid) {
+      return handleFailedPinAttempt(member);
+    }
+
+    if (member.failedPinAttempts > 0 || member.pinLockedUntil !== null) {
+      await prisma.member.update({
+        where: { id: member.id },
+        data: { failedPinAttempts: 0, pinLockedUntil: null },
+      });
     }
 
     const isHttps =
       req.headers.get("x-forwarded-proto") === "https" ||
       req.nextUrl.protocol === "https:";
 
-    clearRateLimit(rateKey);
-    const effectiveRole: SessionRole = isAdminOverride
-      ? "ADMIN"
-      : (member.role as SessionRole);
+    const effectiveRole = member.role as SessionRole;
 
     await setSessionCookie(
       {
@@ -123,6 +226,7 @@ export async function POST(req: NextRequest) {
         memberNo: member.memberNo,
         name: member.name,
         role: effectiveRole,
+        tokenVersion: member.tokenVersion,
       },
       isHttps
     );
@@ -133,6 +237,7 @@ export async function POST(req: NextRequest) {
         memberNo: member.memberNo,
         name: member.name,
         role: effectiveRole,
+        mustChangePin: member.mustChangePin,
       },
     });
   } catch (err) {

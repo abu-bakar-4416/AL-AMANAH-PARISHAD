@@ -1,10 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
-import { getSession, isAdminRole } from "@/lib/auth";
+import { checkPinChangeGate, getSession, isAdminRole } from "@/lib/auth";
 import { projectSchema } from "@/lib/validation";
+import { sanitizeProjectForViewer } from "@/lib/privacy";
 
 export async function GET(req: NextRequest) {
   try {
+    const blocked = await checkPinChangeGate();
+    if (blocked) return blocked;
+
+    const session = await getSession();
     const category = req.nextUrl.searchParams.get("category");
     const where =
       category && ["BUSINESS", "SOCIAL", "HUMANITARIAN"].includes(category)
@@ -16,11 +21,9 @@ export async function GET(req: NextRequest) {
       orderBy: [{ sortOrder: "asc" }, { id: "desc" }],
     });
 
+    const isLoggedIn = Boolean(session);
     return NextResponse.json({
-      projects: projects.map((p) => ({
-        ...p,
-        updates: JSON.parse(p.updatesJson || "[]"),
-      })),
+      projects: projects.map((p) => sanitizeProjectForViewer(p, isLoggedIn)),
     });
   } catch (err) {
     console.error("GET /api/projects error:", err);
@@ -33,6 +36,9 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
+    const blocked = await checkPinChangeGate();
+    if (blocked) return blocked;
+
     const session = await getSession();
     if (!session || !isAdminRole(session.role)) {
       return NextResponse.json(

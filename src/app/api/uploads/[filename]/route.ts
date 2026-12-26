@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
+import { checkPinChangeGate } from "@/lib/auth";
 
 const EXT_TO_MIME: Record<string, string> = {
   ".png": "image/png",
@@ -15,6 +16,9 @@ export async function GET(
   context: { params: Promise<{ filename: string }> }
 ) {
   try {
+    const blocked = await checkPinChangeGate();
+    if (blocked) return blocked;
+
     const { filename } = await context.params;
     if (!SAFE_FILENAME_RE.test(filename)) {
       return NextResponse.json({ error: "অবৈধ ফাইল নাম" }, { status: 400 });

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { prisma } from "@/lib/db";
+import { getSession } from "@/lib/auth";
+import { sanitizeProjectForViewer } from "@/lib/privacy";
 import { ProjectsView } from "@/components/projects/ProjectsView";
 
 export const dynamic = "force-dynamic";
@@ -11,14 +13,15 @@ export const metadata: Metadata = {
 };
 
 export default async function ProjectsPage() {
-  const rows = await prisma.project.findMany({
-    orderBy: [{ sortOrder: "asc" }, { id: "desc" }],
-  });
+  const [session, rows] = await Promise.all([
+    getSession(),
+    prisma.project.findMany({
+      orderBy: [{ sortOrder: "asc" }, { id: "desc" }],
+    }),
+  ]);
 
-  const projects = rows.map((p) => ({
-    ...p,
-    updates: JSON.parse(p.updatesJson || "[]"),
-  }));
+  const isLoggedIn = Boolean(session);
+  const projects = rows.map((p) => sanitizeProjectForViewer(p, isLoggedIn));
 
   return <ProjectsView projects={projects} />;
 }

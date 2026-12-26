@@ -13,7 +13,8 @@ import {
 import { FadeIn } from "@/components/ui/MotionPrimitives";
 import { BN_MONTHS, toBnDigits } from "@/lib/bengali";
 import { calculateMonthlyPayable, PAYMENT_CHANNELS } from "@/lib/domain";
-import { useAppContext } from "@/components/layout/SiteShell";
+import { useAppContext, type AuthUser } from "@/components/layout/SiteShell";
+import { LoginPromptPanel } from "@/components/auth/LoginPromptPanel";
 import {
   PaymentReceiptData,
   ReceiptModal,
@@ -29,21 +30,36 @@ interface PickerMember {
 
 export function PaymentPortalView({
   members,
+  initialUser = null,
 }: {
   members: PickerMember[];
+  initialUser?: AuthUser | null;
 }) {
   const searchParams = useSearchParams();
-  const { user, openLoginModal, showToast } = useAppContext();
+  const { user, loadingAuth, openLoginModal, showToast } = useAppContext();
+  const effectiveUser = user ?? (loadingAuth ? initialUser : null);
+  const prefilledMember =
+    members.length === 1 && effectiveUser && effectiveUser.memberNo > 0
+      ? members[0]
+      : null;
 
   const [payMethod, setPayMethod] =
     useState<keyof typeof PAYMENT_CHANNELS>("bkash");
-  const [selectedMemberNo, setSelectedMemberNo] = useState<string>("");
-  const [memberName, setMemberName] = useState("");
+  const [selectedMemberNo, setSelectedMemberNo] = useState<string>(
+    prefilledMember ? String(prefilledMember.memberNo) : ""
+  );
+  const [memberName, setMemberName] = useState(
+    prefilledMember ? prefilledMember.name : ""
+  );
   const [payType, setPayType] = useState("মাসিক শেয়ার ও কল্যাণ ফান্ড (উভয়)");
   const [targetYear, setTargetYear] = useState<number>(2026);
   const [selectedMonths, setSelectedMonths] = useState<number[]>([12]);
   const [periodLabel, setPeriodLabel] = useState("ডিসেম্বর ২০২৬");
-  const [amount, setAmount] = useState<string>("");
+  const [amount, setAmount] = useState<string>(
+    prefilledMember
+      ? String(calculateMonthlyPayable(prefilledMember.shares))
+      : ""
+  );
   const [senderNumber, setSenderNumber] = useState("");
   const [trxId, setTrxId] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -229,65 +245,74 @@ export function PaymentPortalView({
           </div>
         </div>
 
-        {/* Submission Form */}
+        {/* Submission Form (Logged-in only) */}
         <div className="lg:col-span-7">
-          <form
-            onSubmit={handleSubmit}
-            className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-4"
-          >
-            <h2 className="text-base font-bold text-emeraldDeep mb-1 flex items-center gap-2">
-              <FileCheck2 className="w-5 h-5 text-emeraldMid" />
-              <span>২. লেনদেনের তথ্য জমা দিন</span>
-            </h2>
+          {!effectiveUser ? (
+            <LoginPromptPanel
+              compact
+              title="পেমেন্ট জমা দিতে লগইন করুন"
+              description="নিরাপত্তার স্বার্থে শুধুমাত্র লগইন করা সদস্যরা নিজের নামে পেমেন্ট রিকোয়েস্ট পাঠাতে পারবেন।"
+            />
+          ) : (
+            <form
+              onSubmit={handleSubmit}
+              className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-4"
+            >
+              <h2 className="text-base font-bold text-emeraldDeep mb-1 flex items-center gap-2">
+                <FileCheck2 className="w-5 h-5 text-emeraldMid" />
+                <span>২. লেনদেনের তথ্য জমা দিন</span>
+              </h2>
 
-            <div>
-              <label className="block text-xs font-semibold text-emeraldMid mb-1">
-                সদস্য বাছাই করুন (শেয়ার অনুযায়ী টাকার পরিমাণ অটো-হিসাব হবে)
-              </label>
-              <select
-                value={selectedMemberNo}
-                onChange={(e) => applyQuickMember(e.target.value)}
-                required
-                className="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-emeraldLight/50 text-sm font-medium text-emeraldDeep outline-none focus:border-emeraldMid"
-              >
-                <option value="">-- তালিকা থেকে সদস্য নির্বাচন করুন --</option>
-                {members.map((m) => (
-                  <option key={m.memberNo} value={String(m.memberNo)}>
-                    নং-{m.memberNoBn} • {m.name} ({m.district}) •{" "}
-                    {toBnDigits(m.shares)} শেয়ার
-                  </option>
-                ))}
-              </select>
-            </div>
+              {effectiveUser.role === "ADMIN" && (
+                <div>
+                  <label className="block text-xs font-semibold text-emeraldMid mb-1">
+                    সদস্য বাছাই করুন (শেয়ার অনুযায়ী টাকার পরিমাণ অটো-হিসাব হবে)
+                  </label>
+                  <select
+                    value={selectedMemberNo}
+                    onChange={(e) => applyQuickMember(e.target.value)}
+                    required
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-emeraldLight/50 text-sm font-medium text-emeraldDeep outline-none focus:border-emeraldMid"
+                  >
+                    <option value="">-- তালিকা থেকে সদস্য নির্বাচন করুন --</option>
+                    {members.map((m) => (
+                      <option key={m.memberNo} value={String(m.memberNo)}>
+                        নং-{m.memberNoBn} • {m.name} ({m.district}) •{" "}
+                        {toBnDigits(m.shares)} শেয়ার
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
 
-            <div className="grid sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">
-                  সদস্য নং <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={selectedMemberNo ? `সদস্য নং-${toBnDigits(selectedMemberNo)}` : ""}
-                  readOnly
-                  placeholder="উপরের তালিকা থেকে বাছাই করুন"
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-700 outline-none"
-                />
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">
+                    সদস্য নং <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={selectedMemberNo ? `সদস্য নং-${toBnDigits(selectedMemberNo)}` : ""}
+                    readOnly
+                    placeholder="আপনার সদস্য নং"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-700 outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">
+                    সদস্যের নাম <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={memberName}
+                    readOnly
+                    placeholder="সদস্যের নাম"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-700 outline-none"
+                  />
+                </div>
               </div>
-              <div>
-                <label className="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">
-                  সদস্যের নাম <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={memberName}
-                  readOnly
-                  placeholder="সদস্যের নাম"
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-700 outline-none"
-                />
-              </div>
-            </div>
 
             <div className="grid sm:grid-cols-3 gap-4">
               <div className="sm:col-span-2">
@@ -434,6 +459,7 @@ export function PaymentPortalView({
               </span>
             </button>
           </form>
+          )}
         </div>
       </div>
 

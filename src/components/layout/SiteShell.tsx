@@ -30,12 +30,14 @@ import {
   X,
 } from "lucide-react";
 import { ModalShell } from "@/components/ui/MotionPrimitives";
+import { PinChangeForm } from "@/components/auth/PinChangeForm";
 
 export interface AuthUser {
   memberId: number;
   memberNo: number;
   name: string;
   role: "MEMBER" | "ADMIN" | "SHURA" | "WELFARE";
+  mustChangePin?: boolean;
 }
 
 interface AppContextValue {
@@ -68,15 +70,21 @@ const MOBILE_BOTTOM_ITEMS = [
   { href: "/dashboard", label: "পোর্টাল", icon: UserCheck },
 ];
 
-export function SiteShell({ children }: { children: React.ReactNode }) {
+export function SiteShell({
+  children,
+  initialUser = null,
+}: {
+  children: React.ReactNode;
+  initialUser?: AuthUser | null;
+}) {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<"about" | "activities" | null>(
     null
   );
-  const [user, setUser] = useState<AuthUser | null>(null);
-  const [loadingAuth, setLoadingAuth] = useState(true);
+  const [user, setUser] = useState<AuthUser | null>(initialUser);
+  const [loadingAuth, setLoadingAuth] = useState(initialUser === null);
 
   const [toast, setToast] = useState<{
     msg: string;
@@ -175,12 +183,14 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       setUser(data.user);
       setLoginOpen(false);
       showToast(
-        data.user.role === "ADMIN"
-          ? "অ্যাডমিন প্যানেল আনলক হয়েছে!"
-          : "আপনার প্রোফাইল আনলক হয়েছে!"
+        data.user.mustChangePin
+          ? "নিরাপত্তার জন্য প্রথমে নতুন পিন সেট করুন।"
+          : data.user.role === "ADMIN"
+            ? "অ্যাডমিন প্যানেল আনলক হয়েছে!"
+            : "আপনার প্রোফাইল আনলক হয়েছে!"
       );
       router.refresh();
-      if (loginCallback) loginCallback();
+      if (!data.user.mustChangePin && loginCallback) loginCallback();
     } catch {
       setLoginError("সার্ভারের সাথে সংযোগ করতে সমস্যা হয়েছে।");
     } finally {
@@ -209,6 +219,52 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         showToast,
       }}
     >
+      {user?.mustChangePin ? (
+        <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4 sm:p-6">
+          <div className="w-full max-w-lg bg-white rounded-3xl border border-slate-200 shadow-lg p-6 sm:p-8 space-y-5">
+            <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-4">
+              <div>
+                <span className="inline-block text-[11px] font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full mb-1">
+                  সদস্য: {user.name}
+                </span>
+                <h1 className="text-xl font-bold text-emeraldDeep">
+                  নতুন পিন সেট করা বাধ্যতামূলক
+                </h1>
+              </div>
+              <button
+                type="button"
+                onClick={logout}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-600 hover:bg-red-50 border border-red-200 px-3 py-2 rounded-xl transition-colors shrink-0"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                <span>লগআউট</span>
+              </button>
+            </div>
+
+            <PinChangeForm
+              forced
+              onCompleted={(nextUser) => {
+                setUser(nextUser);
+                router.refresh();
+              }}
+            />
+          </div>
+          {toast && (
+            <div
+              role="status"
+              aria-live="polite"
+              className={`fixed bottom-6 right-4 z-50 px-4 py-3 rounded-xl shadow-xl border text-sm font-medium flex items-center gap-2 ${
+                toast.tone === "error"
+                  ? "bg-red-700 text-white border-red-400/50"
+                  : "bg-emeraldDeep text-white border-goldWarm/40"
+              }`}
+            >
+              <CheckCircle2 className="w-4 h-4 text-amber-300 shrink-0" />
+              <span>{toast.msg}</span>
+            </div>
+          )}
+        </div>
+      ) : (
       <div className="min-h-screen flex flex-col pb-20 lg:pb-0">
         {/* Top Utility Strip */}
         <div className="no-print bg-emeraldDeep text-emerald-100 text-xs border-b border-amber-400/20">
@@ -733,13 +789,13 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             </div>
             <h3 className="text-lg font-bold text-slate-900">
               {loginMode === "admin"
-                ? "অ্যাডমিন মাস্টার পিন দিন"
+                ? "অ্যাডমিন পিন দিন"
                 : loginMemberName || "সদস্য প্রোফাইল আনলক"}
             </h3>
             <p className="text-xs text-slate-500 mt-1">
               {loginMode === "admin"
-                ? "মাস্টার পিন দিলে সব সদস্যের হিসাব, পেমেন্ট যাচাই ও CMS ব্যবস্থাপনা আনলক হবে।"
-                : "আপনার মোবাইল নম্বরের শেষ ৪ সংখ্যা (নম্বর না থাকলে 10 + ২ অঙ্কের সদস্য নং) দিন।"}
+                ? "অ্যাডমিন পিন দিলে সব সদস্যের হিসাব, পেমেন্ট যাচাই ও CMS ব্যবস্থাপনা আনলক হবে।"
+                : "আপনার সদস্য নং ও ব্যক্তিগত পিন কোড দিয়ে লগইন করুন।"}
             </p>
           </div>
 
@@ -809,6 +865,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           </div>
         )}
       </div>
+      )}
     </AppContext.Provider>
   );
 }

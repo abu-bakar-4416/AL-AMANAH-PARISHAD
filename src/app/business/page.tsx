@@ -10,9 +10,12 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { prisma } from "@/lib/db";
+import { getSession } from "@/lib/auth";
 import { getSiteSettings } from "@/lib/cms";
+import { sanitizeProjectForViewer } from "@/lib/privacy";
 import { toBnDigits } from "@/lib/bengali";
 import { FadeIn } from "@/components/ui/MotionPrimitives";
+import { LoginPromptPanel } from "@/components/auth/LoginPromptPanel";
 
 export const dynamic = "force-dynamic";
 
@@ -23,6 +26,7 @@ export const metadata: Metadata = {
 };
 
 export default async function BusinessPage() {
+  const session = await getSession();
   const [settings, businessProjects, businessVouchers, galleryItems] =
     await Promise.all([
       getSiteSettings(),
@@ -30,19 +34,27 @@ export default async function BusinessPage() {
         where: { category: "BUSINESS" },
         orderBy: [{ sortOrder: "asc" }, { id: "desc" }],
       }),
-      prisma.voucher.findMany({
-        where: { fundType: "MORABAHA" },
-        orderBy: { entryDate: "desc" },
-      }),
+      session
+        ? prisma.voucher.findMany({
+            where: { fundType: "MORABAHA" },
+            orderBy: { entryDate: "desc" },
+          })
+        : Promise.resolve(null),
       prisma.galleryItem.findMany({
         where: { category: "BUSINESS" },
         orderBy: { createdAt: "desc" },
       }),
     ]);
 
+  const isLoggedIn = Boolean(session);
+  const visibleProjects = businessProjects.map((p) =>
+    sanitizeProjectForViewer(p, isLoggedIn)
+  );
   const totalBusinessExpense = businessVouchers
-    .filter((v) => v.direction === "EXPENSE")
-    .reduce((acc, v) => acc + v.amount, 0);
+    ? businessVouchers
+        .filter((v) => v.direction === "EXPENSE")
+        .reduce((acc, v) => acc + v.amount, 0)
+    : null;
 
   return (
     <FadeIn className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
@@ -62,19 +74,39 @@ export default async function BusinessPage() {
         </div>
 
         <div className="bg-white/10 border border-amber-300/35 rounded-2xl p-5 shrink-0">
-          <div className="text-xs text-amber-200 font-semibold">
-            মোরাবাহা ব্যবসায় মোট বিনিয়োগ (অডিট অনুযায়ী)
-          </div>
-          <div className="text-2xl sm:text-3xl font-bold mt-1">
-            ৳ {toBnDigits(totalBusinessExpense.toLocaleString("en-IN"))}
-          </div>
-          <Link
-            href="/accounts"
-            className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-amber-300 hover:underline"
-          >
-            <span>পূর্ণ অডিট হিসাব দেখুন</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
+          {totalBusinessExpense !== null ? (
+            <>
+              <div className="text-xs text-amber-200 font-semibold">
+                মোরাবাহা ব্যবসায় মোট বিনিয়োগ (অডিট অনুযায়ী)
+              </div>
+              <div className="text-2xl sm:text-3xl font-bold mt-1">
+                ৳ {toBnDigits(totalBusinessExpense.toLocaleString("en-IN"))}
+              </div>
+              <Link
+                href="/accounts"
+                className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-amber-300 hover:underline"
+              >
+                <span>পূর্ণ অডিট হিসাব দেখুন</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </>
+          ) : (
+            <>
+              <div className="text-xs text-amber-200 font-semibold">
+                বিনিয়োগ ও ভাউচার অডিট
+              </div>
+              <div className="text-sm font-semibold mt-1 text-white">
+                আর্থিক অঙ্ক দেখতে সদস্য লগইন করুন
+              </div>
+              <Link
+                href="/accounts"
+                className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-amber-300 hover:underline"
+              >
+                <span>সদস্য লগইন পাতায় যান</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </>
+          )}
         </div>
       </div>
 
@@ -142,11 +174,8 @@ export default async function BusinessPage() {
         </div>
 
         <div className="grid md:grid-cols-2 gap-6">
-          {businessProjects.map((p) => {
-            const updates = JSON.parse(p.updatesJson || "[]") as Array<{
-              date: string;
-              note: string;
-            }>;
+          {visibleProjects.map((p) => {
+            const updates = p.updates;
             return (
               <div
                 key={p.id}
@@ -211,44 +240,52 @@ export default async function BusinessPage() {
         </div>
       </div>
 
-      {/* Business Vouchers */}
-      <div className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs">
-        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-          <h2 className="text-base font-bold text-emeraldDeep flex items-center gap-2">
-            <Landmark className="w-5 h-5 text-emeraldMid" />
-            <span>ব্যবসায়িক বিনিয়োগ ও ভাউচার রেকর্ড</span>
-          </h2>
-          <span className="text-xs font-bold bg-emeraldLight text-emeraldDeep px-3 py-1 rounded-full">
-            {toBnDigits(businessVouchers.length)}টি এন্ট্রি
-          </span>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr className="bg-slate-50 text-slate-600 text-xs border-b border-slate-200">
-                <th className="py-3 px-4">ভাউচার নং</th>
-                <th className="py-3 px-4">খাত</th>
-                <th className="py-3 px-4">বিবরণ</th>
-                <th className="py-3 px-4 text-right">পরিমাণ (৳)</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {businessVouchers.map((v) => (
-                <tr key={v.id}>
-                  <td className="py-3 px-4 font-mono font-bold text-emeraldDeep">
-                    {v.voucherNo}
-                  </td>
-                  <td className="py-3 px-4 font-semibold">{v.category}</td>
-                  <td className="py-3 px-4 text-slate-600">{v.description}</td>
-                  <td className="py-3 px-4 text-right font-bold">
-                    ৳ {toBnDigits(v.amount.toLocaleString("en-IN"))}
-                  </td>
+      {/* Business Vouchers (Logged-in members only) */}
+      {businessVouchers ? (
+        <div className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs">
+          <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+            <h2 className="text-base font-bold text-emeraldDeep flex items-center gap-2">
+              <Landmark className="w-5 h-5 text-emeraldMid" />
+              <span>ব্যবসায়িক বিনিয়োগ ও ভাউচার রেকর্ড</span>
+            </h2>
+            <span className="text-xs font-bold bg-emeraldLight text-emeraldDeep px-3 py-1 rounded-full">
+              {toBnDigits(businessVouchers.length)}টি এন্ট্রি
+            </span>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr className="bg-slate-50 text-slate-600 text-xs border-b border-slate-200">
+                  <th className="py-3 px-4">ভাউচার নং</th>
+                  <th className="py-3 px-4">খাত</th>
+                  <th className="py-3 px-4">বিবরণ</th>
+                  <th className="py-3 px-4 text-right">পরিমাণ (৳)</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {businessVouchers.map((v) => (
+                  <tr key={v.id}>
+                    <td className="py-3 px-4 font-mono font-bold text-emeraldDeep">
+                      {v.voucherNo}
+                    </td>
+                    <td className="py-3 px-4 font-semibold">{v.category}</td>
+                    <td className="py-3 px-4 text-slate-600">{v.description}</td>
+                    <td className="py-3 px-4 text-right font-bold">
+                      ৳ {toBnDigits(v.amount.toLocaleString("en-IN"))}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
-      </div>
+      ) : (
+        <LoginPromptPanel
+          compact
+          title="ব্যবসায়িক বিনিয়োগ ও ভাউচার রেকর্ড"
+          description="মোরাবাহা ব্যবসার ভাউচার ও বিনিয়োগের অঙ্ক দেখতে সদস্য পিন দিয়ে লগইন করুন।"
+        />
+      )}
 
       {/* Business Gallery if populated */}
       {galleryItems.length > 0 && (

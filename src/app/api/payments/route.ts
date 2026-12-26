@@ -1,11 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
-import { getSession, isAdminRole } from "@/lib/auth";
+import { checkPinChangeGate, getSession, isAdminRole } from "@/lib/auth";
 import { createPaymentSchema } from "@/lib/validation";
 import { formatMemberNoBn, toBnDigits } from "@/lib/bengali";
 
 export async function GET(req: NextRequest) {
   try {
+    const blocked = await checkPinChangeGate();
+    if (blocked) return blocked;
+
     const session = await getSession();
     if (!session) {
       return NextResponse.json({ payments: [] });
@@ -53,6 +56,17 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
+    const blocked = await checkPinChangeGate();
+    if (blocked) return blocked;
+
+    const session = await getSession();
+    if (!session) {
+      return NextResponse.json(
+        { error: "পেমেন্ট রিকোয়েস্ট পাঠাতে প্রথমে সদস্য পিন দিয়ে লগইন করুন" },
+        { status: 401 }
+      );
+    }
+
     const body = await req.json();
     const parsed = createPaymentSchema.safeParse(body);
     if (!parsed.success) {
@@ -63,6 +77,14 @@ export async function POST(req: NextRequest) {
     }
 
     const data = parsed.data;
+    const isAdmin = isAdminRole(session.role);
+
+    if (!isAdmin && data.memberNo !== session.memberNo) {
+      return NextResponse.json(
+        { error: "সাধারণ সদস্য শুধু নিজের সদস্য নম্বরের নামে পেমেন্ট পাঠাতে পারবেন" },
+        { status: 403 }
+      );
+    }
 
     const member = await prisma.member.findUnique({
       where: { memberNo: data.memberNo },

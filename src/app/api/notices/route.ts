@@ -1,10 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
-import { getSession, isAdminRole } from "@/lib/auth";
+import { checkPinChangeGate, getSession, isAdminRole } from "@/lib/auth";
 import { createNoticeSchema } from "@/lib/validation";
 
 export async function GET() {
   try {
+    const blocked = await checkPinChangeGate();
+    if (blocked) return blocked;
+
     const notices = await prisma.notice.findMany({
       orderBy: [{ isPinned: "desc" }, { id: "desc" }],
     });
@@ -20,6 +23,9 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   try {
+    const blocked = await checkPinChangeGate();
+    if (blocked) return blocked;
+
     const session = await getSession();
     if (!session || !isAdminRole(session.role)) {
       return NextResponse.json(

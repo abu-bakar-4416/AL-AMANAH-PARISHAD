@@ -48,14 +48,19 @@ export interface DirectoryItem {
 export function CommitteeView({
   coreCommittee,
   shuraCommittee,
+  welfareCommittee = [],
+  initialLoggedIn = false,
   initialDirectory,
 }: {
   coreCommittee: CommitteeItem[];
   shuraCommittee: CommitteeItem[];
+  welfareCommittee?: CommitteeItem[];
+  initialLoggedIn?: boolean;
   initialDirectory: DirectoryItem[];
 }) {
   const searchParams = useSearchParams();
-  const { user, openLoginModal, logout, showToast } = useAppContext();
+  const { user, loadingAuth, openLoginModal, logout, showToast } = useAppContext();
+  const isLoggedIn = Boolean(user) || (loadingAuth && initialLoggedIn);
 
   const initialTab =
     searchParams.get("tab") === "members"
@@ -301,13 +306,24 @@ export function CommitteeView({
                 </div>
                 <div className="flex items-center justify-between pt-2.5 border-t border-slate-100 text-xs text-slate-500">
                   <span>{c.district}</span>
-                  <a
-                    href={`tel:${c.phone}`}
-                    className="inline-flex items-center gap-1 font-bold text-emeraldDeep bg-emeraldLight hover:bg-emeraldDeep hover:text-white px-2.5 py-1 rounded-lg transition-colors"
-                  >
-                    <Phone className="w-3 h-3" />
-                    {toBnDigits(c.phone)}
-                  </a>
+                  {c.phone ? (
+                    <a
+                      href={`tel:${c.phone}`}
+                      className="inline-flex items-center gap-1 font-bold text-emeraldDeep bg-emeraldLight hover:bg-emeraldDeep hover:text-white px-2.5 py-1 rounded-lg transition-colors"
+                    >
+                      <Phone className="w-3 h-3" />
+                      {toBnDigits(c.phone)}
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => openLoginModal({ mode: "member" })}
+                      className="inline-flex items-center gap-1 font-semibold text-emeraldMid bg-slate-100 hover:bg-emeraldLight px-2.5 py-1 rounded-lg transition-colors"
+                    >
+                      <Lock className="w-3 h-3" />
+                      <span>সদস্য লগইনে নম্বর</span>
+                    </button>
+                  )}
                 </div>
               </div>
             ))}
@@ -320,25 +336,44 @@ export function CommitteeView({
                 সিদ্ধান্ত ৩ • পৃথক উপকমিটি
               </span>
               <h3 className="text-xl font-bold mt-0.5">কল্যাণ ফান্ড উপকমিটি</h3>
-              <p className="text-sm text-emerald-100 mt-1">
-                খাত: শিক্ষা, চিকিৎসা ও স্বাবলম্বীকরণ (ব্যবসায় ব্যবহার নিষিদ্ধ)।
-                প্রধান: <strong>মাওলানা মিসবাহুল ইসলাম</strong> (০১৮২০৪৩৩৪২২) •
-                সহকারী: <strong>মাওলানা কায়কোবাদ</strong> (০১৭৯৭১১৭৮৫৯)
-              </p>
+              {isLoggedIn && welfareCommittee.length > 0 ? (
+                <p className="text-sm text-emerald-100 mt-1">
+                  খাত: শিক্ষা, চিকিৎসা ও স্বাবলম্বীকরণ (ব্যবসায় ব্যবহার নিষিদ্ধ)।{" "}
+                  {welfareCommittee
+                    .map((w) => `${w.role}: ${w.name} (${toBnDigits(w.phone)})`)
+                    .join(" • ")}
+                </p>
+              ) : (
+                <p className="text-sm text-emerald-100 mt-1">
+                  খাত: শিক্ষা, চিকিৎসা ও স্বাবলম্বীকরণ (ব্যবসায় ব্যবহার নিষিদ্ধ)।
+                  উপকমিটির দায়িত্বশীলদের মোবাইল নম্বর দেখতে সদস্য পিন দিয়ে লগইন করুন।
+                </p>
+              )}
             </div>
             <div className="flex flex-wrap gap-2 shrink-0">
-              <a
-                href="tel:01820433422"
-                className="inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs px-4 py-2.5 rounded-xl transition-colors"
-              >
-                <Phone className="w-3.5 h-3.5" /> প্রধানকে কল
-              </a>
-              <a
-                href="tel:01797117859"
-                className="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white font-semibold text-xs px-4 py-2.5 rounded-xl transition-colors"
-              >
-                <Phone className="w-3.5 h-3.5" /> সহকারীকে কল
-              </a>
+              {isLoggedIn && welfareCommittee.length > 0 ? (
+                welfareCommittee.map((w, i) => (
+                  <a
+                    key={w.id}
+                    href={`tel:${w.phone}`}
+                    className={
+                      i === 0
+                        ? "inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs px-4 py-2.5 rounded-xl transition-colors"
+                        : "inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white font-semibold text-xs px-4 py-2.5 rounded-xl transition-colors"
+                    }
+                  >
+                    <Phone className="w-3.5 h-3.5" /> {w.name}
+                  </a>
+                ))
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => openLoginModal({ mode: "member" })}
+                  className="inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs px-4 py-2.5 rounded-xl transition-colors"
+                >
+                  <Lock className="w-3.5 h-3.5" /> নম্বর দেখতে লগইন করুন
+                </button>
+              )}
             </div>
           </div>
         </div>

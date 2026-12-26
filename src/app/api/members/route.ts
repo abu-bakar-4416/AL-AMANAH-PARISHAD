@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
-import { getSession, isAdminRole } from "@/lib/auth";
+import { checkPinChangeGate, getSession, isAdminRole } from "@/lib/auth";
 import { createMemberSchema } from "@/lib/validation";
-import { deriveDefaultPin, hashPin } from "@/lib/crypto";
+import { hashPin } from "@/lib/crypto";
+import { generateTemporaryPin } from "@/lib/pin-policy";
 import { formatMemberNoBn, formatPaidPeriodLabel } from "@/lib/bengali";
 import {
   getDividendCategory,
@@ -13,6 +14,9 @@ import { getPublicMembersDirectory } from "@/lib/queries";
 
 export async function GET(req: NextRequest) {
   try {
+    const blocked = await checkPinChangeGate();
+    if (blocked) return blocked;
+
     const session = await getSession();
     const yearParam = Number.parseInt(
       req.nextUrl.searchParams.get("year") || "2026",
@@ -76,6 +80,9 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
+    const blocked = await checkPinChangeGate();
+    if (blocked) return blocked;
+
     const session = await getSession();
     if (!session || !isAdminRole(session.role)) {
       return NextResponse.json(
@@ -103,7 +110,10 @@ export async function POST(req: NextRequest) {
         select: { memberNo: true },
       });
       const nextMemberNo = Math.max(1, (lastMember?.memberNo ?? 0) + 1);
-      const defaultPin = deriveDefaultPin(nextMemberNo, phone);
+      const temporaryPin = generateTemporaryPin({
+        memberNo: nextMemberNo,
+        phone,
+      });
 
       const member = await tx.member.create({
         data: {
@@ -112,7 +122,9 @@ export async function POST(req: NextRequest) {
           district,
           phone,
           shares,
-          pinHash: hashPin(defaultPin),
+          pinHash: hashPin(temporaryPin),
+          mustChangePin: true,
+          tokenVersion: 1,
           role: "MEMBER",
           legacyPeriodNote: periodSummary,
           joinedYear: 2026,
@@ -147,25 +159,26 @@ export async function POST(req: NextRequest) {
         },
       });
 
-      return member;
+      return { member, temporaryPin };
     });
 
     return NextResponse.json(
       {
+        temporaryPin: created.temporaryPin,
         member: {
-          id: created.id,
-          memberNo: created.memberNo,
-          memberNoBn: formatMemberNoBn(created.memberNo),
-          name: created.name,
-          district: created.district,
-          phone: created.phone,
-          shares: created.shares,
+          id: created.member.id,
+          memberNo: created.member.memberNo,
+          memberNoBn: formatMemberNoBn(created.member.memberNo),
+          name: created.member.name,
+          district: created.member.district,
+          phone: created.member.phone,
+          shares: created.member.shares,
           paidCount: paidMonthsCount,
           category: getDividendCategory(paidMonthsCount),
           periodSummary,
         },
       },
-      { status: 201 }
+      { status: 201, headers: { "Cache-Control": "no-store" } }
     );
   } catch (err) {
     console.error("POST /api/members error:", err);

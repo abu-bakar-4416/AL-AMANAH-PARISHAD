@@ -9,9 +9,12 @@ import {
   ShieldAlert,
 } from "lucide-react";
 import { prisma } from "@/lib/db";
+import { getSession } from "@/lib/auth";
 import { getSiteSettings } from "@/lib/cms";
+import { sanitizeProjectForViewer } from "@/lib/privacy";
 import { toBnDigits } from "@/lib/bengali";
 import { FadeIn } from "@/components/ui/MotionPrimitives";
+import { LoginPromptPanel } from "@/components/auth/LoginPromptPanel";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +25,7 @@ export const metadata: Metadata = {
 };
 
 export default async function SocialPage() {
+  const session = await getSession();
   const [settings, socialProjects, socialVouchers, welfareCommittee, gallery] =
     await Promise.all([
       getSiteSettings(),
@@ -29,19 +33,28 @@ export default async function SocialPage() {
         where: { category: { in: ["SOCIAL", "HUMANITARIAN"] } },
         orderBy: [{ sortOrder: "asc" }, { id: "desc" }],
       }),
-      prisma.voucher.findMany({
-        where: { fundType: { in: ["WELFARE", "QARD"] } },
-        orderBy: { entryDate: "desc" },
-      }),
-      prisma.committeeMember.findMany({
-        where: { committeeType: "WELFARE" },
-        orderBy: { sortOrder: "asc" },
-      }),
+      session
+        ? prisma.voucher.findMany({
+            where: { fundType: { in: ["WELFARE", "QARD"] } },
+            orderBy: { entryDate: "desc" },
+          })
+        : Promise.resolve(null),
+      session
+        ? prisma.committeeMember.findMany({
+            where: { committeeType: "WELFARE" },
+            orderBy: { sortOrder: "asc" },
+          })
+        : Promise.resolve([]),
       prisma.galleryItem.findMany({
         where: { category: { in: ["SOCIAL", "HUMANITARIAN", "EVENT"] } },
         orderBy: { createdAt: "desc" },
       }),
     ]);
+
+  const isLoggedIn = Boolean(session);
+  const visibleSocialProjects = socialProjects.map((p) =>
+    sanitizeProjectForViewer(p, isLoggedIn)
+  );
 
   return (
     <FadeIn className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
@@ -70,25 +83,31 @@ export default async function SocialPage() {
             খাতে ব্যয় হয়: <strong>শিক্ষা, চিকিৎসা ও স্বাবলম্বীকরণ</strong>।
           </div>
         </div>
-        <div className="flex flex-wrap gap-2 shrink-0">
-          {welfareCommittee.map((w) => (
-            <a
-              key={w.id}
-              href={`tel:${w.phone}`}
-              className="inline-flex items-center gap-1.5 bg-white border border-amber-300 hover:bg-amber-100 text-amber-900 text-xs font-bold px-3 py-2 rounded-xl"
-            >
-              <Phone className="w-3.5 h-3.5" />
-              <span>
-                {w.name} ({toBnDigits(w.phone)})
-              </span>
-            </a>
-          ))}
-        </div>
+        {welfareCommittee.length > 0 ? (
+          <div className="flex flex-wrap gap-2 shrink-0">
+            {welfareCommittee.map((w) => (
+              <a
+                key={w.id}
+                href={`tel:${w.phone}`}
+                className="inline-flex items-center gap-1.5 bg-white border border-amber-300 hover:bg-amber-100 text-amber-900 text-xs font-bold px-3 py-2 rounded-xl"
+              >
+                <Phone className="w-3.5 h-3.5" />
+                <span>
+                  {w.name} ({toBnDigits(w.phone)})
+                </span>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <div className="text-xs font-semibold bg-white border border-amber-300 text-amber-900 px-3.5 py-2 rounded-xl shrink-0">
+            উপকমিটির মোবাইল নম্বর দেখতে সদস্য লগইন করুন
+          </div>
+        )}
       </div>
 
       {/* Social & Humanitarian Projects */}
       <div className="grid md:grid-cols-2 gap-6">
-        {socialProjects.map((p) => {
+        {visibleSocialProjects.map((p) => {
           const isQard = p.category === "HUMANITARIAN";
           return (
             <div
@@ -129,44 +148,52 @@ export default async function SocialPage() {
         })}
       </div>
 
-      {/* Activity Reports (Vouchers) */}
-      <div className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs">
-        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-          <h2 className="text-base font-bold text-emeraldDeep flex items-center gap-2">
-            <FileText className="w-5 h-5 text-emeraldMid" />
-            <span>কল্যাণ ও কর্জে হাসানাহ কার্যক্রম প্রতিবেদন (ভাউচার)</span>
-          </h2>
-          <span className="text-xs font-bold bg-emeraldLight text-emeraldDeep px-3 py-1 rounded-full">
-            {toBnDigits(socialVouchers.length)}টি এন্ট্রি
-          </span>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr className="bg-slate-50 text-slate-600 text-xs border-b border-slate-200">
-                <th className="py-3 px-4">ভাউচার নং</th>
-                <th className="py-3 px-4">খাত</th>
-                <th className="py-3 px-4">বিবরণ</th>
-                <th className="py-3 px-4 text-right">পরিমাণ (৳)</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {socialVouchers.map((v) => (
-                <tr key={v.id}>
-                  <td className="py-3 px-4 font-mono font-bold text-emeraldDeep">
-                    {v.voucherNo}
-                  </td>
-                  <td className="py-3 px-4 font-semibold">{v.category}</td>
-                  <td className="py-3 px-4 text-slate-600">{v.description}</td>
-                  <td className="py-3 px-4 text-right font-bold">
-                    ৳ {toBnDigits(v.amount.toLocaleString("en-IN"))}
-                  </td>
+      {/* Activity Reports (Vouchers - Logged-in members only) */}
+      {socialVouchers ? (
+        <div className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs">
+          <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+            <h2 className="text-base font-bold text-emeraldDeep flex items-center gap-2">
+              <FileText className="w-5 h-5 text-emeraldMid" />
+              <span>কল্যাণ ও কর্জে হাসানাহ কার্যক্রম প্রতিবেদন (ভাউচার)</span>
+            </h2>
+            <span className="text-xs font-bold bg-emeraldLight text-emeraldDeep px-3 py-1 rounded-full">
+              {toBnDigits(socialVouchers.length)}টি এন্ট্রি
+            </span>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr className="bg-slate-50 text-slate-600 text-xs border-b border-slate-200">
+                  <th className="py-3 px-4">ভাউচার নং</th>
+                  <th className="py-3 px-4">খাত</th>
+                  <th className="py-3 px-4">বিবরণ</th>
+                  <th className="py-3 px-4 text-right">পরিমাণ (৳)</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {socialVouchers.map((v) => (
+                  <tr key={v.id}>
+                    <td className="py-3 px-4 font-mono font-bold text-emeraldDeep">
+                      {v.voucherNo}
+                    </td>
+                    <td className="py-3 px-4 font-semibold">{v.category}</td>
+                    <td className="py-3 px-4 text-slate-600">{v.description}</td>
+                    <td className="py-3 px-4 text-right font-bold">
+                      ৳ {toBnDigits(v.amount.toLocaleString("en-IN"))}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
-      </div>
+      ) : (
+        <LoginPromptPanel
+          compact
+          title="কল্যাণ ও কর্জে হাসানাহ ভাউচার প্রতিবেদন"
+          description="কল্যাণ ও কর্জে হাসানাহ খাতের ভাউচার ও ব্যয়ের হিসাব দেখতে সদস্য পিন দিয়ে লগইন করুন।"
+        />
+      )}
 
       {/* Photo Gallery */}
       <div className="space-y-4">

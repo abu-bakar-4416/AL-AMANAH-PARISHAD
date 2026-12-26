@@ -2,25 +2,17 @@ import { prisma } from "./db";
 import { getDividendCategory } from "./domain";
 import { formatMemberNoBn, formatPaidPeriodLabel } from "./bengali";
 
-export async function getOrganizationSummary(year = 2026) {
-  const [members, vouchers, pendingPaymentsCount] = await Promise.all([
-    prisma.member.findMany({
-      where: { memberNo: { gt: 0 } },
-      include: {
-        contributions: {
-          where: { year },
-          orderBy: { month: "asc" },
-        },
+export async function getPublicOrgStats(year = 2026) {
+  const members = await prisma.member.findMany({
+    where: { memberNo: { gt: 0 } },
+    include: {
+      contributions: {
+        where: { year },
+        orderBy: { month: "asc" },
       },
-      orderBy: { memberNo: "asc" },
-    }),
-    prisma.voucher.findMany({
-      orderBy: { entryDate: "asc" },
-    }),
-    prisma.payment.count({
-      where: { status: "PENDING" },
-    }),
-  ]);
+    },
+    orderBy: { memberNo: "asc" },
+  });
 
   let totalShares = 0;
   let totalPaidMonths = 0;
@@ -45,12 +37,6 @@ export async function getOrganizationSummary(year = 2026) {
     Math.round((totalPaidMonths / Math.max(1, totalTargetMonths)) * 100)
   );
 
-  const incomeVouchers = vouchers.filter((v) => v.direction === "INCOME");
-  const expenseVouchers = vouchers.filter((v) => v.direction === "EXPENSE");
-  const totalIncome = incomeVouchers.reduce((s, v) => s + v.amount, 0);
-  const totalExpense = expenseVouchers.reduce((s, v) => s + v.amount, 0);
-  const netCash = totalIncome - totalExpense;
-
   return {
     totalMembers,
     totalShares,
@@ -60,6 +46,28 @@ export async function getOrganizationSummary(year = 2026) {
     cat1,
     cat2,
     cat3,
+  };
+}
+
+export async function getOrganizationSummary(year = 2026) {
+  const [stats, vouchers, pendingPaymentsCount] = await Promise.all([
+    getPublicOrgStats(year),
+    prisma.voucher.findMany({
+      orderBy: { entryDate: "asc" },
+    }),
+    prisma.payment.count({
+      where: { status: "PENDING" },
+    }),
+  ]);
+
+  const incomeVouchers = vouchers.filter((v) => v.direction === "INCOME");
+  const expenseVouchers = vouchers.filter((v) => v.direction === "EXPENSE");
+  const totalIncome = incomeVouchers.reduce((s, v) => s + v.amount, 0);
+  const totalExpense = expenseVouchers.reduce((s, v) => s + v.amount, 0);
+  const netCash = totalIncome - totalExpense;
+
+  return {
+    ...stats,
     totalIncome,
     totalExpense,
     netCash,

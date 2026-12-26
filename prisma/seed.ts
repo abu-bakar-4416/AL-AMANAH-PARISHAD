@@ -2,7 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { PrismaClient } from "@prisma/client";
 import { ensureCmsDefaults } from "../src/lib/cms";
-import { deriveDefaultPin, hashPin } from "../src/lib/crypto";
+import { hashPin } from "../src/lib/crypto";
+import { generateTemporaryPin } from "../src/lib/pin-policy";
 import { SHARE_UNIT_AMOUNT, WELFARE_MONTHLY_AMOUNT } from "../src/lib/domain";
 
 const prisma = new PrismaClient();
@@ -44,6 +45,7 @@ async function main() {
       phone: "01317863293",
       shares: 1,
       pinHash: hashPin(adminPin),
+      mustChangePin: false,
       role: "ADMIN",
       isFounder: false,
       legacyPeriodNote: "অফিশিয়াল অ্যাডমিন অ্যাকাউন্ট",
@@ -55,8 +57,15 @@ async function main() {
     fs.readFileSync(seedJsonPath, "utf8")
   ) as SeedMemberInput[];
 
+  const seedExportRows: string[] = [
+    "\uFEFFসদস্য নং,নাম,জেলা,মোবাইল,অস্থায়ী পিন",
+  ];
+
   for (const m of membersData) {
-    const defaultPin = deriveDefaultPin(m.memberNo, m.phone);
+    const temporaryPin = generateTemporaryPin({
+      memberNo: m.memberNo,
+      phone: m.phone,
+    });
     const createdMember = await prisma.member.create({
       data: {
         memberNo: m.memberNo,
@@ -64,13 +73,24 @@ async function main() {
         district: m.district,
         phone: m.phone,
         shares: m.shares,
-        pinHash: hashPin(defaultPin),
+        pinHash: hashPin(temporaryPin),
+        mustChangePin: true,
+        tokenVersion: 1,
         role: "MEMBER",
         isFounder: FOUNDER_MEMBER_NOS.has(m.memberNo),
         legacyPeriodNote: m.legacyPeriodNote,
         joinedYear: 2026,
       },
     });
+    seedExportRows.push(
+      [
+        m.memberNo,
+        `"${m.name.replace(/"/g, '""')}"`,
+        `"${m.district.replace(/"/g, '""')}"`,
+        `"${(m.phone || "").replace(/"/g, '""')}"`,
+        temporaryPin,
+      ].join(",")
+    );
 
     const paidSet = new Set(m.paidMonths);
     const contributionRows = Array.from({ length: 12 }, (_, idx) => {
@@ -92,6 +112,20 @@ async function main() {
       data: contributionRows,
     });
   }
+
+  const exportDir = path.join(process.cwd(), "private-exports");
+  fs.mkdirSync(exportDir, { recursive: true, mode: 0o700 });
+  const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+  const seedCsvPath = path.join(exportDir, `seed-temp-pins-${stamp}.csv`);
+  fs.writeFileSync(seedCsvPath, seedExportRows.join("\n") + "\n", {
+    encoding: "utf8",
+    flag: "wx",
+    mode: 0o600,
+  });
+  fs.chmodSync(seedCsvPath, 0o600);
+  console.log(
+    `Fresh seed temporary PINs exported safely to private-exports/seed-temp-pins-${stamp}.csv`
+  );
 
   // Seed Audit Vouchers (20 Nov 2026 Verified Summary)
   await prisma.voucher.createMany({

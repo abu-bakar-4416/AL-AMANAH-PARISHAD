@@ -1,11 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
-import { getSession, isAdminRole } from "@/lib/auth";
+import { checkPinChangeGate, getSession, isAdminRole } from "@/lib/auth";
 import { DEFAULT_SITE_SETTINGS, getSiteSettings } from "@/lib/cms";
 import { siteSettingsUpdateSchema } from "@/lib/validation";
 
 export async function GET() {
   try {
+    const blocked = await checkPinChangeGate();
+    if (blocked) return blocked;
+
     const settings = await getSiteSettings();
     return NextResponse.json({ settings });
   } catch (err) {
@@ -19,6 +22,9 @@ export async function GET() {
 
 export async function PUT(req: NextRequest) {
   try {
+    const blocked = await checkPinChangeGate();
+    if (blocked) return blocked;
+
     const session = await getSession();
     if (!session || !isAdminRole(session.role)) {
       return NextResponse.json(

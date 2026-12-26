@@ -21,16 +21,20 @@ import {
   Wallet,
 } from "lucide-react";
 import { prisma } from "@/lib/db";
-import { getOrganizationSummary } from "@/lib/queries";
+import { getSession } from "@/lib/auth";
+import { getOrganizationSummary, getPublicOrgStats } from "@/lib/queries";
 import { getSiteSettings } from "@/lib/cms";
+import { sanitizeProjectForViewer, sanitizePublicText } from "@/lib/privacy";
 import { toBnDigits } from "@/lib/bengali";
 import { FadeIn } from "@/components/ui/MotionPrimitives";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [summary, settings, projects, latestNotices] = await Promise.all([
-    getOrganizationSummary(2026),
+  const session = await getSession();
+  const [stats, summary, settings, projects, latestNotices] = await Promise.all([
+    getPublicOrgStats(2026),
+    session ? getOrganizationSummary(2026) : Promise.resolve(null),
     getSiteSettings(),
     prisma.project.findMany({
       orderBy: [{ sortOrder: "asc" }, { id: "desc" }],
@@ -41,6 +45,18 @@ export default async function HomePage() {
       take: 3,
     }),
   ]);
+
+  const isLoggedIn = Boolean(session);
+  const visibleProjects = projects.map((p) =>
+    sanitizeProjectForViewer(p, isLoggedIn)
+  );
+  const visibleNotices = isLoggedIn
+    ? latestNotices
+    : latestNotices.map((n) => ({
+        ...n,
+        title: sanitizePublicText(n.title),
+        body: sanitizePublicText(n.body),
+      }));
 
   return (
     <div>
@@ -113,7 +129,7 @@ export default async function HomePage() {
               <span>২০ নভে. সভার সিদ্ধান্ত</span>
             </span>
             <p className="text-sm font-semibold text-slate-700 leading-snug">
-              ১–৭ মাস সঞ্চয়কারী {toBnDigits(summary.cat2)} জন সদস্য ১৫ ডিসেম্বর
+              ১–৭ মাস সঞ্চয়কারী {toBnDigits(stats.cat2)} জন সদস্য ১৫ ডিসেম্বর
               ২০২৬-এর মধ্যে ৮ মাস পূর্ণ করলে এ বছরের লভ্যাংশ পাবেন।
             </p>
           </div>
@@ -124,70 +140,134 @@ export default async function HomePage() {
         </Link>
       </div>
 
-      {/* Live Financial & Member Transparency Dashboard */}
+      {/* Live Financial (Members Only) & Public Org Dashboard */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          <Link
-            href="/accounts"
-            className="bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-emeraldDeep p-5 text-center shadow-xs hover:shadow-md transition-all"
-          >
-            <div className="w-11 h-11 rounded-xl bg-emeraldLight text-emeraldMid flex items-center justify-center mx-auto mb-2.5">
-              <ArrowDownLeft className="w-5 h-5" />
-            </div>
-            <div className="text-xl sm:text-2xl font-bold text-emeraldDeep">
-              ৳ {toBnDigits(summary.totalIncome.toLocaleString("en-IN"))}
-            </div>
-            <div className="text-xs sm:text-sm text-slate-500 mt-0.5 font-medium">
-              সর্বমোট আয় (রিসিট ১–৪৫০+)
-            </div>
-          </Link>
+        {summary ? (
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            <Link
+              href="/accounts"
+              className="bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-emeraldDeep p-5 text-center shadow-xs hover:shadow-md transition-all"
+            >
+              <div className="w-11 h-11 rounded-xl bg-emeraldLight text-emeraldMid flex items-center justify-center mx-auto mb-2.5">
+                <ArrowDownLeft className="w-5 h-5" />
+              </div>
+              <div className="text-xl sm:text-2xl font-bold text-emeraldDeep">
+                ৳ {toBnDigits(summary.totalIncome.toLocaleString("en-IN"))}
+              </div>
+              <div className="text-xs sm:text-sm text-slate-500 mt-0.5 font-medium">
+                সর্বমোট আয় (রিসিট ১–৪৫০+)
+              </div>
+            </Link>
 
-          <Link
-            href="/accounts"
-            className="bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-goldWarm p-5 text-center shadow-xs hover:shadow-md transition-all"
-          >
-            <div className="w-11 h-11 rounded-xl bg-amber-50 text-goldAccent flex items-center justify-center mx-auto mb-2.5">
-              <ArrowUpRight className="w-5 h-5" />
-            </div>
-            <div className="text-xl sm:text-2xl font-bold text-amber-700">
-              ৳ {toBnDigits(summary.totalExpense.toLocaleString("en-IN"))}
-            </div>
-            <div className="text-xs sm:text-sm text-slate-500 mt-0.5 font-medium">
-              সর্বমোট ব্যয় ও বিনিয়োগ
-            </div>
-          </Link>
+            <Link
+              href="/accounts"
+              className="bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-goldWarm p-5 text-center shadow-xs hover:shadow-md transition-all"
+            >
+              <div className="w-11 h-11 rounded-xl bg-amber-50 text-goldAccent flex items-center justify-center mx-auto mb-2.5">
+                <ArrowUpRight className="w-5 h-5" />
+              </div>
+              <div className="text-xl sm:text-2xl font-bold text-amber-700">
+                ৳ {toBnDigits(summary.totalExpense.toLocaleString("en-IN"))}
+              </div>
+              <div className="text-xs sm:text-sm text-slate-500 mt-0.5 font-medium">
+                সর্বমোট ব্যয় ও বিনিয়োগ
+              </div>
+            </Link>
 
-          <Link
-            href="/accounts"
-            className="bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-emeraldMid p-5 text-center shadow-xs hover:shadow-md transition-all"
-          >
-            <div className="w-11 h-11 rounded-xl bg-emeraldLight text-emeraldMid flex items-center justify-center mx-auto mb-2.5">
-              <Landmark className="w-5 h-5" />
-            </div>
-            <div className="text-xl sm:text-2xl font-bold text-emeraldRich">
-              ৳ {toBnDigits(summary.netCash.toLocaleString("en-IN"))}
-            </div>
-            <div className="text-xs sm:text-sm text-slate-500 mt-0.5 font-medium">
-              অবশিষ্ট তহবিল (ক্যাশ)
-            </div>
-          </Link>
+            <Link
+              href="/accounts"
+              className="bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-emeraldMid p-5 text-center shadow-xs hover:shadow-md transition-all"
+            >
+              <div className="w-11 h-11 rounded-xl bg-emeraldLight text-emeraldMid flex items-center justify-center mx-auto mb-2.5">
+                <Landmark className="w-5 h-5" />
+              </div>
+              <div className="text-xl sm:text-2xl font-bold text-emeraldRich">
+                ৳ {toBnDigits(summary.netCash.toLocaleString("en-IN"))}
+              </div>
+              <div className="text-xs sm:text-sm text-slate-500 mt-0.5 font-medium">
+                অবশিষ্ট তহবিল (ক্যাশ)
+              </div>
+            </Link>
 
-          <Link
-            href="/committee?tab=members"
-            className="bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-emeraldDeep p-5 text-center shadow-xs hover:shadow-md transition-all"
-          >
-            <div className="w-11 h-11 rounded-xl bg-emeraldLight text-emeraldDeep flex items-center justify-center mx-auto mb-2.5">
-              <Users className="w-5 h-5" />
-            </div>
-            <div className="text-xl sm:text-2xl font-bold text-emeraldDeep">
-              {toBnDigits(summary.totalMembers)} জন
-            </div>
-            <div className="text-xs sm:text-sm text-slate-500 mt-0.5 font-medium">
-              {toBnDigits(summary.totalShares)} শেয়ার •{" "}
-              {toBnDigits(summary.cat3)} যোগ্য
-            </div>
-          </Link>
-        </div>
+            <Link
+              href="/committee?tab=members"
+              className="bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-emeraldDeep p-5 text-center shadow-xs hover:shadow-md transition-all"
+            >
+              <div className="w-11 h-11 rounded-xl bg-emeraldLight text-emeraldDeep flex items-center justify-center mx-auto mb-2.5">
+                <Users className="w-5 h-5" />
+              </div>
+              <div className="text-xl sm:text-2xl font-bold text-emeraldDeep">
+                {toBnDigits(stats.totalMembers)} জন
+              </div>
+              <div className="text-xs sm:text-sm text-slate-500 mt-0.5 font-medium">
+                {toBnDigits(stats.totalShares)} শেয়ার •{" "}
+                {toBnDigits(stats.cat3)} যোগ্য
+              </div>
+            </Link>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            <Link
+              href="/committee?tab=members"
+              className="bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-emeraldDeep p-5 text-center shadow-xs hover:shadow-md transition-all"
+            >
+              <div className="w-11 h-11 rounded-xl bg-emeraldLight text-emeraldDeep flex items-center justify-center mx-auto mb-2.5">
+                <Users className="w-5 h-5" />
+              </div>
+              <div className="text-xl sm:text-2xl font-bold text-emeraldDeep">
+                {toBnDigits(stats.totalMembers)} জন
+              </div>
+              <div className="text-xs sm:text-sm text-slate-500 mt-0.5 font-medium">
+                নিবন্ধিত সদস্য
+              </div>
+            </Link>
+
+            <Link
+              href="/constitution"
+              className="bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-emeraldMid p-5 text-center shadow-xs hover:shadow-md transition-all"
+            >
+              <div className="w-11 h-11 rounded-xl bg-emeraldLight text-emeraldMid flex items-center justify-center mx-auto mb-2.5">
+                <PiggyBank className="w-5 h-5" />
+              </div>
+              <div className="text-xl sm:text-2xl font-bold text-emeraldRich">
+                {toBnDigits(stats.totalShares)} টি
+              </div>
+              <div className="text-xs sm:text-sm text-slate-500 mt-0.5 font-medium">
+                মোট সক্রিয় শেয়ার
+              </div>
+            </Link>
+
+            <Link
+              href="/notices#categories"
+              className="bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-goldWarm p-5 text-center shadow-xs hover:shadow-md transition-all"
+            >
+              <div className="w-11 h-11 rounded-xl bg-amber-50 text-goldAccent flex items-center justify-center mx-auto mb-2.5">
+                <BarChart3 className="w-5 h-5" />
+              </div>
+              <div className="text-xl sm:text-2xl font-bold text-amber-700">
+                {toBnDigits(stats.cat3)} জন
+              </div>
+              <div className="text-xs sm:text-sm text-slate-500 mt-0.5 font-medium">
+                পূর্ণ লভ্যাংশের যোগ্য (৮+ মাস)
+              </div>
+            </Link>
+
+            <Link
+              href="/accounts"
+              className="bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-emeraldDeep p-5 text-center shadow-xs hover:shadow-md transition-all"
+            >
+              <div className="w-11 h-11 rounded-xl bg-emeraldLight text-emeraldDeep flex items-center justify-center mx-auto mb-2.5">
+                <Landmark className="w-5 h-5" />
+              </div>
+              <div className="text-sm sm:text-base font-bold text-emeraldDeep">
+                আয়-ব্যয় ও ভাউচার
+              </div>
+              <div className="text-xs sm:text-sm text-emeraldMid mt-1 font-semibold">
+                দেখতে সদস্য লগইন করুন →
+              </div>
+            </Link>
+          </div>
+        )}
 
         <div className="mt-5 bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs grid md:grid-cols-2 gap-5 items-center">
           <div>
@@ -197,27 +277,27 @@ export default async function HomePage() {
                 ২০২৬ সালের সম্মিলিত মাসিক সঞ্চয় অগ্রগতি
               </span>
               <span className="text-emeraldMid">
-                {toBnDigits(summary.savingsPct)}%
+                {toBnDigits(stats.savingsPct)}%
               </span>
             </div>
             <div className="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
               <div
                 className="h-full bg-gradient-to-r from-emeraldDeep via-emeraldMid to-amber-400 rounded-full transition-all duration-500"
-                style={{ width: `${summary.savingsPct}%` }}
+                style={{ width: `${stats.savingsPct}%` }}
               />
             </div>
             <div className="mt-2 text-xs text-slate-500">
               আদায়কৃত মাস:{" "}
               <strong className="text-emeraldDeep">
-                {toBnDigits(summary.totalPaidMonths)}
+                {toBnDigits(stats.totalPaidMonths)}
               </strong>{" "}
               /{" "}
               <strong className="text-slate-700">
-                {toBnDigits(summary.totalTargetMonths)}
+                {toBnDigits(stats.totalTargetMonths)}
               </strong>{" "}
               • শর্তসাপেক্ষ:{" "}
               <strong className="text-amber-700">
-                {toBnDigits(summary.cat2)}
+                {toBnDigits(stats.cat2)}
               </strong>{" "}
               জন
             </div>
@@ -332,8 +412,9 @@ export default async function HomePage() {
               হালাল সঞ্চয় ও পুরস্কার
             </h3>
             <p className="text-sm text-slate-600 leading-relaxed">
-              প্রতি শেয়ার ৫০০ টাকা সঞ্চয়। নিয়মিত সঞ্চয়কারীদের উৎসাহে প্রতি ৩
-              মাসে লটারিতে ৫ জনে মোট ৫০০ টাকা পুরস্কার।
+              {summary
+                ? "প্রতি শেয়ার ৫০০ টাকা সঞ্চয়। নিয়মিত সঞ্চয়কারীদের উৎসাহে প্রতি ৩ মাসে লটারিতে ৫ জনে মোট ৫০০ টাকা পুরস্কার।"
+                : "কুরআন ও সুন্নাহর আদর্শে মাসিক নিয়মিত সঞ্চয় এবং প্রতি ৩ মাসে নিয়মিত সঞ্চয়কারীদের জন্য উৎসাহমূলক পুরস্কারের ব্যবস্থা।"}
             </p>
           </div>
 
@@ -345,8 +426,9 @@ export default async function HomePage() {
               মোরাবাহা ব্যবসা
             </h3>
             <p className="text-sm text-slate-600 leading-relaxed">
-              শরীয়াহসম্মত পণ্য ক্রয়-বিক্রয় (বিনিয়োগ ৳ ৪,৮৭,৬২৫)। লভ্যাংশ আগামী
-              ৫ বছর ব্যবসায় পুনর্বিনিয়োগ করা হবে।
+              {summary
+                ? "শরীয়াহসম্মত পণ্য ক্রয়-বিক্রয় (বিনিয়োগ ৳ ৪,৮৭,৬২৫)। লভ্যাংশ আগামী ৫ বছর ব্যবসায় পুনর্বিনিয়োগ করা হবে।"
+                : "শরীয়াহসম্মত পণ্য ক্রয়-বিক্রয়ভিত্তিক হালাল বিনিয়োগ। লভ্যাংশ আগামী ৫ বছর মূলধন বৃদ্ধিতে পুনর্বিনিয়োগ করা হবে।"}
             </p>
           </div>
 
@@ -358,8 +440,9 @@ export default async function HomePage() {
               কর্জে হাসানাহ
             </h3>
             <p className="text-sm text-slate-600 leading-relaxed">
-              আর্থিক সংকটে সদস্যদের পাশে সুদমুক্ত সহায়তা (এ পর্যন্ত ২৬,৮৪০ টাকা
-              কর্জে হাসানাহ প্রদান)।
+              {summary
+                ? "আর্থিক সংকটে সদস্যদের পাশে সুদমুক্ত সহায়তা (এ পর্যন্ত ২৬,৮৪০ টাকা কর্জে হাসানাহ প্রদান)।"
+                : "আর্থিক সংকটে সদস্যদের পাশে দাঁড়ানোর জন্য সম্পূর্ণ সুদমুক্ত মানবিক ঋণ সহায়তা তহবিল।"}
             </p>
           </div>
 
@@ -399,7 +482,7 @@ export default async function HomePage() {
         </div>
 
         <div className="grid md:grid-cols-3 gap-5">
-          {projects.map((p) => (
+          {visibleProjects.map((p) => (
             <div
               key={p.id}
               className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between gap-4"
@@ -458,7 +541,7 @@ export default async function HomePage() {
         </div>
 
         <div className="grid md:grid-cols-3 gap-5">
-          {latestNotices.map((n) => (
+          {visibleNotices.map((n) => (
             <Link
               key={n.id}
               href="/notices"

@@ -1,11 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
-import { getSession, isAdminRole } from "@/lib/auth";
+import { checkPinChangeGate, getSession, isAdminRole } from "@/lib/auth";
 import { contactMessageSchema } from "@/lib/validation";
 import { checkRateLimit } from "@/lib/rate-limit";
 
 export async function GET() {
   try {
+    const blocked = await checkPinChangeGate();
+    if (blocked) return blocked;
+
     const session = await getSession();
     if (!session || !isAdminRole(session.role)) {
       return NextResponse.json({ error: "অনুমতি নেই" }, { status: 403 });
@@ -27,6 +30,9 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   try {
+    const blocked = await checkPinChangeGate();
+    if (blocked) return blocked;
+
     const ip =
       req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
     const rate = checkRateLimit(`contact:${ip}`, 5, 60_000);
@@ -70,6 +76,9 @@ export async function POST(req: NextRequest) {
 
 export async function PATCH(req: NextRequest) {
   try {
+    const blocked = await checkPinChangeGate();
+    if (blocked) return blocked;
+
     const session = await getSession();
     if (!session || !isAdminRole(session.role)) {
       return NextResponse.json({ error: "অনুমতি নেই" }, { status: 403 });

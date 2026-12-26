@@ -19,6 +19,7 @@ import {
   getDividendMeta,
 } from "@/lib/domain";
 import { useAppContext } from "@/components/layout/SiteShell";
+import { PinChangeForm } from "@/components/auth/PinChangeForm";
 import {
   PaymentReceiptData,
   ReceiptModal,
@@ -150,8 +151,8 @@ export function MemberDashboardView() {
             অ্যাডমিন সেশন সক্রিয়
           </h1>
           <p className="text-sm text-slate-600">
-            আপনি অ্যাডমিন মাস্টার পিন দিয়ে লগইন করেছেন। পেমেন্ট যাচাই, সদস্য
-            তালিকা ও ভাউচার পরিচালনার জন্য অ্যাডমিন প্যানেলে যান।
+            আপনি অ্যাডমিন অ্যাকাউন্টে লগইন করেছেন। পেমেন্ট যাচাই, সদস্য তালিকা,
+            পিন রিসেট ও ভাউচার পরিচালনার জন্য অ্যাডমিন প্যানেলে যান।
           </p>
           <Link
             href="/admin"
@@ -408,6 +409,20 @@ export function MemberDashboardView() {
             </tbody>
           </table>
         </div>
+      </div>
+
+      {/* Member PIN Change Section */}
+      <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs max-w-2xl">
+        <div className="mb-4">
+          <h2 className="text-base sm:text-lg font-bold text-emeraldDeep">
+            নিরাপত্তা ও ব্যক্তিগত পিন পরিবর্তন
+          </h2>
+          <p className="text-xs text-slate-500 mt-0.5">
+            পিন পরিবর্তন করলে আপনার অন্যান্য ডিভাইসের পুরোনো লগইন সেশন
+            স্বয়ংক্রিয়ভাবে বাতিল হয়ে যাবে।
+          </p>
+        </div>
+        <PinChangeForm />
       </div>
 
       <ReceiptModal

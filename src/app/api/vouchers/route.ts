@@ -1,11 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
-import { getSession, isAdminRole } from "@/lib/auth";
+import { checkPinChangeGate, getSession, isAdminRole } from "@/lib/auth";
 import { createVoucherSchema } from "@/lib/validation";
 import { getOrganizationSummary } from "@/lib/queries";
 
 export async function GET() {
   try {
+    const blocked = await checkPinChangeGate();
+    if (blocked) return blocked;
+
+    const session = await getSession();
+    if (!session) {
+      return NextResponse.json(
+        { error: "আয়-ব্যয় ও ভাউচার হিসাব দেখতে প্রথমে লগইন করুন" },
+        { status: 401 }
+      );
+    }
+
     const summary = await getOrganizationSummary(2026);
     return NextResponse.json(summary);
   } catch (err) {
@@ -19,6 +30,9 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   try {
+    const blocked = await checkPinChangeGate();
+    if (blocked) return blocked;
+
     const session = await getSession();
     if (!session || !isAdminRole(session.role)) {
       return NextResponse.json(

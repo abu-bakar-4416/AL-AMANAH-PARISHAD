@@ -1,15 +1,17 @@
 import { NextResponse } from "next/server";
-import { getSession } from "@/lib/auth";
+import { getRawSession } from "@/lib/auth";
 import { getMemberFullProfile } from "@/lib/queries";
 
 export async function GET() {
-  const session = await getSession();
+  const session = await getRawSession();
   if (!session) {
     return NextResponse.json({ user: null, profile: null });
   }
 
   const profile =
-    session.memberNo > 0 ? await getMemberFullProfile(session.memberId) : null;
+    !session.mustChangePin && session.memberNo > 0
+      ? await getMemberFullProfile(session.memberId)
+      : null;
 
   return NextResponse.json({
     user: {
@@ -17,6 +19,7 @@ export async function GET() {
       memberNo: session.memberNo,
       name: session.name,
       role: session.role,
+      mustChangePin: session.mustChangePin,
     },
     profile,
   });
