@@ -13,7 +13,12 @@ import { getSession } from "@/lib/auth";
 import { getSiteSettings } from "@/lib/cms";
 import { sanitizeProjectForViewer } from "@/lib/privacy";
 import { toBnDigits } from "@/lib/bengali";
-import { FadeIn } from "@/components/ui/MotionPrimitives";
+import {
+  FadeIn,
+  ScrollReveal,
+  ScrollStagger,
+  ScrollStaggerItem,
+} from "@/components/ui/MotionPrimitives";
 import { LoginPromptPanel } from "@/components/auth/LoginPromptPanel";
 
 export const dynamic = "force-dynamic";
@@ -73,7 +78,7 @@ export default async function SocialPage() {
       </div>
 
       {/* Strict Welfare Fund Isolation Rule (Decision 3) */}
-      <div className="bg-amber-50/80 border border-amber-200 rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <ScrollReveal className="bg-amber-50/80 border border-amber-200 rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-start gap-3">
           <ShieldAlert className="w-6 h-6 text-amber-700 shrink-0 mt-0.5" />
           <div className="text-sm text-amber-950 leading-relaxed">
@@ -103,53 +108,53 @@ export default async function SocialPage() {
             উপকমিটির মোবাইল নম্বর দেখতে সদস্য লগইন করুন
           </div>
         )}
-      </div>
+      </ScrollReveal>
 
       {/* Social & Humanitarian Projects */}
-      <div className="grid md:grid-cols-2 gap-6">
+      <ScrollStagger className="grid md:grid-cols-2 gap-6">
         {visibleSocialProjects.map((p) => {
           const isQard = p.category === "HUMANITARIAN";
           return (
-            <div
-              key={p.id}
-              className="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-4"
-            >
-              {p.imageUrl && (
-                <img
-                  src={p.imageUrl}
-                  alt={p.title}
-                  className="w-full h-48 object-cover rounded-2xl border border-slate-100"
-                />
-              )}
-              <div className="flex items-center justify-between">
-                <div className="w-11 h-11 rounded-2xl bg-emeraldLight text-emeraldDeep flex items-center justify-center">
-                  {isQard ? (
-                    <HandHeart className="w-5 h-5" />
-                  ) : (
-                    <HeartPulse className="w-5 h-5" />
-                  )}
+            <ScrollStaggerItem key={p.id} hoverLift>
+              <div className="h-full bg-white rounded-3xl border border-slate-200 p-6 shadow-xs hover:shadow-md transition-shadow space-y-4">
+                {p.imageUrl && (
+                  <img
+                    src={p.imageUrl}
+                    alt={p.title}
+                    className="w-full h-48 object-cover rounded-2xl border border-slate-100"
+                  />
+                )}
+                <div className="flex items-center justify-between">
+                  <div className="w-11 h-11 rounded-2xl bg-emeraldLight text-emeraldDeep flex items-center justify-center">
+                    {isQard ? (
+                      <HandHeart className="w-5 h-5" />
+                    ) : (
+                      <HeartPulse className="w-5 h-5" />
+                    )}
+                  </div>
+                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emeraldDeep">
+                    {p.status} • {p.publishedDateLabel}
+                  </span>
                 </div>
-                <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emeraldDeep">
-                  {p.status} • {p.publishedDateLabel}
-                </span>
+                <h2 className="text-lg font-bold text-emeraldDeep">{p.title}</h2>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  {p.fullDesc}
+                </p>
+                <div className="pt-2 flex items-center justify-between text-xs font-bold text-emeraldMid border-t border-slate-100">
+                  <span>{p.budgetLabel}</span>
+                  <Link href="/payment" className="hover:underline">
+                    কল্যাণ/কর্জে হাসানাহ জমা দিন →
+                  </Link>
+                </div>
               </div>
-              <h2 className="text-lg font-bold text-emeraldDeep">{p.title}</h2>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                {p.fullDesc}
-              </p>
-              <div className="pt-2 flex items-center justify-between text-xs font-bold text-emeraldMid border-t border-slate-100">
-                <span>{p.budgetLabel}</span>
-                <Link href="/payment" className="hover:underline">
-                  কল্যাণ/কর্জে হাসানাহ জমা দিন →
-                </Link>
-              </div>
-            </div>
+            </ScrollStaggerItem>
           );
         })}
-      </div>
+      </ScrollStagger>
 
       {/* Activity Reports (Vouchers - Logged-in members only) */}
-      {socialVouchers ? (
+      <ScrollReveal>
+        {socialVouchers ? (
         <div className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs">
           <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
             <h2 className="text-base font-bold text-emeraldDeep flex items-center gap-2">
@@ -194,9 +199,10 @@ export default async function SocialPage() {
           description="কল্যাণ ও কর্জে হাসানাহ খাতের ভাউচার ও ব্যয়ের হিসাব দেখতে সদস্য পিন দিয়ে লগইন করুন।"
         />
       )}
+      </ScrollReveal>
 
       {/* Photo Gallery */}
-      <div className="space-y-4">
+      <ScrollReveal className="space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-xl font-bold text-emeraldDeep flex items-center gap-2">
             <ImageIcon className="w-5 h-5 text-emeraldMid" />
@@ -245,7 +251,7 @@ export default async function SocialPage() {
             ))}
           </div>
         )}
-      </div>
+      </ScrollReveal>
     </FadeIn>
   );
 }

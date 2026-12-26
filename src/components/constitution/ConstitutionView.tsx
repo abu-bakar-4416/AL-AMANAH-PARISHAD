@@ -10,7 +10,12 @@ import {
   ScrollText,
   Target,
 } from "lucide-react";
-import { FadeIn } from "@/components/ui/MotionPrimitives";
+import {
+  FadeIn,
+  ScrollReveal,
+  ScrollStagger,
+  ScrollStaggerItem,
+} from "@/components/ui/MotionPrimitives";
 
 type SectionFilter = "all" | "intro" | "rules" | "founders" | "shura";
 
@@ -88,7 +93,7 @@ export function ConstitutionView() {
       <div className="space-y-8">
         {showSection("intro") && (
           <div className="space-y-6">
-            <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs">
+            <ScrollReveal className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs">
               <div className="text-center mb-5 pb-4 border-b border-slate-100">
                 <span className="inline-block text-xs font-bold text-goldAccent bg-amber-50 px-3 py-1 rounded-full mb-2">
                   ভূমিকা ও অনুমোদন
@@ -117,55 +122,61 @@ export function ConstitutionView() {
                 অনুমোদিত ও গৃহীত হলো। আল্লাহ আমাদের এই সৎ উদ্দেশ্যকে কবুল করুন
                 এবং আমাদের ভ্রাতৃত্বকে দীর্ঘজীবী করুন। আমিন।
               </p>
-            </div>
+            </ScrollReveal>
 
-            <div className="grid md:grid-cols-3 gap-6">
-              <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
-                <h3 className="text-base font-bold text-emeraldDeep mb-3 flex items-center gap-2">
-                  <Building className="w-5 h-5 text-emeraldMid" />
-                  <span>পরিচিতি</span>
-                </h3>
-                <ul className="text-sm text-slate-700 space-y-2">
-                  <li>
-                    <strong>প্রতিষ্ঠানের নাম:</strong> আল-আমানাহ পরিষদ বাংলাদেশ
-                  </li>
-                  <li>
-                    <strong>অস্থায়ী কার্যালয়:</strong> নন্দীপাড়া, বাসাবো, ঢাকা
-                  </li>
-                  <li>
-                    <strong>স্থাপিত:</strong> ২০২৬ ইং
-                  </li>
-                </ul>
-              </div>
+            <ScrollStagger className="grid md:grid-cols-3 gap-6">
+              <ScrollStaggerItem hoverLift>
+                <div className="h-full bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:shadow-md transition-shadow">
+                  <h3 className="text-base font-bold text-emeraldDeep mb-3 flex items-center gap-2">
+                    <Building className="w-5 h-5 text-emeraldMid" />
+                    <span>পরিচিতি</span>
+                  </h3>
+                  <ul className="text-sm text-slate-700 space-y-2">
+                    <li>
+                      <strong>প্রতিষ্ঠানের নাম:</strong> আল-আমানাহ পরিষদ বাংলাদেশ
+                    </li>
+                    <li>
+                      <strong>অস্থায়ী কার্যালয়:</strong> নন্দীপাড়া, বাসাবো, ঢাকা
+                    </li>
+                    <li>
+                      <strong>স্থাপিত:</strong> ২০২৬ ইং
+                    </li>
+                  </ul>
+                </div>
+              </ScrollStaggerItem>
 
-              <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
-                <h3 className="text-base font-bold text-emeraldDeep mb-3 flex items-center gap-2">
-                  <Compass className="w-5 h-5 text-emeraldMid" />
-                  <span>নীতি ও আদর্শ</span>
-                </h3>
-                <ul className="text-sm text-slate-700 space-y-2 list-disc list-inside">
-                  <li>কুরআন ও সুন্নাহর নির্দেশনানুযায়ী চলা।</li>
-                  <li>কোনো দলীয় বা রাজনৈতিক কার্যক্রমে সম্পৃক্ত না থাকা।</li>
-                  <li>ন্যায্যতা, আমানতদারিতা ও ভ্রাতৃত্ব বজায় রাখা।</li>
-                </ul>
-              </div>
+              <ScrollStaggerItem hoverLift>
+                <div className="h-full bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:shadow-md transition-shadow">
+                  <h3 className="text-base font-bold text-emeraldDeep mb-3 flex items-center gap-2">
+                    <Compass className="w-5 h-5 text-emeraldMid" />
+                    <span>নীতি ও আদর্শ</span>
+                  </h3>
+                  <ul className="text-sm text-slate-700 space-y-2 list-disc list-inside">
+                    <li>কুরআন ও সুন্নাহর নির্দেশনানুযায়ী চলা।</li>
+                    <li>কোনো দলীয় বা রাজনৈতিক কার্যক্রমে সম্পৃক্ত না থাকা।</li>
+                    <li>ন্যায্যতা, আমানতদারিতা ও ভ্রাতৃত্ব বজায় রাখা।</li>
+                  </ul>
+                </div>
+              </ScrollStaggerItem>
 
-              <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
-                <h3 className="text-base font-bold text-emeraldDeep mb-3 flex items-center gap-2">
-                  <Target className="w-5 h-5 text-emeraldMid" />
-                  <span>লক্ষ্য ও উদ্দেশ্য</span>
-                </h3>
-                <p className="text-sm text-slate-700 leading-relaxed">
-                  সঞ্চয়, ব্যবসা, কর্জে হাসানাহ, সদস্যদের আর্থিক উন্নয়ন, সামাজিক
-                  কল্যাণ ইত্যাদি।
-                </p>
-              </div>
-            </div>
+              <ScrollStaggerItem hoverLift>
+                <div className="h-full bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:shadow-md transition-shadow">
+                  <h3 className="text-base font-bold text-emeraldDeep mb-3 flex items-center gap-2">
+                    <Target className="w-5 h-5 text-emeraldMid" />
+                    <span>লক্ষ্য ও উদ্দেশ্য</span>
+                  </h3>
+                  <p className="text-sm text-slate-700 leading-relaxed">
+                    সঞ্চয়, ব্যবসা, কর্জে হাসানাহ, সদস্যদের আর্থিক উন্নয়ন, সামাজিক
+                    কল্যাণ ইত্যাদি।
+                  </p>
+                </div>
+              </ScrollStaggerItem>
+            </ScrollStagger>
           </div>
         )}
 
         {showSection("rules") && (
-          <div className="space-y-5">
+          <ScrollReveal className="space-y-5">
             <div className="flex items-center gap-3">
               <span className="w-2 h-7 bg-goldWarm rounded-full" />
               <h2 className="text-xl sm:text-2xl font-bold text-emeraldDeep">
@@ -341,11 +352,11 @@ export function ConstitutionView() {
                 </p>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         )}
 
         {showSection("founders") && (
-          <div className="space-y-5">
+          <ScrollReveal className="space-y-5">
             <div className="flex items-center gap-3">
               <span className="w-2 h-7 bg-goldWarm rounded-full" />
               <h2 className="text-xl sm:text-2xl font-bold text-emeraldDeep">
@@ -398,11 +409,11 @@ export function ConstitutionView() {
                 </ol>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         )}
 
         {showSection("shura") && (
-          <div className="space-y-6">
+          <ScrollReveal className="space-y-6">
             <div className="flex items-center gap-3">
               <span className="w-2 h-7 bg-goldWarm rounded-full" />
               <h2 className="text-xl sm:text-2xl font-bold text-emeraldDeep">
@@ -508,7 +519,7 @@ export function ConstitutionView() {
                 উদ্দেশ্য বাস্তবায়নে সর্বদা সচেষ্ট থাকবো।”
               </p>
             </div>
-          </div>
+          </ScrollReveal>
         )}
       </div>
     </FadeIn>

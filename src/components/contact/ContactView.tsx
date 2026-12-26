@@ -11,7 +11,7 @@ import {
   Phone,
   Send,
 } from "lucide-react";
-import { FadeIn } from "@/components/ui/MotionPrimitives";
+import { FadeIn, ScrollReveal } from "@/components/ui/MotionPrimitives";
 import { useAppContext } from "@/components/layout/SiteShell";
 import type { SiteSettingsMap } from "@/lib/cms";
 
@@ -71,7 +71,7 @@ export function ContactView({ settings }: { settings: SiteSettingsMap }) {
 
       <div className="grid lg:grid-cols-12 gap-8">
         {/* Official Channels */}
-        <div className="lg:col-span-5 space-y-4">
+        <ScrollReveal direction="left" className="lg:col-span-5 space-y-4">
           <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-5">
             <h2 className="text-lg font-bold text-emeraldDeep">
               অফিশিয়াল যোগাযোগের ঠিকানা
@@ -191,10 +191,10 @@ export function ContactView({ settings }: { settings: SiteSettingsMap }) {
             <strong>সাধারণ সভার সময়সূচি:</strong> শূরা সদস্যদের মাসিক সভা
             প্রতি ইংরেজি মাসের প্রথম শুক্রবার এশার নামাজের পর অনুষ্ঠিত হয়।
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Contact Form */}
-        <div className="lg:col-span-7">
+        <ScrollReveal direction="right" delay={0.08} className="lg:col-span-7">
           <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs">
             <h2 className="text-lg font-bold text-emeraldDeep mb-4">
               সরাসরি বার্তা বা পরামর্শ পাঠান
@@ -298,7 +298,7 @@ export function ContactView({ settings }: { settings: SiteSettingsMap }) {
               </button>
             </form>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </FadeIn>
   );

@@ -14,7 +14,13 @@ import { getSession } from "@/lib/auth";
 import { getSiteSettings } from "@/lib/cms";
 import { sanitizeProjectForViewer } from "@/lib/privacy";
 import { toBnDigits } from "@/lib/bengali";
-import { FadeIn } from "@/components/ui/MotionPrimitives";
+import {
+  AnimatedProgressBar,
+  FadeIn,
+  ScrollReveal,
+  ScrollStagger,
+  ScrollStaggerItem,
+} from "@/components/ui/MotionPrimitives";
 import { LoginPromptPanel } from "@/components/auth/LoginPromptPanel";
 
 export const dynamic = "force-dynamic";
@@ -111,52 +117,58 @@ export default async function BusinessPage() {
       </div>
 
       {/* Commercial Governance Rules (From Verified Nov 20 Decisions) */}
-      <div className="grid md:grid-cols-3 gap-5">
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-2.5">
-          <div className="w-11 h-11 rounded-2xl bg-emeraldLight text-emeraldDeep flex items-center justify-center">
-            <TrendingUp className="w-5 h-5" />
+      <ScrollStagger className="grid md:grid-cols-3 gap-5">
+        <ScrollStaggerItem hoverLift>
+          <div className="h-full bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:shadow-md transition-shadow space-y-2.5">
+            <div className="w-11 h-11 rounded-2xl bg-emeraldLight text-emeraldDeep flex items-center justify-center">
+              <TrendingUp className="w-5 h-5" />
+            </div>
+            <h2 className="text-base font-bold text-emeraldDeep">
+              ৫ বছর লভ্যাংশ পুনর্বিনিয়োগ (সিদ্ধান্ত ৫)
+            </h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              আগামী ৫ বছর লভ্যাংশ বণ্টন না করে মূলধন বৃদ্ধির লক্ষ্যে পুনরায়
+              মোরাবাহা ব্যবসায় বিনিয়োগ করা হবে; ৫ বছর পর সদস্যদের বুঝিয়ে দেওয়া
+              হবে।
+            </p>
           </div>
-          <h2 className="text-base font-bold text-emeraldDeep">
-            ৫ বছর লভ্যাংশ পুনর্বিনিয়োগ (সিদ্ধান্ত ৫)
-          </h2>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            আগামী ৫ বছর লভ্যাংশ বণ্টন না করে মূলধন বৃদ্ধির লক্ষ্যে পুনরায়
-            মোরাবাহা ব্যবসায় বিনিয়োগ করা হবে; ৫ বছর পর সদস্যদের বুঝিয়ে দেওয়া
-            হবে।
-          </p>
-        </div>
+        </ScrollStaggerItem>
 
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-2.5">
-          <div className="w-11 h-11 rounded-2xl bg-amber-50 text-goldAccent flex items-center justify-center">
-            <CalendarClock className="w-5 h-5" />
+        <ScrollStaggerItem hoverLift>
+          <div className="h-full bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:shadow-md transition-shadow space-y-2.5">
+            <div className="w-11 h-11 rounded-2xl bg-amber-50 text-goldAccent flex items-center justify-center">
+              <CalendarClock className="w-5 h-5" />
+            </div>
+            <h2 className="text-base font-bold text-emeraldDeep">
+              বাকিতে বিক্রয়ের সময়সীমা (সিদ্ধান্ত ৯)
+            </h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              মোরাবাহা পদ্ধতিতে বাকিতে পণ্য বিক্রয়ের অর্থ পরিশোধের সর্বোচ্চ মেয়াদ{" "}
+              <strong>ডিসেম্বর ২০২৭</strong> পর্যন্ত নির্ধারিত রয়েছে।
+            </p>
           </div>
-          <h2 className="text-base font-bold text-emeraldDeep">
-            বাকিতে বিক্রয়ের সময়সীমা (সিদ্ধান্ত ৯)
-          </h2>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            মোরাবাহা পদ্ধতিতে বাকিতে পণ্য বিক্রয়ের অর্থ পরিশোধের সর্বোচ্চ মেয়াদ{" "}
-            <strong>ডিসেম্বর ২০২৭</strong> পর্যন্ত নির্ধারিত রয়েছে।
-          </p>
-        </div>
+        </ScrollStaggerItem>
 
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-2.5">
-          <div className="w-11 h-11 rounded-2xl bg-emeraldLight text-emeraldMid flex items-center justify-center">
-            <ShieldCheck className="w-5 h-5" />
+        <ScrollStaggerItem hoverLift>
+          <div className="h-full bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:shadow-md transition-shadow space-y-2.5">
+            <div className="w-11 h-11 rounded-2xl bg-emeraldLight text-emeraldMid flex items-center justify-center">
+              <ShieldCheck className="w-5 h-5" />
+            </div>
+            <h2 className="text-base font-bold text-emeraldDeep">
+              ভবিষ্যৎ ও স্থায়ী সম্পত্তি নীতি
+            </h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              জমি ইত্যাদি স্থায়ী সম্পত্তির ব্যবসা আপাতত স্থগিত রাখা হয়েছে।
+              ভবিষ্যৎ ব্যবসার ধরন বিষয়ে রমজানের পর বাৎসরিক সাধারণ সভায় সিদ্ধান্ত
+              গৃহীত হবে।
+            </p>
           </div>
-          <h2 className="text-base font-bold text-emeraldDeep">
-            ভবিষ্যৎ ও স্থায়ী সম্পত্তি নীতি
-          </h2>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            জমি ইত্যাদি স্থায়ী সম্পত্তির ব্যবসা আপাতত স্থগিত রাখা হয়েছে।
-            ভবিষ্যৎ ব্যবসার ধরন বিষয়ে রমজানের পর বাৎসরিক সাধারণ সভায় সিদ্ধান্ত
-            গৃহীত হবে।
-          </p>
-        </div>
-      </div>
+        </ScrollStaggerItem>
+      </ScrollStagger>
 
       {/* Business Projects from Database */}
       <div className="space-y-4">
-        <div className="flex items-center justify-between flex-wrap gap-2">
+        <ScrollReveal className="flex items-center justify-between flex-wrap gap-2">
           <div>
             <h2 className="text-xl font-bold text-emeraldDeep">
               চলমান ও পরিকল্পিত ব্যবসায়িক প্রজেক্ট
@@ -171,77 +183,72 @@ export default async function BusinessPage() {
           >
             সকল প্রজেক্ট দেখুন
           </Link>
-        </div>
+        </ScrollReveal>
 
-        <div className="grid md:grid-cols-2 gap-6">
+        <ScrollStagger className="grid md:grid-cols-2 gap-6">
           {visibleProjects.map((p) => {
             const updates = p.updates;
             return (
-              <div
-                key={p.id}
-                className="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-4"
-              >
-                {p.imageUrl && (
-                  <img
-                    src={p.imageUrl}
-                    alt={p.title}
-                    className="w-full h-48 object-cover rounded-2xl border border-slate-100"
-                  />
-                )}
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emeraldDeep">
-                    {p.status}
-                  </span>
-                  <span className="text-xs text-slate-500">
-                    {p.publishedDateLabel}
-                  </span>
-                </div>
-                <h3 className="text-lg font-bold text-emeraldDeep">
-                  {p.title}
-                </h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  {p.fullDesc}
-                </p>
-                <div className="pt-2">
-                  <div className="flex justify-between text-xs font-semibold text-slate-600 mb-1.5">
-                    <span>{p.budgetLabel}</span>
-                    <span className="text-emeraldMid">
-                      {toBnDigits(p.progress)}%
+              <ScrollStaggerItem key={p.id} hoverLift>
+                <div className="h-full bg-white rounded-3xl border border-slate-200 p-6 shadow-xs hover:shadow-md transition-shadow space-y-4">
+                  {p.imageUrl && (
+                    <img
+                      src={p.imageUrl}
+                      alt={p.title}
+                      className="w-full h-48 object-cover rounded-2xl border border-slate-100"
+                    />
+                  )}
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emeraldDeep">
+                      {p.status}
+                    </span>
+                    <span className="text-xs text-slate-500">
+                      {p.publishedDateLabel}
                     </span>
                   </div>
-                  <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-gradient-to-r from-emeraldDeep to-emeraldMid rounded-full"
-                      style={{ width: `${p.progress}%` }}
-                    />
-                  </div>
-                </div>
-                {updates.length > 0 && (
-                  <div className="pt-3 border-t border-slate-100 space-y-1.5">
-                    <div className="text-xs font-bold text-slate-700">
-                      সাম্প্রতিক আপডেট:
+                  <h3 className="text-lg font-bold text-emeraldDeep">
+                    {p.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {p.fullDesc}
+                  </p>
+                  <div className="pt-2">
+                    <div className="flex justify-between text-xs font-semibold text-slate-600 mb-1.5">
+                      <span>{p.budgetLabel}</span>
+                      <span className="text-emeraldMid">
+                        {toBnDigits(p.progress)}%
+                      </span>
                     </div>
-                    {updates.map((u, idx) => (
-                      <div
-                        key={idx}
-                        className="text-xs text-slate-600 flex items-start gap-1.5"
-                      >
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emeraldMid shrink-0 mt-0.5" />
-                        <span>
-                          <strong>{u.date}:</strong> {u.note}
-                        </span>
-                      </div>
-                    ))}
+                    <AnimatedProgressBar percent={p.progress} />
                   </div>
-                )}
-              </div>
+                  {updates.length > 0 && (
+                    <div className="pt-3 border-t border-slate-100 space-y-1.5">
+                      <div className="text-xs font-bold text-slate-700">
+                        সাম্প্রতিক আপডেট:
+                      </div>
+                      {updates.map((u, idx) => (
+                        <div
+                          key={idx}
+                          className="text-xs text-slate-600 flex items-start gap-1.5"
+                        >
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emeraldMid shrink-0 mt-0.5" />
+                          <span>
+                            <strong>{u.date}:</strong> {u.note}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </ScrollStaggerItem>
             );
           })}
-        </div>
+        </ScrollStagger>
       </div>
 
       {/* Business Vouchers (Logged-in members only) */}
-      {businessVouchers ? (
+      <ScrollReveal>
+        {businessVouchers ? (
         <div className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs">
           <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
             <h2 className="text-base font-bold text-emeraldDeep flex items-center gap-2">
@@ -286,6 +293,7 @@ export default async function BusinessPage() {
           description="মোরাবাহা ব্যবসার ভাউচার ও বিনিয়োগের অঙ্ক দেখতে সদস্য পিন দিয়ে লগইন করুন।"
         />
       )}
+      </ScrollReveal>
 
       {/* Business Gallery if populated */}
       {galleryItems.length > 0 && (

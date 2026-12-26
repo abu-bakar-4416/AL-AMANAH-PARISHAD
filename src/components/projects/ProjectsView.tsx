@@ -8,7 +8,13 @@ import {
   HeartPulse,
   Sprout,
 } from "lucide-react";
-import { FadeIn, ModalShell } from "@/components/ui/MotionPrimitives";
+import {
+  AnimatedProgressBar,
+  FadeIn,
+  ModalShell,
+  ScrollStagger,
+  ScrollStaggerItem,
+} from "@/components/ui/MotionPrimitives";
 import { toBnDigits } from "@/lib/bengali";
 
 export interface ProjectUpdateItem {
@@ -91,14 +97,12 @@ export function ProjectsView({ projects }: { projects: ProjectItem[] }) {
           এই ক্যাটাগরিতে এখনো কোনো প্রজেক্ট যুক্ত করা হয়নি।
         </div>
       ) : (
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <ScrollStagger className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((p) => {
             const isActive = p.status === "চলমান";
             return (
-              <div
-                key={p.id}
-                className="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
-              >
+              <ScrollStaggerItem key={p.id} hoverLift>
+                <div className="h-full bg-white rounded-3xl border border-slate-200 p-6 shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
                 <div>
                   {p.imageUrl && (
                     <img
@@ -145,12 +149,11 @@ export function ProjectsView({ projects }: { projects: ProjectItem[] }) {
                       {toBnDigits(p.progress)}%
                     </span>
                   </div>
-                  <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-5">
-                    <div
-                      className="h-full bg-gradient-to-r from-emeraldDeep to-emeraldMid rounded-full"
-                      style={{ width: `${p.progress}%` }}
-                    />
-                  </div>
+                  <AnimatedProgressBar
+                    percent={p.progress}
+                    trackClassName="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-5"
+                    fillClassName="h-full bg-gradient-to-r from-emeraldDeep to-emeraldMid rounded-full"
+                  />
                   <button
                     type="button"
                     onClick={() => setActive(p)}
@@ -159,10 +162,11 @@ export function ProjectsView({ projects }: { projects: ProjectItem[] }) {
                     বিস্তারিত দেখুন
                   </button>
                 </div>
-              </div>
+                </div>
+              </ScrollStaggerItem>
             );
           })}
-        </div>
+        </ScrollStagger>
       )}
 
       <ModalShell

@@ -29,7 +29,7 @@ import {
   Wallet,
   X,
 } from "lucide-react";
-import { ModalShell } from "@/components/ui/MotionPrimitives";
+import { ModalShell, ScrollProgressBar } from "@/components/ui/MotionPrimitives";
 import { PinChangeForm } from "@/components/auth/PinChangeForm";
 
 export interface AuthUser {
@@ -529,7 +529,7 @@ export function SiteShell({
                   className="hidden sm:inline-flex items-center gap-1.5 bg-gradient-to-r from-emeraldDeep to-emeraldMid hover:brightness-110 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl shadow-xs transition-all shrink-0"
                 >
                   <CreditCard className="w-4 h-4 text-amber-300" />
-                  <span>আমানত পরিশোধ</span>
+                  <span>পেমেন্ট</span>
                 </Link>
 
                 <button
@@ -624,6 +624,7 @@ export function SiteShell({
               </div>
             </div>
           )}
+          <ScrollProgressBar />
         </header>
 
         {/* Main Content */}

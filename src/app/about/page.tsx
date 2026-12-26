@@ -15,7 +15,12 @@ import {
 import { prisma } from "@/lib/db";
 import { getSiteSettings } from "@/lib/cms";
 import { toBnDigits } from "@/lib/bengali";
-import { FadeIn } from "@/components/ui/MotionPrimitives";
+import {
+  FadeIn,
+  ScrollReveal,
+  ScrollStagger,
+  ScrollStaggerItem,
+} from "@/components/ui/MotionPrimitives";
 
 export const dynamic = "force-dynamic";
 
@@ -83,44 +88,48 @@ export default async function AboutPage() {
       </div>
 
       {/* Mission & Vision */}
-      <div className="grid md:grid-cols-2 gap-6">
-        <div className="bg-white rounded-3xl border border-slate-200 p-7 shadow-xs space-y-3">
-          <div className="w-12 h-12 rounded-2xl bg-emeraldLight text-emeraldDeep flex items-center justify-center">
-            <Target className="w-6 h-6" />
+      <ScrollStagger className="grid md:grid-cols-2 gap-6">
+        <ScrollStaggerItem hoverLift>
+          <div className="h-full bg-white rounded-3xl border border-slate-200 p-7 shadow-xs hover:shadow-md transition-shadow space-y-3">
+            <div className="w-12 h-12 rounded-2xl bg-emeraldLight text-emeraldDeep flex items-center justify-center">
+              <Target className="w-6 h-6" />
+            </div>
+            <h2 className="text-xl font-bold text-emeraldDeep">
+              লক্ষ্য ও উদ্দেশ্য (Mission)
+            </h2>
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+              {settings.about_mission}
+            </p>
           </div>
-          <h2 className="text-xl font-bold text-emeraldDeep">
-            লক্ষ্য ও উদ্দেশ্য (Mission)
-          </h2>
-          <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-            {settings.about_mission}
-          </p>
-        </div>
+        </ScrollStaggerItem>
 
-        <div className="bg-white rounded-3xl border border-slate-200 p-7 shadow-xs space-y-3">
-          <div className="w-12 h-12 rounded-2xl bg-amber-50 text-goldAccent flex items-center justify-center">
-            <Compass className="w-6 h-6" />
+        <ScrollStaggerItem hoverLift>
+          <div className="h-full bg-white rounded-3xl border border-slate-200 p-7 shadow-xs hover:shadow-md transition-shadow space-y-3">
+            <div className="w-12 h-12 rounded-2xl bg-amber-50 text-goldAccent flex items-center justify-center">
+              <Compass className="w-6 h-6" />
+            </div>
+            <h2 className="text-xl font-bold text-emeraldDeep">
+              রূপকল্প (Vision ২০২৬–২০৩০)
+            </h2>
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+              {settings.about_vision}
+            </p>
           </div>
-          <h2 className="text-xl font-bold text-emeraldDeep">
-            রূপকল্প (Vision ২০২৬–২০৩০)
-          </h2>
-          <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-            {settings.about_vision}
-          </p>
-        </div>
-      </div>
+        </ScrollStaggerItem>
+      </ScrollStagger>
 
       {/* Core Values */}
       <div className="space-y-5">
-        <div>
+        <ScrollReveal>
           <span className="text-xs font-bold text-emeraldMid bg-emeraldLight px-3 py-1 rounded-full">
             মূল আদর্শ ও স্তম্ভ
           </span>
           <h2 className="text-xl sm:text-2xl font-bold text-emeraldDeep mt-2">
             আমাদের নীতিমালা ও মূল্যবোধ
           </h2>
-        </div>
+        </ScrollReveal>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <ScrollStagger className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {[
             {
               icon: BookOpen,
@@ -145,27 +154,26 @@ export default async function AboutPage() {
           ].map((val) => {
             const Icon = val.icon;
             return (
-              <div
-                key={val.title}
-                className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3"
-              >
-                <div className="w-11 h-11 rounded-2xl bg-emeraldDeep text-amber-300 flex items-center justify-center">
-                  <Icon className="w-5 h-5" />
+              <ScrollStaggerItem key={val.title} hoverLift>
+                <div className="h-full bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:shadow-md transition-shadow space-y-3">
+                  <div className="w-11 h-11 rounded-2xl bg-emeraldDeep text-amber-300 flex items-center justify-center">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-base font-bold text-slate-900">
+                    {val.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    {val.desc}
+                  </p>
                 </div>
-                <h3 className="text-base font-bold text-slate-900">
-                  {val.title}
-                </h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  {val.desc}
-                </p>
-              </div>
+              </ScrollStaggerItem>
             );
           })}
-        </div>
+        </ScrollStagger>
       </div>
 
       {/* Leadership Structure */}
-      <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-6">
+      <ScrollReveal className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
           <div>
             <h2 className="text-xl font-bold text-emeraldDeep flex items-center gap-2">
@@ -195,26 +203,25 @@ export default async function AboutPage() {
           </div>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <ScrollStagger className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" staggerDelay={0.05}>
           {coreCommittee.map((c, idx) => (
-            <div
-              key={c.id}
-              className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 flex items-center gap-3.5"
-            >
-              <div className="w-10 h-10 rounded-xl bg-emeraldDeep text-amber-300 font-bold flex items-center justify-center shrink-0">
-                {toBnDigits(idx + 1)}
+            <ScrollStaggerItem key={c.id} hoverLift>
+              <div className="h-full rounded-2xl border border-slate-200/80 bg-slate-50/70 hover:bg-white hover:shadow-xs transition-all p-4 flex items-center gap-3.5">
+                <div className="w-10 h-10 rounded-xl bg-emeraldDeep text-amber-300 font-bold flex items-center justify-center shrink-0">
+                  {toBnDigits(idx + 1)}
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-slate-900">{c.name}</h3>
+                  <p className="text-xs font-medium text-emeraldMid">{c.role}</p>
+                  <p className="text-[11px] text-slate-500 mt-0.5">
+                    {c.district}
+                  </p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-sm font-bold text-slate-900">{c.name}</h3>
-                <p className="text-xs font-medium text-emeraldMid">{c.role}</p>
-                <p className="text-[11px] text-slate-500 mt-0.5">
-                  {c.district}
-                </p>
-              </div>
-            </div>
+            </ScrollStaggerItem>
           ))}
-        </div>
-      </div>
+        </ScrollStagger>
+      </ScrollReveal>
     </FadeIn>
   );
 }

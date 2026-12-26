@@ -57,6 +57,11 @@
     display: none !important;
   }
 
+  [data-motion-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
   body.printing-receipt main,
   body.printing-receipt header,
   body.printing-receipt footer,

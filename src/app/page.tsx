@@ -26,7 +26,13 @@ import { getOrganizationSummary, getPublicOrgStats } from "@/lib/queries";
 import { getSiteSettings } from "@/lib/cms";
 import { sanitizeProjectForViewer, sanitizePublicText } from "@/lib/privacy";
 import { toBnDigits } from "@/lib/bengali";
-import { FadeIn } from "@/components/ui/MotionPrimitives";
+import {
+  AnimatedProgressBar,
+  FadeIn,
+  ScrollReveal,
+  ScrollStagger,
+  ScrollStaggerItem,
+} from "@/components/ui/MotionPrimitives";
 
 export const dynamic = "force-dynamic";
 
@@ -104,7 +110,7 @@ export default async function HomePage() {
               className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-md text-white font-semibold px-5 py-3.5 rounded-xl border border-white/25 transition-all text-sm sm:text-base"
             >
               <Wallet className="w-4 h-4 text-amber-300" />
-              <span>আমানত পরিশোধ</span>
+              <span>পেমেন্ট</span>
             </Link>
             <Link
               href="/about"
@@ -118,7 +124,7 @@ export default async function HomePage() {
       </section>
 
       {/* Urgent Notice Strip */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-7 relative z-20">
+      <ScrollReveal delay={0.05} className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-7 relative z-20">
         <Link
           href="/notices#categories"
           className="bg-white rounded-2xl border border-amber-300/70 shadow-lg p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-emeraldMid transition-all"
@@ -138,138 +144,154 @@ export default async function HomePage() {
             <ArrowRight className="w-4 h-4" />
           </span>
         </Link>
-      </div>
+      </ScrollReveal>
 
       {/* Live Financial (Members Only) & Public Org Dashboard */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6">
         {summary ? (
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            <Link
-              href="/accounts"
-              className="bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-emeraldDeep p-5 text-center shadow-xs hover:shadow-md transition-all"
-            >
-              <div className="w-11 h-11 rounded-xl bg-emeraldLight text-emeraldMid flex items-center justify-center mx-auto mb-2.5">
-                <ArrowDownLeft className="w-5 h-5" />
-              </div>
-              <div className="text-xl sm:text-2xl font-bold text-emeraldDeep">
-                ৳ {toBnDigits(summary.totalIncome.toLocaleString("en-IN"))}
-              </div>
-              <div className="text-xs sm:text-sm text-slate-500 mt-0.5 font-medium">
-                সর্বমোট আয় (রিসিট ১–৪৫০+)
-              </div>
-            </Link>
+          <ScrollStagger className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            <ScrollStaggerItem hoverLift className="h-full">
+              <Link
+                href="/accounts"
+                className="h-full flex flex-col items-center justify-center bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-emeraldDeep p-5 text-center shadow-xs hover:shadow-md transition-all"
+              >
+                <div className="w-11 h-11 rounded-xl bg-emeraldLight text-emeraldMid flex items-center justify-center mx-auto mb-2.5">
+                  <ArrowDownLeft className="w-5 h-5" />
+                </div>
+                <div className="text-xl sm:text-2xl font-bold text-emeraldDeep">
+                  ৳ {toBnDigits(summary.totalIncome.toLocaleString("en-IN"))}
+                </div>
+                <div className="text-xs sm:text-sm text-slate-500 mt-0.5 font-medium">
+                  সর্বমোট আয় (রিসিট ১–৪৫০+)
+                </div>
+              </Link>
+            </ScrollStaggerItem>
 
-            <Link
-              href="/accounts"
-              className="bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-goldWarm p-5 text-center shadow-xs hover:shadow-md transition-all"
-            >
-              <div className="w-11 h-11 rounded-xl bg-amber-50 text-goldAccent flex items-center justify-center mx-auto mb-2.5">
-                <ArrowUpRight className="w-5 h-5" />
-              </div>
-              <div className="text-xl sm:text-2xl font-bold text-amber-700">
-                ৳ {toBnDigits(summary.totalExpense.toLocaleString("en-IN"))}
-              </div>
-              <div className="text-xs sm:text-sm text-slate-500 mt-0.5 font-medium">
-                সর্বমোট ব্যয় ও বিনিয়োগ
-              </div>
-            </Link>
+            <ScrollStaggerItem hoverLift className="h-full">
+              <Link
+                href="/accounts"
+                className="h-full flex flex-col items-center justify-center bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-goldWarm p-5 text-center shadow-xs hover:shadow-md transition-all"
+              >
+                <div className="w-11 h-11 rounded-xl bg-amber-50 text-goldAccent flex items-center justify-center mx-auto mb-2.5">
+                  <ArrowUpRight className="w-5 h-5" />
+                </div>
+                <div className="text-xl sm:text-2xl font-bold text-amber-700">
+                  ৳ {toBnDigits(summary.totalExpense.toLocaleString("en-IN"))}
+                </div>
+                <div className="text-xs sm:text-sm text-slate-500 mt-0.5 font-medium">
+                  সর্বমোট ব্যয় ও বিনিয়োগ
+                </div>
+              </Link>
+            </ScrollStaggerItem>
 
-            <Link
-              href="/accounts"
-              className="bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-emeraldMid p-5 text-center shadow-xs hover:shadow-md transition-all"
-            >
-              <div className="w-11 h-11 rounded-xl bg-emeraldLight text-emeraldMid flex items-center justify-center mx-auto mb-2.5">
-                <Landmark className="w-5 h-5" />
-              </div>
-              <div className="text-xl sm:text-2xl font-bold text-emeraldRich">
-                ৳ {toBnDigits(summary.netCash.toLocaleString("en-IN"))}
-              </div>
-              <div className="text-xs sm:text-sm text-slate-500 mt-0.5 font-medium">
-                অবশিষ্ট তহবিল (ক্যাশ)
-              </div>
-            </Link>
+            <ScrollStaggerItem hoverLift className="h-full">
+              <Link
+                href="/accounts"
+                className="h-full flex flex-col items-center justify-center bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-emeraldMid p-5 text-center shadow-xs hover:shadow-md transition-all"
+              >
+                <div className="w-11 h-11 rounded-xl bg-emeraldLight text-emeraldMid flex items-center justify-center mx-auto mb-2.5">
+                  <Landmark className="w-5 h-5" />
+                </div>
+                <div className="text-xl sm:text-2xl font-bold text-emeraldRich">
+                  ৳ {toBnDigits(summary.netCash.toLocaleString("en-IN"))}
+                </div>
+                <div className="text-xs sm:text-sm text-slate-500 mt-0.5 font-medium">
+                  অবশিষ্ট তহবিল (ক্যাশ)
+                </div>
+              </Link>
+            </ScrollStaggerItem>
 
-            <Link
-              href="/committee?tab=members"
-              className="bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-emeraldDeep p-5 text-center shadow-xs hover:shadow-md transition-all"
-            >
-              <div className="w-11 h-11 rounded-xl bg-emeraldLight text-emeraldDeep flex items-center justify-center mx-auto mb-2.5">
-                <Users className="w-5 h-5" />
-              </div>
-              <div className="text-xl sm:text-2xl font-bold text-emeraldDeep">
-                {toBnDigits(stats.totalMembers)} জন
-              </div>
-              <div className="text-xs sm:text-sm text-slate-500 mt-0.5 font-medium">
-                {toBnDigits(stats.totalShares)} শেয়ার •{" "}
-                {toBnDigits(stats.cat3)} যোগ্য
-              </div>
-            </Link>
-          </div>
+            <ScrollStaggerItem hoverLift className="h-full">
+              <Link
+                href="/committee?tab=members"
+                className="h-full flex flex-col items-center justify-center bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-emeraldDeep p-5 text-center shadow-xs hover:shadow-md transition-all"
+              >
+                <div className="w-11 h-11 rounded-xl bg-emeraldLight text-emeraldDeep flex items-center justify-center mx-auto mb-2.5">
+                  <Users className="w-5 h-5" />
+                </div>
+                <div className="text-xl sm:text-2xl font-bold text-emeraldDeep">
+                  {toBnDigits(stats.totalMembers)} জন
+                </div>
+                <div className="text-xs sm:text-sm text-slate-500 mt-0.5 font-medium">
+                  {toBnDigits(stats.totalShares)} শেয়ার •{" "}
+                  {toBnDigits(stats.cat3)} যোগ্য
+                </div>
+              </Link>
+            </ScrollStaggerItem>
+          </ScrollStagger>
         ) : (
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            <Link
-              href="/committee?tab=members"
-              className="bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-emeraldDeep p-5 text-center shadow-xs hover:shadow-md transition-all"
-            >
-              <div className="w-11 h-11 rounded-xl bg-emeraldLight text-emeraldDeep flex items-center justify-center mx-auto mb-2.5">
-                <Users className="w-5 h-5" />
-              </div>
-              <div className="text-xl sm:text-2xl font-bold text-emeraldDeep">
-                {toBnDigits(stats.totalMembers)} জন
-              </div>
-              <div className="text-xs sm:text-sm text-slate-500 mt-0.5 font-medium">
-                নিবন্ধিত সদস্য
-              </div>
-            </Link>
+          <ScrollStagger className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            <ScrollStaggerItem hoverLift className="h-full">
+              <Link
+                href="/committee?tab=members"
+                className="h-full flex flex-col items-center justify-center bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-emeraldDeep p-5 text-center shadow-xs hover:shadow-md transition-all"
+              >
+                <div className="w-11 h-11 rounded-xl bg-emeraldLight text-emeraldDeep flex items-center justify-center mx-auto mb-2.5">
+                  <Users className="w-5 h-5" />
+                </div>
+                <div className="text-xl sm:text-2xl font-bold text-emeraldDeep">
+                  {toBnDigits(stats.totalMembers)} জন
+                </div>
+                <div className="text-xs sm:text-sm text-slate-500 mt-0.5 font-medium">
+                  নিবন্ধিত সদস্য
+                </div>
+              </Link>
+            </ScrollStaggerItem>
 
-            <Link
-              href="/constitution"
-              className="bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-emeraldMid p-5 text-center shadow-xs hover:shadow-md transition-all"
-            >
-              <div className="w-11 h-11 rounded-xl bg-emeraldLight text-emeraldMid flex items-center justify-center mx-auto mb-2.5">
-                <PiggyBank className="w-5 h-5" />
-              </div>
-              <div className="text-xl sm:text-2xl font-bold text-emeraldRich">
-                {toBnDigits(stats.totalShares)} টি
-              </div>
-              <div className="text-xs sm:text-sm text-slate-500 mt-0.5 font-medium">
-                মোট সক্রিয় শেয়ার
-              </div>
-            </Link>
+            <ScrollStaggerItem hoverLift className="h-full">
+              <Link
+                href="/constitution"
+                className="h-full flex flex-col items-center justify-center bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-emeraldMid p-5 text-center shadow-xs hover:shadow-md transition-all"
+              >
+                <div className="w-11 h-11 rounded-xl bg-emeraldLight text-emeraldMid flex items-center justify-center mx-auto mb-2.5">
+                  <PiggyBank className="w-5 h-5" />
+                </div>
+                <div className="text-xl sm:text-2xl font-bold text-emeraldRich">
+                  {toBnDigits(stats.totalShares)} টি
+                </div>
+                <div className="text-xs sm:text-sm text-slate-500 mt-0.5 font-medium">
+                  মোট সক্রিয় শেয়ার
+                </div>
+              </Link>
+            </ScrollStaggerItem>
 
-            <Link
-              href="/notices#categories"
-              className="bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-goldWarm p-5 text-center shadow-xs hover:shadow-md transition-all"
-            >
-              <div className="w-11 h-11 rounded-xl bg-amber-50 text-goldAccent flex items-center justify-center mx-auto mb-2.5">
-                <BarChart3 className="w-5 h-5" />
-              </div>
-              <div className="text-xl sm:text-2xl font-bold text-amber-700">
-                {toBnDigits(stats.cat3)} জন
-              </div>
-              <div className="text-xs sm:text-sm text-slate-500 mt-0.5 font-medium">
-                পূর্ণ লভ্যাংশের যোগ্য (৮+ মাস)
-              </div>
-            </Link>
+            <ScrollStaggerItem hoverLift className="h-full">
+              <Link
+                href="/notices#categories"
+                className="h-full flex flex-col items-center justify-center bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-goldWarm p-5 text-center shadow-xs hover:shadow-md transition-all"
+              >
+                <div className="w-11 h-11 rounded-xl bg-amber-50 text-goldAccent flex items-center justify-center mx-auto mb-2.5">
+                  <BarChart3 className="w-5 h-5" />
+                </div>
+                <div className="text-xl sm:text-2xl font-bold text-amber-700">
+                  {toBnDigits(stats.cat3)} জন
+                </div>
+                <div className="text-xs sm:text-sm text-slate-500 mt-0.5 font-medium">
+                  পূর্ণ লভ্যাংশের যোগ্য (৮+ মাস)
+                </div>
+              </Link>
+            </ScrollStaggerItem>
 
-            <Link
-              href="/accounts"
-              className="bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-emeraldDeep p-5 text-center shadow-xs hover:shadow-md transition-all"
-            >
-              <div className="w-11 h-11 rounded-xl bg-emeraldLight text-emeraldDeep flex items-center justify-center mx-auto mb-2.5">
-                <Landmark className="w-5 h-5" />
-              </div>
-              <div className="text-sm sm:text-base font-bold text-emeraldDeep">
-                আয়-ব্যয় ও ভাউচার
-              </div>
-              <div className="text-xs sm:text-sm text-emeraldMid mt-1 font-semibold">
-                দেখতে সদস্য লগইন করুন →
-              </div>
-            </Link>
-          </div>
+            <ScrollStaggerItem hoverLift className="h-full">
+              <Link
+                href="/accounts"
+                className="h-full flex flex-col items-center justify-center bg-white rounded-2xl border border-slate-200/80 border-t-4 border-t-emeraldDeep p-5 text-center shadow-xs hover:shadow-md transition-all"
+              >
+                <div className="w-11 h-11 rounded-xl bg-emeraldLight text-emeraldDeep flex items-center justify-center mx-auto mb-2.5">
+                  <Landmark className="w-5 h-5" />
+                </div>
+                <div className="text-sm sm:text-base font-bold text-emeraldDeep">
+                  আয়-ব্যয় ও ভাউচার
+                </div>
+                <div className="text-xs sm:text-sm text-emeraldMid mt-1 font-semibold">
+                  দেখতে সদস্য লগইন করুন →
+                </div>
+              </Link>
+            </ScrollStaggerItem>
+          </ScrollStagger>
         )}
 
-        <div className="mt-5 bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs grid md:grid-cols-2 gap-5 items-center">
+        <ScrollReveal className="mt-5 bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs grid md:grid-cols-2 gap-5 items-center">
           <div>
             <div className="flex justify-between items-center text-xs sm:text-sm font-bold text-emeraldDeep mb-2">
               <span className="flex items-center gap-2">
@@ -280,12 +302,11 @@ export default async function HomePage() {
                 {toBnDigits(stats.savingsPct)}%
               </span>
             </div>
-            <div className="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
-              <div
-                className="h-full bg-gradient-to-r from-emeraldDeep via-emeraldMid to-amber-400 rounded-full transition-all duration-500"
-                style={{ width: `${stats.savingsPct}%` }}
-              />
-            </div>
+            <AnimatedProgressBar
+              percent={stats.savingsPct}
+              trackClassName="w-full h-3 bg-slate-100 rounded-full overflow-hidden"
+              fillClassName="h-full bg-gradient-to-r from-emeraldDeep via-emeraldMid to-amber-400 rounded-full"
+            />
             <div className="mt-2 text-xs text-slate-500">
               আদায়কৃত মাস:{" "}
               <strong className="text-emeraldDeep">
@@ -319,151 +340,167 @@ export default async function HomePage() {
               পূর্ণ রিপোর্ট পড়ুন
             </Link>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* Mission & Vision Strip */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="grid md:grid-cols-2 gap-5">
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex items-start gap-4">
-            <div className="w-11 h-11 rounded-2xl bg-emeraldLight text-emeraldDeep flex items-center justify-center shrink-0">
-              <Target className="w-5 h-5" />
+        <ScrollStagger className="grid md:grid-cols-2 gap-5">
+          <ScrollStaggerItem hoverLift>
+            <div className="h-full bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:shadow-md transition-shadow flex items-start gap-4">
+              <div className="w-11 h-11 rounded-2xl bg-emeraldLight text-emeraldDeep flex items-center justify-center shrink-0">
+                <Target className="w-5 h-5" />
+              </div>
+              <div>
+                <h2 className="text-base font-bold text-emeraldDeep mb-1">
+                  লক্ষ্য ও উদ্দেশ্য
+                </h2>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  {settings.about_mission}
+                </p>
+              </div>
             </div>
-            <div>
-              <h2 className="text-base font-bold text-emeraldDeep mb-1">
-                লক্ষ্য ও উদ্দেশ্য
-              </h2>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                {settings.about_mission}
-              </p>
-            </div>
-          </div>
+          </ScrollStaggerItem>
 
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex items-start gap-4">
-            <div className="w-11 h-11 rounded-2xl bg-amber-50 text-goldAccent flex items-center justify-center shrink-0">
-              <Compass className="w-5 h-5" />
+          <ScrollStaggerItem hoverLift>
+            <div className="h-full bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:shadow-md transition-shadow flex items-start gap-4">
+              <div className="w-11 h-11 rounded-2xl bg-amber-50 text-goldAccent flex items-center justify-center shrink-0">
+                <Compass className="w-5 h-5" />
+              </div>
+              <div>
+                <h2 className="text-base font-bold text-emeraldDeep mb-1">
+                  ভবিষ্যৎ রূপকল্প (২০২৬–২০৩০)
+                </h2>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  {settings.about_vision}
+                </p>
+              </div>
             </div>
-            <div>
-              <h2 className="text-base font-bold text-emeraldDeep mb-1">
-                ভবিষ্যৎ রূপকল্প (২০২৬–২০৩০)
-              </h2>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                {settings.about_vision}
-              </p>
-            </div>
-          </div>
-        </div>
+          </ScrollStaggerItem>
+        </ScrollStagger>
       </section>
 
       {/* Business & Social Dual Showcase + 4 Core Pillars */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
-        <div className="grid md:grid-cols-2 gap-6">
-          <div className="bg-gradient-to-br from-emeraldDeep to-emeraldRich rounded-3xl p-6 sm:p-7 text-white shadow-md flex flex-col justify-between gap-5">
-            <div className="space-y-2.5">
-              <span className="inline-flex items-center gap-1.5 bg-white/15 text-amber-300 text-xs font-bold px-3 py-1 rounded-full">
-                <Store className="w-3.5 h-3.5" />
-                <span>ব্যবসা ও বাণিজ্যিক উদ্যোগ</span>
-              </span>
-              <h2 className="text-xl sm:text-2xl font-bold">
-                শরীয়াহসম্মত মোরাবাহা ব্যবসা
-              </h2>
-              <p className="text-sm text-emerald-100 leading-relaxed">
-                {settings.business_intro}
-              </p>
+        <ScrollStagger className="grid md:grid-cols-2 gap-6">
+          <ScrollStaggerItem hoverLift>
+            <div className="h-full bg-gradient-to-br from-emeraldDeep to-emeraldRich rounded-3xl p-6 sm:p-7 text-white shadow-md flex flex-col justify-between gap-5">
+              <div className="space-y-2.5">
+                <span className="inline-flex items-center gap-1.5 bg-white/15 text-amber-300 text-xs font-bold px-3 py-1 rounded-full">
+                  <Store className="w-3.5 h-3.5" />
+                  <span>ব্যবসা ও বাণিজ্যিক উদ্যোগ</span>
+                </span>
+                <h2 className="text-xl sm:text-2xl font-bold">
+                  শরীয়াহসম্মত মোরাবাহা ব্যবসা
+                </h2>
+                <p className="text-sm text-emerald-100 leading-relaxed">
+                  {settings.business_intro}
+                </p>
+              </div>
+              <Link
+                href="/business"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-amber-300 hover:underline self-start"
+              >
+                <span>ব্যবসায়িক কার্যক্রম দেখুন</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
-            <Link
-              href="/business"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-amber-300 hover:underline self-start"
-            >
-              <span>ব্যবসায়িক কার্যক্রম দেখুন</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+          </ScrollStaggerItem>
 
-          <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-xs flex flex-col justify-between gap-5">
-            <div className="space-y-2.5">
-              <span className="inline-flex items-center gap-1.5 bg-emeraldLight text-emeraldDeep text-xs font-bold px-3 py-1 rounded-full">
-                <HeartPulse className="w-3.5 h-3.5 text-emeraldMid" />
-                <span>সামাজিক ও মানবিক কার্যক্রম</span>
-              </span>
-              <h2 className="text-xl sm:text-2xl font-bold text-emeraldDeep">
-                কল্যাণ ফান্ড ও কর্জে হাসানাহ
-              </h2>
+          <ScrollStaggerItem hoverLift>
+            <div className="h-full bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between gap-5">
+              <div className="space-y-2.5">
+                <span className="inline-flex items-center gap-1.5 bg-emeraldLight text-emeraldDeep text-xs font-bold px-3 py-1 rounded-full">
+                  <HeartPulse className="w-3.5 h-3.5 text-emeraldMid" />
+                  <span>সামাজিক ও মানবিক কার্যক্রম</span>
+                </span>
+                <h2 className="text-xl sm:text-2xl font-bold text-emeraldDeep">
+                  কল্যাণ ফান্ড ও কর্জে হাসানাহ
+                </h2>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  {settings.social_intro}
+                </p>
+              </div>
+              <Link
+                href="/social"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-emeraldDeep hover:text-emeraldMid self-start"
+              >
+                <span>সামাজিক কার্যক্রম ও গ্যালারি দেখুন</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </ScrollStaggerItem>
+        </ScrollStagger>
+
+        <ScrollStagger className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <ScrollStaggerItem hoverLift>
+            <div className="h-full bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs hover:shadow-md transition-shadow">
+              <div className="w-11 h-11 rounded-2xl bg-emeraldDeep text-amber-300 flex items-center justify-center mb-4">
+                <PiggyBank className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-bold text-slate-900 mb-1.5">
+                হালাল সঞ্চয় ও পুরস্কার
+              </h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                {settings.social_intro}
+                {summary
+                  ? "প্রতি শেয়ার ৫০০ টাকা সঞ্চয়। নিয়মিত সঞ্চয়কারীদের উৎসাহে প্রতি ৩ মাসে লটারিতে ৫ জনে মোট ৫০০ টাকা পুরস্কার।"
+                  : "কুরআন ও সুন্নাহর আদর্শে মাসিক নিয়মিত সঞ্চয় এবং প্রতি ৩ মাসে নিয়মিত সঞ্চয়কারীদের জন্য উৎসাহমূলক পুরস্কারের ব্যবস্থা।"}
               </p>
             </div>
-            <Link
-              href="/social"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-emeraldDeep hover:text-emeraldMid self-start"
-            >
-              <span>সামাজিক কার্যক্রম ও গ্যালারি দেখুন</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
+          </ScrollStaggerItem>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs">
-            <div className="w-11 h-11 rounded-2xl bg-emeraldDeep text-amber-300 flex items-center justify-center mb-4">
-              <PiggyBank className="w-5 h-5" />
+          <ScrollStaggerItem hoverLift>
+            <div className="h-full bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs hover:shadow-md transition-shadow">
+              <div className="w-11 h-11 rounded-2xl bg-emeraldMid text-white flex items-center justify-center mb-4">
+                <Store className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-bold text-slate-900 mb-1.5">
+                মোরাবাহা ব্যবসা
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                {summary
+                  ? "শরীয়াহসম্মত পণ্য ক্রয়-বিক্রয় (বিনিয়োগ ৳ ৪,৮৭,৬২৫)। লভ্যাংশ আগামী ৫ বছর ব্যবসায় পুনর্বিনিয়োগ করা হবে।"
+                  : "শরীয়াহসম্মত পণ্য ক্রয়-বিক্রয়ভিত্তিক হালাল বিনিয়োগ। লভ্যাংশ আগামী ৫ বছর মূলধন বৃদ্ধিতে পুনর্বিনিয়োগ করা হবে।"}
+              </p>
             </div>
-            <h3 className="text-base font-bold text-slate-900 mb-1.5">
-              হালাল সঞ্চয় ও পুরস্কার
-            </h3>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              {summary
-                ? "প্রতি শেয়ার ৫০০ টাকা সঞ্চয়। নিয়মিত সঞ্চয়কারীদের উৎসাহে প্রতি ৩ মাসে লটারিতে ৫ জনে মোট ৫০০ টাকা পুরস্কার।"
-                : "কুরআন ও সুন্নাহর আদর্শে মাসিক নিয়মিত সঞ্চয় এবং প্রতি ৩ মাসে নিয়মিত সঞ্চয়কারীদের জন্য উৎসাহমূলক পুরস্কারের ব্যবস্থা।"}
-            </p>
-          </div>
+          </ScrollStaggerItem>
 
-          <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs">
-            <div className="w-11 h-11 rounded-2xl bg-emeraldMid text-white flex items-center justify-center mb-4">
-              <Store className="w-5 h-5" />
+          <ScrollStaggerItem hoverLift>
+            <div className="h-full bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs hover:shadow-md transition-shadow">
+              <div className="w-11 h-11 rounded-2xl bg-goldAccent text-white flex items-center justify-center mb-4">
+                <HandHeart className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-bold text-slate-900 mb-1.5">
+                কর্জে হাসানাহ
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                {summary
+                  ? "আর্থিক সংকটে সদস্যদের পাশে সুদমুক্ত সহায়তা (এ পর্যন্ত ২৬,৮৪০ টাকা কর্জে হাসানাহ প্রদান)।"
+                  : "আর্থিক সংকটে সদস্যদের পাশে দাঁড়ানোর জন্য সম্পূর্ণ সুদমুক্ত মানবিক ঋণ সহায়তা তহবিল।"}
+              </p>
             </div>
-            <h3 className="text-base font-bold text-slate-900 mb-1.5">
-              মোরাবাহা ব্যবসা
-            </h3>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              {summary
-                ? "শরীয়াহসম্মত পণ্য ক্রয়-বিক্রয় (বিনিয়োগ ৳ ৪,৮৭,৬২৫)। লভ্যাংশ আগামী ৫ বছর ব্যবসায় পুনর্বিনিয়োগ করা হবে।"
-                : "শরীয়াহসম্মত পণ্য ক্রয়-বিক্রয়ভিত্তিক হালাল বিনিয়োগ। লভ্যাংশ আগামী ৫ বছর মূলধন বৃদ্ধিতে পুনর্বিনিয়োগ করা হবে।"}
-            </p>
-          </div>
+          </ScrollStaggerItem>
 
-          <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs">
-            <div className="w-11 h-11 rounded-2xl bg-goldAccent text-white flex items-center justify-center mb-4">
-              <HandHeart className="w-5 h-5" />
+          <ScrollStaggerItem hoverLift>
+            <div className="h-full bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs hover:shadow-md transition-shadow">
+              <div className="w-11 h-11 rounded-2xl bg-emeraldRich text-amber-300 flex items-center justify-center mb-4">
+                <HeartPulse className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-bold text-slate-900 mb-1.5">
+                পৃথক কল্যাণ ফান্ড
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                ব্যবসায় ব্যবহার সম্পূর্ণ নিষিদ্ধ; উপকমিটির তত্ত্বাবধানে শুধু
+                শিক্ষা, চিকিৎসা ও স্বাবলম্বীকরণে ব্যয়।
+              </p>
             </div>
-            <h3 className="text-base font-bold text-slate-900 mb-1.5">
-              কর্জে হাসানাহ
-            </h3>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              {summary
-                ? "আর্থিক সংকটে সদস্যদের পাশে সুদমুক্ত সহায়তা (এ পর্যন্ত ২৬,৮৪০ টাকা কর্জে হাসানাহ প্রদান)।"
-                : "আর্থিক সংকটে সদস্যদের পাশে দাঁড়ানোর জন্য সম্পূর্ণ সুদমুক্ত মানবিক ঋণ সহায়তা তহবিল।"}
-            </p>
-          </div>
-
-          <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs">
-            <div className="w-11 h-11 rounded-2xl bg-emeraldRich text-amber-300 flex items-center justify-center mb-4">
-              <HeartPulse className="w-5 h-5" />
-            </div>
-            <h3 className="text-base font-bold text-slate-900 mb-1.5">
-              পৃথক কল্যাণ ফান্ড
-            </h3>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              ব্যবসায় ব্যবহার সম্পূর্ণ নিষিদ্ধ; উপকমিটির তত্ত্বাবধানে শুধু
-              শিক্ষা, চিকিৎসা ও স্বাবলম্বীকরণে ব্যয়।
-            </p>
-          </div>
-        </div>
+          </ScrollStaggerItem>
+        </ScrollStagger>
       </section>
 
       {/* Featured Projects */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex items-end justify-between gap-4 mb-5">
+        <ScrollReveal className="flex items-end justify-between gap-4 mb-5">
           <div>
             <span className="text-xs font-bold text-emeraldMid bg-emeraldLight px-3 py-1 rounded-full">
               প্রজেক্ট ও উদ্যোগ
@@ -479,50 +516,48 @@ export default async function HomePage() {
             <span>সব প্রজেক্ট</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
-        </div>
+        </ScrollReveal>
 
-        <div className="grid md:grid-cols-3 gap-5">
+        <ScrollStagger className="grid md:grid-cols-3 gap-5">
           {visibleProjects.map((p) => (
-            <div
-              key={p.id}
-              className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between gap-4"
-            >
-              <div>
-                <div className="flex items-center justify-between text-xs mb-2">
-                  <span className="font-bold bg-emerald-100 text-emeraldDeep px-2.5 py-0.5 rounded-full">
-                    {p.status}
-                  </span>
-                  <span className="text-slate-500">{p.publishedDateLabel}</span>
+            <ScrollStaggerItem key={p.id} hoverLift>
+              <div className="h-full bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between gap-4">
+                <div>
+                  <div className="flex items-center justify-between text-xs mb-2">
+                    <span className="font-bold bg-emerald-100 text-emeraldDeep px-2.5 py-0.5 rounded-full">
+                      {p.status}
+                    </span>
+                    <span className="text-slate-500">{p.publishedDateLabel}</span>
+                  </div>
+                  <h3 className="text-base font-bold text-emeraldDeep mb-1.5">
+                    {p.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {p.shortDesc}
+                  </p>
                 </div>
-                <h3 className="text-base font-bold text-emeraldDeep mb-1.5">
-                  {p.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  {p.shortDesc}
-                </p>
-              </div>
-              <div>
-                <div className="flex justify-between text-xs font-semibold text-slate-600 mb-1">
-                  <span>{p.budgetLabel}</span>
-                  <span className="text-emeraldMid">
-                    {toBnDigits(p.progress)}%
-                  </span>
-                </div>
-                <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-emeraldMid rounded-full"
-                    style={{ width: `${p.progress}%` }}
+                <div>
+                  <div className="flex justify-between text-xs font-semibold text-slate-600 mb-1">
+                    <span>{p.budgetLabel}</span>
+                    <span className="text-emeraldMid">
+                      {toBnDigits(p.progress)}%
+                    </span>
+                  </div>
+                  <AnimatedProgressBar
+                    percent={p.progress}
+                    trackClassName="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden"
+                    fillClassName="h-full bg-emeraldMid rounded-full"
                   />
                 </div>
               </div>
-            </div>
+            </ScrollStaggerItem>
           ))}
-        </div>
+        </ScrollStagger>
       </section>
 
       {/* Latest News & Announcements */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex items-end justify-between gap-4 mb-5">
+        <ScrollReveal className="flex items-end justify-between gap-4 mb-5">
           <div>
             <span className="text-xs font-bold text-goldAccent bg-amber-50 px-3 py-1 rounded-full">
               সাম্প্রতিক বিজ্ঞপ্তি
@@ -538,36 +573,37 @@ export default async function HomePage() {
             <span>সকল নোটিশ</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
-        </div>
+        </ScrollReveal>
 
-        <div className="grid md:grid-cols-3 gap-5">
+        <ScrollStagger className="grid md:grid-cols-3 gap-5">
           {visibleNotices.map((n) => (
-            <Link
-              key={n.id}
-              href="/notices"
-              className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover:border-emeraldMid transition-all space-y-2"
-            >
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-bold bg-emeraldLight text-emeraldDeep px-2.5 py-0.5 rounded-lg flex items-center gap-1">
-                  <Bell className="w-3 h-3" />
-                  {n.category}
-                </span>
-                <span className="text-slate-500 flex items-center gap-1">
-                  <Calendar className="w-3 h-3" />
-                  {n.publishedDateLabel}
-                </span>
-              </div>
-              <h3 className="text-sm font-bold text-slate-900 leading-snug">
-                {n.title}
-              </h3>
-              <p className="text-xs text-slate-600 line-clamp-2">{n.body}</p>
-            </Link>
+            <ScrollStaggerItem key={n.id} hoverLift>
+              <Link
+                href="/notices"
+                className="h-full block bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover:border-emeraldMid hover:shadow-md transition-all space-y-2"
+              >
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-bold bg-emeraldLight text-emeraldDeep px-2.5 py-0.5 rounded-lg flex items-center gap-1">
+                    <Bell className="w-3 h-3" />
+                    {n.category}
+                  </span>
+                  <span className="text-slate-500 flex items-center gap-1">
+                    <Calendar className="w-3 h-3" />
+                    {n.publishedDateLabel}
+                  </span>
+                </div>
+                <h3 className="text-sm font-bold text-slate-900 leading-snug">
+                  {n.title}
+                </h3>
+                <p className="text-xs text-slate-600 line-clamp-2">{n.body}</p>
+              </Link>
+            </ScrollStaggerItem>
           ))}
-        </div>
+        </ScrollStagger>
       </section>
 
       {/* Bottom CTA */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-16">
+      <ScrollReveal direction="scale" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-16">
         <div className="bg-gradient-to-r from-emeraldLight via-white to-amber-50/70 rounded-3xl border border-emeraldMid/30 p-7 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xs">
           <div>
             <h2 className="text-xl sm:text-2xl font-bold text-emeraldDeep">
@@ -595,7 +631,7 @@ export default async function HomePage() {
             </Link>
           </div>
         </div>
-      </section>
+      </ScrollReveal>
     </div>
   );
 }

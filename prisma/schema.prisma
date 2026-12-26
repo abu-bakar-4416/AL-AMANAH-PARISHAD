@@ -3,133 +3,154 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model Member {
-  id               Int                   @id @default(autoincrement())
-  memberNo         Int                   @unique
-  name             String
-  district         String
-  phone            String?
-  shares             Int                   @default(1)
-  pinHash            String
-  mustChangePin      Boolean               @default(true)
-  tokenVersion       Int                   @default(1)
-  failedPinAttempts  Int                   @default(0)
-  pinLockedUntil     DateTime?
-  role               String                @default("MEMBER")
-  isFounder        Boolean               @default(false)
-  legacyPeriodNote String?
-  joinedYear       Int                   @default(2026)
-  createdAt        DateTime              @default(now())
-  updatedAt        DateTime              @updatedAt
-  contributions    MonthlyContribution[]
-  payments         Payment[]             @relation("MemberPayments")
-  verifiedPayments Payment[]             @relation("VerifiedByAdmin")
-  vouchers         Voucher[]
+  id                Int                   @id @default(autoincrement())
+  authUserId        String?               @unique @db.Uuid @map("auth_user_id")
+  memberNo          Int                   @unique @map("member_no")
+  name              String
+  district          String
+  phone             String?
+  shares            Int                   @default(1)
+  pinHash           String                @map("pin_hash")
+  mustChangePin     Boolean               @default(true) @map("must_change_pin")
+  tokenVersion      Int                   @default(1) @map("token_version")
+  failedPinAttempts Int                   @default(0) @map("failed_pin_attempts")
+  pinLockedUntil    DateTime?             @db.Timestamptz(6) @map("pin_locked_until")
+  role              String                @default("MEMBER")
+  isFounder         Boolean               @default(false) @map("is_founder")
+  status            String                @default("ACTIVE")
+  legacyPeriodNote  String?               @map("legacy_period_note")
+  joinedYear        Int                   @default(2026) @map("joined_year")
+  createdAt         DateTime              @default(now()) @db.Timestamptz(6) @map("created_at")
+  updatedAt         DateTime              @updatedAt @db.Timestamptz(6) @map("updated_at")
+  contributions     MonthlyContribution[]
+  payments          Payment[]             @relation("MemberPayments")
+  verifiedPayments  Payment[]             @relation("VerifiedByAdmin")
+  vouchers          Voucher[]
 
-  @@index([role])
-  @@index([district])
+  @@index([authUserId], map: "members_auth_user_id_idx")
+  @@index([role], map: "members_role_idx")
+  @@index([district], map: "members_district_idx")
+  @@index([status], map: "members_status_idx")
+  @@map("members")
 }
 
 model MonthlyContribution {
   id            Int       @id @default(autoincrement())
-  memberId      Int
+  memberId      Int       @map("member_id")
   year          Int
   month         Int
-  shareCount    Int       @default(1)
-  shareAmount   Int
-  welfareAmount Int       @default(20)
+  shareCount    Int       @default(1) @map("share_count")
+  shareAmount   Int       @map("share_amount")
+  welfareAmount Int       @default(20) @map("welfare_amount")
   status        String    @default("UNPAID")
-  paidAt        DateTime?
-  paymentId     Int?
+  paidAt        DateTime? @db.Timestamptz(6) @map("paid_at")
+  paymentId     Int?      @map("payment_id")
   member        Member    @relation(fields: [memberId], references: [id], onDelete: Cascade)
   payment       Payment?  @relation(fields: [paymentId], references: [id], onDelete: SetNull)
 
   @@unique([memberId, year, month])
-  @@index([year, status])
-  @@index([memberId, year])
+  @@index([memberId, year], map: "monthly_contributions_member_year_idx")
+  @@index([year, status], map: "monthly_contributions_year_status_idx")
+  @@index([paymentId], map: "monthly_contributions_payment_id_idx")
+  @@map("monthly_contributions")
 }
 
 model Payment {
   id              Int                   @id @default(autoincrement())
-  receiptNo       String                @unique
-  memberId        Int
-  paymentType     String
-  paymentMethod   String
-  senderNumber    String
-  trxId           String                @unique
+  receiptNo       String                @unique @map("receipt_no")
+  memberId        Int                   @map("member_id")
+  paymentType     String                @map("payment_type")
+  paymentMethod   String                @map("payment_method")
+  senderNumber    String                @map("sender_number")
+  trxId           String                @unique @map("trx_id")
   amount          Int
-  targetYear      Int                   @default(2026)
-  targetMonths    String                @default("[]")
-  periodLabel     String
+  targetYear      Int                   @default(2026) @map("target_year")
+  targetMonths    String                @default("[]") @map("target_months")
+  periodLabel     String                @map("period_label")
   status          String                @default("PENDING")
-  rejectionReason String?
-  verifiedById    Int?
-  verifiedAt      DateTime?
-  createdAt       DateTime              @default(now())
+  rejectionReason String?               @map("rejection_reason")
+  verifiedById    Int?                  @map("verified_by_id")
+  verifiedAt      DateTime?             @db.Timestamptz(6) @map("verified_at")
+  createdAt       DateTime              @default(now()) @db.Timestamptz(6) @map("created_at")
   member          Member                @relation("MemberPayments", fields: [memberId], references: [id], onDelete: Cascade)
   verifiedBy      Member?               @relation("VerifiedByAdmin", fields: [verifiedById], references: [id], onDelete: SetNull)
   contributions   MonthlyContribution[]
 
-  @@index([memberId, status])
-  @@index([status, createdAt])
+  @@index([memberId], map: "payments_member_id_idx")
+  @@index([verifiedById], map: "payments_verified_by_id_idx")
+  @@index([memberId, status], map: "payments_member_status_idx")
+  @@index([status, createdAt], map: "payments_status_created_idx")
+  @@map("payments")
 }
 
 model Voucher {
-  id           Int      @id @default(autoincrement())
-  voucherNo    String   @unique
-  fundType     String
-  direction    String
-  bookRange    String?
-  category     String
-  description  String
-  amount       Int
-  entryDate    DateTime @default(now())
-  recordedById Int?
-  recordedBy   Member?  @relation(fields: [recordedById], references: [id], onDelete: SetNull)
+  id              Int      @id @default(autoincrement())
+  voucherNo       String   @unique @map("voucher_no")
+  fundType        String   @map("fund_type")
+  direction       String
+  bookRange       String?  @map("book_range")
+  category        String
+  description     String
+  amount          Int
+  entryDate       DateTime @default(now()) @db.Timestamptz(6) @map("entry_date")
+  recordedById    Int?     @map("recorded_by_id")
+  isMemberVisible Boolean  @default(true) @map("is_member_visible")
+  recordedBy      Member?  @relation(fields: [recordedById], references: [id], onDelete: SetNull)
 
-  @@index([direction, fundType])
+  @@index([direction, fundType], map: "vouchers_direction_fund_idx")
+  @@index([recordedById], map: "vouchers_recorded_by_idx")
+  @@map("vouchers")
 }
 
 model Project {
-  id                 Int    @id @default(autoincrement())
+  id                 Int      @id @default(autoincrement())
   title              String
-  category           String @default("BUSINESS")
+  category           String   @default("BUSINESS")
   status             String
-  progress           Int
-  budgetLabel        String
-  investedAmount     Int    @default(0)
-  icon               String
-  imageUrl           String?
-  publishedDateLabel String @default("২০ নভেম্বর, ২০২৬")
-  shortDesc          String
-  fullDesc           String
-  updatesJson        String @default("[]")
-  sortOrder          Int    @default(0)
+  progress           Int      @default(0)
+  budgetLabel        String   @map("budget_label")
+  investedAmount     Int      @default(0) @map("invested_amount")
+  icon               String   @default("sprout")
+  imageUrl           String?  @map("image_url")
+  publishedDateLabel String   @default("২০ নভেম্বর, ২০২৬") @map("published_date_label")
+  shortDesc          String   @map("short_desc")
+  fullDesc           String   @map("full_desc")
+  updatesJson        String   @default("[]") @map("updates_json")
+  sortOrder          Int      @default(0) @map("sort_order")
+  isPublished        Boolean  @default(true) @map("is_published")
+  createdAt          DateTime @default(now()) @db.Timestamptz(6) @map("created_at")
 
-  @@index([category, sortOrder])
+  @@index([category, sortOrder], map: "projects_category_sort_idx")
+  @@map("projects")
 }
 
 model GalleryItem {
   id                 Int      @id @default(autoincrement())
   title              String
   category           String   @default("SOCIAL")
-  imageUrl           String
+  imageUrl           String   @map("image_url")
   caption            String?
-  publishedDateLabel String   @default("২০২৬")
-  createdAt          DateTime @default(now())
+  publishedDateLabel String   @default("২০২৬") @map("published_date_label")
+  isPublished        Boolean  @default(true) @map("is_published")
+  createdAt          DateTime @default(now()) @db.Timestamptz(6) @map("created_at")
 
-  @@index([category, createdAt])
+  @@index([category, createdAt], map: "gallery_items_category_created_idx")
+  @@map("gallery_items")
 }
 
 model SiteSetting {
   key       String   @id
   label     String
   value     String
-  updatedAt DateTime @updatedAt
+  updatedAt DateTime @updatedAt @db.Timestamptz(6) @map("updated_at")
+
+  @@map("site_settings")
 }
 
 model ContactMessage {
@@ -140,44 +161,75 @@ model ContactMessage {
   subject   String
   message   String
   status    String   @default("UNREAD")
-  createdAt DateTime @default(now())
+  createdAt DateTime @default(now()) @db.Timestamptz(6) @map("created_at")
 
-  @@index([status, createdAt])
+  @@index([status, createdAt], map: "contact_messages_status_created_idx")
+  @@map("contact_messages")
 }
 
 model Notice {
   id                 Int      @id @default(autoincrement())
   category           String
-  publishedDateLabel String
+  publishedDateLabel String   @map("published_date_label")
   title              String
   body               String
-  isPinned           Boolean  @default(false)
-  createdAt          DateTime @default(now())
+  isPinned           Boolean  @default(false) @map("is_pinned")
+  isPublished        Boolean  @default(true) @map("is_published")
+  createdById        Int?     @map("created_by_id")
+  createdAt          DateTime @default(now()) @db.Timestamptz(6) @map("created_at")
+
+  @@index([isPublished, isPinned, createdAt], map: "notices_published_pinned_idx")
+  @@index([createdById], map: "notices_created_by_idx")
+  @@map("notices")
 }
 
 model CommitteeMember {
-  id            Int    @id @default(autoincrement())
+  id            Int      @id @default(autoincrement())
+  memberId      Int?     @map("member_id")
   name          String
   role          String
-  committeeType String
+  committeeType String   @map("committee_type")
   tag           String
   district      String
-  phone         String
-  term          String @default("২০২৬–২০২৭")
-  sortOrder     Int    @default(0)
+  phone         String   @default("")
+  term          String   @default("২০২৬–২০২৭")
+  sortOrder     Int      @default(0) @map("sort_order")
+  isActive      Boolean  @default(true) @map("is_active")
+  createdAt     DateTime @default(now()) @db.Timestamptz(6) @map("created_at")
 
-  @@index([committeeType, sortOrder])
+  @@index([committeeType, sortOrder], map: "committee_members_type_sort_idx")
+  @@index([memberId], map: "committee_members_member_id_idx")
+  @@map("committee_members")
+}
+
+model ConstitutionArticle {
+  id          Int      @id @default(autoincrement())
+  articleNo   String   @map("article_no")
+  sectionKey  String   @default("rules") @map("section_key")
+  title       String
+  content     String
+  sortOrder   Int      @default(0) @map("sort_order")
+  isPublished Boolean  @default(true) @map("is_published")
+  updatedById Int?     @map("updated_by_id")
+  createdAt   DateTime @default(now()) @db.Timestamptz(6) @map("created_at")
+  updatedAt   DateTime @updatedAt @db.Timestamptz(6) @map("updated_at")
+
+  @@index([sectionKey, sortOrder], map: "constitution_articles_section_sort_idx")
+  @@index([updatedById], map: "constitution_articles_updated_by_idx")
+  @@map("constitution_articles")
 }
 
 model AuditLog {
   id         Int      @id @default(autoincrement())
-  actorId    Int?
-  actorName  String
+  actorId    Int?     @map("actor_id")
+  actorName  String   @map("actor_name")
   action     String
-  entityType String
-  entityId   String
+  entityType String   @map("entity_type")
+  entityId   String   @map("entity_id")
   details    String?
-  createdAt  DateTime @default(now())
+  createdAt  DateTime @default(now()) @db.Timestamptz(6) @map("created_at")
 
-  @@index([entityType, createdAt])
+  @@index([actorId], map: "audit_logs_actor_id_idx")
+  @@index([entityType, createdAt], map: "audit_logs_entity_created_idx")
+  @@map("audit_logs")
 }
